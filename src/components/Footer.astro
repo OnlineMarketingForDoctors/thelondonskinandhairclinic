@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
     <div>
       <p class="ftr__h">Treatments</p>
       <ul>
-        {treatments.map((g) => <li><a href={g.links[0] && g.external ? 'https://londonrealskin.com/' : `${OLD}/dermatology-treatments/`}>{g.title}</a></li>)}
+        {treatments.map((g) => <li><a href={`${OLD}/dermatology-treatments/`}>{g.title}</a></li>)}
         <li><a href={`${OLD}/mole-mapping/`}>Mole mapping</a></li>
       </ul>
     </div>

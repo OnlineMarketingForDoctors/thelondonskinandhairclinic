@@ -85,7 +85,6 @@ export const treatments = [
     satelliteAlt: 'Dr Martin Wade chatting with a patient before cryotherapy',
     links: [
       ['Acne Treatment', 'acne-treatment'], ['Isotretinoin (Roaccutane)', 'isotretinoin-acne-treatment-roaccutane'],
-      ['Kleresca Acne Treatment', 'kleresca-acne-treatment'], ['Kleresca Rosacea Treatment', 'kleresca-rosacea-treatment'],
       ['Photodynamic Therapy', 'photodynamic-therapy'], ['Phototherapy', 'phototherapy'], ['Cryotherapy', 'cryotherapy'],
       ['Iontophoresis', 'iontopheresis-treatment'], ['Skin Surgery', 'skin-surgery'], ['Wart Treatment', 'wart-treatment'],
     ],
@@ -118,22 +117,6 @@ export const treatments = [
     links: [
       ['Mole Mapping', 'mole-mapping'], ['Skin Biopsy', 'skin-biopsy'], ['Scalp Biopsy', 'scalp-biopsy'],
       ['Patch Testing', 'patch-testing'], ['Allergy Testing', 'allergy-testing'], ['Skin Prick Allergy Test', 'skin-prick-allergy-test'],
-    ],
-  },
-  {
-    id: 'cosmetic',
-    title: 'Cosmetic treatments',
-    summary: 'Doctor-led cosmetic care at our sister clinic, London Real Skin, in the same building.',
-    image: '/images/ai/cosmetic.webp',
-    alt: 'A clinician assessing the skin of a woman reclining on a treatment couch',
-    satellite: '/images/photos/treatment-room-sm.webp',
-    satelliteAlt: 'A bright treatment room at the clinic',
-    external: true,
-    links: [
-      ['Hyperhidrosis Injections', 'https://londonrealskin.com/treatments/excessive-sweating/'],
-      ['Anti-Wrinkle Injections', 'https://londonrealskin.com/treatments/anti-wrinkle-injections/'],
-      ['Dermal Filler Injections', 'https://londonrealskin.com/treatments/dermal-fillers/'],
-      ['Laser Skin Treatment', 'https://londonrealskin.com/treatments/sciton-bbl-hero/'],
     ],
   },
 ].map((g) => ({
@@ -264,7 +247,7 @@ export const faqs = [
   },
   {
     q: 'How much does a consultation cost?',
-    a: 'A new skin condition consultation is £285, a new hair or scalp consultation is £360, and a follow-up is £225. Tests, procedures and specialised conditions are charged separately. Prescribed medication is on a private prescription. Our fee guide has the full list.',
+    a: 'A new skin condition consultation is £300, a new hair or scalp consultation is £395, and a follow-up is £255. Tests, procedures and specialised conditions are charged separately. Prescribed medication is on a private prescription. Our fee guide has the full list.',
     link: { label: 'View the fee guide', href: `${OLD}/fee-guide/` },
   },
   {
@@ -278,11 +261,11 @@ export const faqs = [
   },
   {
     q: 'Can I have a procedure on the same day as my consultation?',
-    a: 'Procedures are usually booked on a separate day. This gives you time to consider the information first, and many insurers need a medical report before they approve a procedure.',
+    a: 'Procedures are usually booked on a separate day. This gives you time to consider the information first, and many insurers need a medical report before they approve a procedure. However, if you are travelling from far, let us know when you book your appointment and we will do our best to accommodate you.',
   },
   {
     q: 'Do you offer video consultations?',
-    a: 'Yes. Many of our dermatologists offer remote video consultations as well as face to face appointments at our clinic beside Holborn station.',
+    a: 'Yes. Many of our dermatologists offer remote video consultations as well as face to face appointments at our clinic beside Holborn station. For hair loss or scalp conditions we will need to see you in clinic so the dermatologist can examine your scalp and take photographs. For skin cancer or moles we do require you to be seen in person at the clinic for assessment.',
   },
 ];
 
