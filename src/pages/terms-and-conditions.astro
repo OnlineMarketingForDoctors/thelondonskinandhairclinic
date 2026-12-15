@@ -1,0 +1,115 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import { OLD } from '../data/site.js';
+
+const sections = [
+  { id: 'appointments', title: 'Appointments and fees' },
+  { id: 'responsibility', title: 'Patient responsibility' },
+  { id: 'financial', title: 'Financial policy' },
+  { id: 'data', title: 'Data protection and confidentiality' },
+  { id: 'website', title: 'Use of this website' },
+];
+---
+<PatientPage
+  title="Terms and Conditions | The London Skin and Hair Clinic"
+  description="The London Skin and Hair Clinic's terms and conditions: appointments and cancellations, the patient agreement, our financial policy, data protection and use of this website."
+  slug="terms-and-conditions"
+  heading="Terms and conditions"
+  lede="Our patient agreement, financial policy and data protection commitments, and the terms for using this website."
+  image="/images/photos/corridor.webp"
+  factsTitle="Key points"
+  facts={[['Arrive', '15 min early'], ['Notice to cancel', '24 hours'], ['Late cancellation fee', '£100'], ['Payment', 'On the day']]}
+>
+  <section class="psec">
+    <nav class="toc reveal" aria-label="Contents">
+      <p>Contents</p>
+      <ol>{sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+    </nav>
+  </section>
+
+  <section class="psec" id="appointments">
+    <p class="psec__eyebrow reveal">01</p>
+    <h2 class="h2 reveal">Appointments and fees</h2>
+    <div class="prose reveal">
+      <ol>
+        <li>As a private clinic, all appointments and treatments are chargeable, including follow-up appointments. Our clinic fees are in our <a href="/fee-guide/">fee guide</a>.</li>
+        <li>Please arrive 15 minutes before your appointment. This gives new patients time to complete the registration form and medical history, and gives existing patients time to check we hold the correct details. If you are late, we may need to book a new appointment so as not to inconvenience other patients. <a href="/patient-registration/">Read about patient registration</a>.</li>
+        <li>We need 24 hours notice of appointment changes or cancellations, and charge a £100 fee if 24 hours notice is not given.</li>
+        <li>Please see our fee schedule for current consultation charges. Blood tests, biopsies, allergy tests, bacterial or fungal swabs and skin scrapings carry an additional charge. Minor procedures, including steroid injections, cryotherapy (freezing), biopsies and removal of lesions, also carry an additional charge.</li>
+        <li>Appointments are for a single episode of care and individual patients. If you have several conditions, or more than one person would like to be seen, please tell us when you book so we can schedule enough time. We reserve the right to charge a consultation fee for each condition and each person.</li>
+        <li>If you email or post notes, queries, results or images before your appointment, we will aim to add them to your patient file, but our doctors cannot review them before your appointment. Anything sent in advance will be reviewed during the consultation.</li>
+        <li>We ask for payment by credit or debit card (all cards except American Express) or cash on the day of your appointment, unless your medical insurance covers the episode of care. In that case, please give us your membership number and pre-authorisation number before your appointment.</li>
+        <li>We charge a £10 administration fee per appointment where payment is not made on the day.</li>
+        <li>If you are insured, we will bill your insurer directly, but you are responsible for any shortfall if your insurer does not fully cover the episode of care.</li>
+        <li>We cannot bill medical insurers for laser consultations or treatment, aesthetic or cosmetic treatments, hyperhidrosis or rosacea treatment, or hair loss treatments such as PRP and scalp treatments.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="psec" id="responsibility">
+    <p class="psec__eyebrow reveal">02 &middot; Patient agreement</p>
+    <h2 class="h2 reveal">Patient responsibility</h2>
+    <div class="prose reveal">
+      <p>As a patient of The London Skin and Hair Clinic, it is your responsibility to:</p>
+      <ol>
+        <li>Provide accurate and complete information about your past illnesses, hospitalisations, medications and other matters relating to your health and mental health.</li>
+        <li>Tell your doctor if you do not understand your treatment or what you are expected to do.</li>
+        <li>Tell your doctor if your condition changes or problems arise during your treatment.</li>
+        <li>Follow the treatment plan your doctor recommends.</li>
+        <li>Be courteous and considerate to other patients and clinic staff, help keep the clinic quiet, and respect clinic property.</li>
+        <li>Arrive at least 15 minutes before your appointment so you are not late and do not affect other patients' appointments. If you are late, we cannot guarantee the doctor will be able to see you and you may need to book a new appointment.</li>
+        <li>Give us at least 24 hours notice if you need to cancel or change your appointment. The clinic charges £100 where 24 hours notice is not given.</li>
+        <li>Provide accurate information about your insurance or other sources of payment.</li>
+        <li>Attend review appointments your doctor asks for within the time specified.</li>
+      </ol>
+      <p>Where treatment advice and prescribed therapy have not been followed, and requests for follow-up have not been acted on by the patient, continuity of care is deemed not to have been given, and The London Skin and Hair Clinic cannot take responsibility.</p>
+    </div>
+  </section>
+
+  <section class="psec" id="financial">
+    <p class="psec__eyebrow reveal">03</p>
+    <h2 class="h2 reveal">Financial policy</h2>
+    <div class="prose reveal">
+      <ol>
+        <li>As a private clinic not associated with the NHS, all appointments, services and items supplied are charged to the patient.</li>
+        <li>We are happy to provide a written quotation for any procedure, valid for 3 months. A full skin examination and medical history are needed before a safe treatment plan can be agreed, so we only issue a quotation once one of our doctors has examined you.</li>
+        <li>Our payment terms are payment in full on the day.</li>
+        <li>Patients with medical insurance or third-party sponsorship are responsible for making sure they are fully covered. If the insurer or sponsor later declines to cover the charges in part or in full, the patient will be invoiced for that sum, with payment due within 30 days of invoicing.</li>
+        <li>We reserve the right to charge interest on late payment, and collection charges should we need a debt collection company or to apply to the County Court to recover amounts owed.</li>
+        <li>Where an invoice is outstanding for more than 60 days, we reserve the right to use a debt collection company, to give them the information they need to do so, and to discharge the patient from the clinic's care.</li>
+      </ol>
+      <p><a href="/payment/">See ways to pay and our debt collection process</a>.</p>
+    </div>
+  </section>
+
+  <section class="psec" id="data">
+    <p class="psec__eyebrow reveal">04</p>
+    <h2 class="h2 reveal">Data protection and confidentiality</h2>
+    <div class="prose reveal">
+      <ol>
+        <li>We handle and store patient information, including clinical photographs, in line with the UK General Data Protection Regulation, the Data Protection Act 2018 and the General Medical Council's disclosure guidance. Information is protected at all times against improper disclosure, our staff are trained and understand their responsibilities, and patient administrative information can be accessed separately from clinical information.</li>
+        <li>Our privacy notice sets out what information we may collect and hold about you. <a href={`${OLD}/privacy-policy/`}>Read our privacy notice</a>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="psec" id="website">
+    <p class="psec__eyebrow reveal">05</p>
+    <h2 class="h2 reveal">Use of this website</h2>
+    <div class="prose reveal">
+      <p>By accessing or browsing this website, you accept, without limitation or qualification, the following terms and conditions.</p>
+      <ul>
+        <li>The London Skin and Hair Clinic website, name and mark are protected from unauthorised use by copyright and trademark law.</li>
+        <li>You are not granted any right to use, and may not use, any of The London Skin and Hair Clinic's copyrights or trademarks. You may download material from this website solely for your own non-commercial, personal use.</li>
+        <li>No part of this website, including its text, designs, graphics, photographs and images, may be copied, reproduced, republished, uploaded, re-posted, modified, transmitted, distributed or otherwise used for any non-personal, public or commercial purpose without our prior written consent.</li>
+        <li>The information on this website is provided "as is", with no warranty or representation of any kind, express or implied, including those of merchantability and fitness for a particular purpose, or arising from a course of dealing, usage or trade practice.</li>
+        <li>We have made all reasonable efforts to make sure the information on this website is accurate at the time of inclusion, but accept no liability for any inaccuracies or omissions. Information on this site may be incomplete, out of date or inaccurate, and we may make changes and corrections at any time without notice.</li>
+        <li>The material on this website is in no way intended to replace professional medical care or attention by a qualified practitioner, and cannot and should not be used as a basis for diagnosis or choice of treatment. We strongly advise anyone with a health problem to consult a doctor, who is trained to observe and interpret symptoms and can give a proper diagnosis based on all aspects of your condition and medical history.</li>
+        <li>We are not responsible for the content of any other website, including websites linked from this one.</li>
+        <li>We will not be liable for any loss or damage of any kind, including direct, indirect, special and consequential loss or damage, arising from the use of information obtained directly or indirectly from this website. These exclusions and limitations apply only to the extent permitted by law. None of your statutory rights as a consumer are affected.</li>
+      </ul>
+      <h3 class="h3">Cookies</h3>
+      <p>This website uses cookies. These collect information about how visitors use the website, for instance which pages are visited most often and whether visitors see error messages. They do not collect information that identifies you: all information is aggregated and anonymous, and is only used to improve how the website works. By using our website, you agree that we can place these cookies on your device.</p>
+    </div>
+  </section>
+</PatientPage>

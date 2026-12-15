@@ -1,0 +1,78 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import { insurers } from '../data/patients.js';
+---
+<PatientPage
+  title="Insured Patient Guide | The London Skin and Hair Clinic"
+  description="Using private health insurance at The London Skin and Hair Clinic: the insurers we bill directly, authorisation codes, referrals, embassy patients and what insurers will not cover."
+  slug="insured-patient-guide"
+  heading="Using your private health insurance"
+  lede="We are a recognised treatment facility with all UK private health insurers and many international insurers, and we bill most of them directly."
+  image="/images/photos/reception.webp"
+  facts={[['Insurers we bill directly', String(insurers.length)], ['Fee-assured', 'All UK insurers'], ['Single invoice', 'Yes'], ['Referral to book', 'Not needed']]}
+  helpTitle="Not sure you are covered?"
+  helpText="Check with your insurer first. Our team works closely with insurers every day and is happy to help."
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">How it works</p>
+    <h2 class="h2 reveal">Direct billing in three steps</h2>
+    <div class="icards icards--3">
+      <article class="icard reveal">
+        <span class="icard__num">01</span>
+        <h3>Check with your insurer</h3>
+        <p>Many insurers ask for a GP referral as part of their process, so check their requirements before you book. We do not need a referral ourselves.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">02</span>
+        <h3>Get your authorisation</h3>
+        <p>Give us a valid membership number and authorisation code before your appointment and we will bill your insurer directly.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">03</span>
+        <h3>One invoice, all in</h3>
+        <p>We send your insurer a single invoice covering the doctor's fee, diagnostic tests and facility fees, rather than separate bills from a laboratory or hospital.</p>
+      </article>
+    </div>
+    <div class="callout reveal">
+      <strong>No authorisation code?</strong> If you do not have a valid membership number and authorisation code before your appointment, you pay in full on the day and we give you an itemised invoice to submit to your insurer.
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Insurers</p>
+    <h2 class="h2 reveal">Private health insurers we work with</h2>
+    <div class="prose reveal">
+      <p>We accept patients from all of the insurers below. Individual dermatologists are recognised by different insurers, so <a href="/find-a-dermatologist/">use our dermatologist finder</a> to filter by your insurer.</p>
+    </div>
+    <ul class="insurers">
+      {insurers.map((name) => <li class="reveal">{name}</li>)}
+    </ul>
+    <div class="prose reveal">
+      <p>*We do not work with Blue Cross Blue Shield Global Core. Please bring your membership card when you attend the clinic.</p>
+      <p>If your insurer is not listed, you can book as a self-paying patient and ask your insurer whether they will reimburse you. For international insurers not listed, we can provide itemised invoices and medical reports to submit to them.</p>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Good to know</p>
+    <h2 class="h2 reveal">Your cover and your responsibilities</h2>
+    <div class="prose reveal">
+      <ul>
+        <li>We bill within the fee schedules of all UK health insurers (fee-assured). Some insurers may not cover all of the consultation charges, so ask your insurer what they will and will not cover.</li>
+        <li>Direct billing is a service we offer, but you remain liable in full for your charges. If your insurer deducts an excess or co-payment, applies a policy limit, or later decides not to cover the charges, you are responsible for paying them.</li>
+        <li>Please confirm cover with your insurer before every appointment, including follow-ups, and before every treatment (including injections and cryotherapy) and test.</li>
+        <li>If your dermatologist recommends tests or a surgical procedure, contact your insurer for pre-approval. We are happy to help with this while you are at the clinic, and to provide a medical report if your insurer needs one.</li>
+        <li>If your insurer approves an outpatient procedure, it can be performed in our own surgical theatre, with no need to book into another hospital or clinic.</li>
+        <li>We cannot invoice insurers for laser consultations or treatment, treatment of cosmetic conditions, prescription items, products or aesthetic procedures.</li>
+        <li>Under our agreement with private health insurers, we are required to provide copies of their members' medical files if requested.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="psec">
+    <div class="icard icard--navy reveal">
+      <h3>Embassy patients</h3>
+      <p>We do not accept letters of guarantee from embassies. An embassy wishing to book and pay for a patient's treatment must pay the fees up front. Anything not paid before the appointment is the patient's responsibility to pay and claim back from the embassy.</p>
+    </div>
+  </section>
+</PatientPage>

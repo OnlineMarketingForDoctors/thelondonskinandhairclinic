@@ -355,12 +355,12 @@ export const faqs = [
   {
     q: 'How much does a consultation cost?',
     a: 'A new skin condition consultation is £300, a new hair or scalp consultation is £395, and a follow-up is £255. Tests, procedures and specialised conditions are charged separately. Prescribed medication is on a private prescription. Our fee guide has the full list.',
-    link: { label: 'View the fee guide', href: `${OLD}/fee-guide/` },
+    link: { label: 'View the fee guide', href: '/fee-guide/' },
   },
   {
     q: 'Can you bill my private health insurer directly?',
     a: 'Yes. With a valid membership number and authorisation code from one of our approved insurers, we bill them directly for consultations and treatment. Without an authorisation code, you pay on the day and we give you an invoice to claim back. Laser, cosmetic treatments and products cannot be billed to insurers.',
-    link: { label: 'Read the insured patient guide', href: `${OLD}/insured-patient-guide/` },
+    link: { label: 'Read the insured patient guide', href: '/insured-patient-guide/' },
   },
   {
     q: 'What happens during a dermatology consultation?',
@@ -380,17 +380,18 @@ export const navMain = [
   { label: 'Conditions', href: CONDITIONS_PAGE, mega: 'conditions' },
   { label: 'Treatments', href: TREATMENTS_PAGE, mega: 'treatments' },
   { label: 'Dermatologists', href: '/find-a-dermatologist/' },
-  { label: 'Fees', href: u('fee-guide') },
+  { label: 'Fees', href: '/fee-guide/' },
   { label: 'About', href: u('our-vision-mission-and-values') },
   { label: 'Contact', href: u('contact-our-clinic') },
 ];
 
 export const patientLinks = [
-  ['Patient Registration', 'patient-registration'], ['Fee Guide', 'fee-guide'], ['Insured Patient Guide', 'insured-patient-guide'],
-  ['Repeat Prescription Request', 'repeat-prescription-request'], ['FAQs', 'frequently-asked-questions'],
-  ['For GPs and Referrers', 'for-gps-and-specialists'], ['News', 'news'], ['Recruitment', 'recruitment'],
-].map(([label, slug]) => ({ label, href: u(slug) }));
+  ['Patient Registration', '/patient-registration/'], ['Fee Guide', '/fee-guide/'], ['Insured Patient Guide', '/insured-patient-guide/'],
+  ['Repeat Prescription Request', '/repeat-prescription-request/'], ['FAQs', '/frequently-asked-questions/'], ['Payment', '/payment/'],
+  ['Dermatologie Privée', '/dermatologie-privee/'],
+  ['For GPs and Referrers', u('for-gps-and-specialists')], ['News', u('news')], ['Recruitment', u('recruitment')],
+].map(([label, href]) => ({ label, href }));
 
 export const legalLinks = [
-  ['Privacy Policy', 'privacy-policy'], ['Terms and Conditions', 'terms-and-conditions'], ['CMA 2014 Order', 'cma-2014-order'],
-].map(([label, slug]) => ({ label, href: u(slug) }));
+  ['Privacy Policy', u('privacy-policy')], ['Terms and Conditions', '/terms-and-conditions/'], ['CMA 2014 Order', u('cma-2014-order')],
+].map(([label, href]) => ({ label, href }));

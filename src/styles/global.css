@@ -1190,3 +1190,156 @@ html:has(.cnav) { scroll-padding-top: 150px; }
   .prohero__copy { margin-top: -70px; position: relative; }
 }
 @media (max-width: 560px) { .prorel__head { flex-direction: column; align-items: flex-start; } }
+
+/* ==========================================================
+   FOR PATIENTS PAGES (shared layout: src/layouts/PatientPage.astro)
+   ========================================================== */
+.phero--short { min-height: min(640px, 80svh); }
+.phero--short .phero__inner { padding-bottom: 64px; }
+.pfacts dl { margin: 0; display: grid; }
+.pfacts dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.pfacts dl > div:first-child { border-top: 0; }
+.pfacts dt { color: rgba(255, 255, 255, 0.82); font-size: 0.95rem; }
+.pfacts dd { margin: 0; font-weight: 700; font-size: 1.05rem; text-align: right; white-space: nowrap; }
+
+/* Body: content column and sticky help card */
+.pdoc { padding: clamp(56px, 7vw, 110px) 0 clamp(70px, 8vw, 130px); background: linear-gradient(180deg, var(--ice) 0%, var(--white) 420px); }
+.pdoc__grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(36px, 5vw, 80px); align-items: start; }
+.pdoc__main { min-width: 0; }
+.pdoc__aside { position: sticky; top: 170px; display: grid; gap: 18px; }
+.phelp { padding: 28px; border-radius: var(--r-lg); background: var(--grad-navy); color: var(--white); box-shadow: var(--sh-lg); display: grid; gap: 6px; position: relative; overflow: hidden; isolation: isolate; }
+.phelp::after { content: ''; position: absolute; width: 220px; height: 220px; right: -90px; top: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(239, 131, 81, 0.5), transparent 70%); z-index: -1; }
+.phelp__title { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.phelp p:not(.phelp__title) { color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; margin-bottom: 10px; }
+.phelp__phone { font-weight: 700; font-size: 1.5rem; color: var(--white); text-decoration: none; }
+.phelp__mail { color: var(--amber); font-weight: 700; text-decoration: none; }
+.phelp__phone:hover, .phelp__mail:hover { text-decoration: underline; }
+.phelp address { color: rgba(255, 255, 255, 0.72); font-size: 0.9rem; margin: 6px 0 16px; }
+.pnote { padding: 22px 24px; border-radius: var(--r-lg); background: var(--white); border: 1px solid var(--mist); box-shadow: var(--sh-sm); }
+.pnote p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+.pnote strong { color: var(--navy); }
+
+/* Sections inside the content column */
+.psec + .psec { margin-top: clamp(56px, 6vw, 84px); }
+.psec__eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-deep); margin-bottom: 12px; }
+.psec .h2 { font-size: clamp(1.8rem, 1.3rem + 1.7vw, 2.7rem); max-width: 22ch; }
+.psec .h3 { margin-top: 36px; }
+.prose { margin-top: 20px; color: #33435b; font-size: 1.06rem; line-height: 1.7; }
+.prose > * + * { margin-top: 16px; }
+.prose a { color: var(--amber-deep); font-weight: 700; }
+.prose ul, .prose ol { padding-left: 0; list-style: none; display: grid; gap: 10px; }
+.prose ul li { position: relative; padding-left: 26px; }
+.prose ul li::before { content: ''; position: absolute; left: 4px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+.prose ol { counter-reset: n; }
+.prose ol li { counter-increment: n; position: relative; padding-left: 40px; }
+.prose ol li::before { content: counter(n); position: absolute; left: 0; top: 0.1em; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--ice); color: var(--navy); font-size: 0.8rem; font-weight: 700; }
+.prose strong { color: var(--ink); }
+
+/* Callout */
+.callout { margin-top: 28px; padding: 22px 26px; border-radius: var(--r-md); background: rgba(239, 131, 81, 0.1); border-left: 4px solid var(--amber); color: #33435b; }
+.callout strong { color: var(--navy); }
+.callout--navy { background: var(--ice); border-left-color: var(--navy); }
+
+/* Info cards (two or three across) */
+.icards { margin-top: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.icards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.icard { position: relative; padding: 28px 26px; border-radius: var(--r-lg); background: var(--white); border: 1px solid var(--mist); box-shadow: var(--sh-sm); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+.icard:hover { transform: translateY(-4px); box-shadow: var(--sh-md); }
+.icard__icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--grad-amber); color: var(--navy-deep); margin-bottom: 18px; }
+.icard__num { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; line-height: 1; color: var(--amber); margin-bottom: 14px; display: block; }
+.icard h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--navy); line-height: 1.25; }
+.icard p, .icard li { color: var(--muted); font-size: 0.97rem; }
+.icard p { margin-top: 10px; }
+.icard ul { margin-top: 12px; display: grid; gap: 6px; }
+.icard ul li { padding-left: 18px; position: relative; }
+.icard ul li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.icard a { color: var(--amber-deep); font-weight: 700; }
+.icard--navy { background: var(--grad-navy); border-color: transparent; color: var(--white); }
+.icard--navy h3 { color: var(--white); }
+.icard--navy p, .icard--navy li, .icard--navy dt { color: rgba(255, 255, 255, 0.78); }
+
+/* Bank details */
+.bank { margin-top: 14px; display: grid; gap: 0; }
+.bank > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.bank dt { font-size: 0.92rem; }
+.bank dd { margin: 0; font-weight: 700; font-size: 1.02rem; letter-spacing: 0.02em; text-align: right; }
+
+/* Fee tables */
+.ftabs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ftabs a { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--mist); background: var(--white); color: var(--navy); font-weight: 600; font-size: 0.92rem; text-decoration: none; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.ftabs a:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.fgroup { margin-top: 26px; border-radius: var(--r-lg); background: var(--white); border: 1px solid var(--mist); box-shadow: var(--sh-sm); overflow: hidden; scroll-margin-top: 160px; }
+.fgroup__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 28px; background: var(--grad-navy); color: var(--white); }
+.fgroup__head h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; }
+.fgroup__head span { font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); white-space: nowrap; }
+.fgroup table { width: 100%; border-collapse: collapse; }
+.fgroup th, .fgroup td { padding: 16px 28px; text-align: left; vertical-align: top; border-top: 1px solid var(--mist); font-size: 1rem; }
+.fgroup tr:first-child th, .fgroup tr:first-child td { border-top: 0; }
+.fgroup th { font-weight: 400; color: #33435b; }
+.fgroup td { font-weight: 700; color: var(--navy); white-space: nowrap; text-align: right; }
+.fgroup tr { transition: background 0.2s; }
+.fgroup tr:hover { background: var(--ice); }
+.fgroup--feature .fgroup__head { background: var(--grad-amber); color: var(--navy-deep); }
+.fgroup--feature .fgroup__head span { color: rgba(26, 48, 72, 0.75); }
+.fgroup--feature td { color: var(--amber-deep); font-size: 1.15rem; }
+
+/* Insurer chips */
+.insurers { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.insurers li { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--r-md); background: var(--white); border: 1px solid var(--mist); font-weight: 600; color: var(--navy); font-size: 0.98rem; }
+.insurers li::before { content: ''; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231a3048' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+
+/* Terms: contents list */
+.toc { margin-top: 26px; padding: 22px 26px; border-radius: var(--r-lg); background: var(--white); border: 1px solid var(--mist); }
+.toc p { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.toc ol { display: grid; gap: 6px; counter-reset: t; }
+.toc li { counter-increment: t; }
+.toc a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.toc a::before { content: counter(t, decimal-leading-zero) '  '; color: var(--amber-deep); }
+.toc a:hover { color: var(--navy); }
+.psec[id] { scroll-margin-top: 160px; }
+
+/* FAQs */
+
+
+
+/* Dermatologie privee: bilingual columns */
+.bilang { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.bilang__col { padding: clamp(26px, 3vw, 38px); border-radius: var(--r-xl); background: var(--white); border: 1px solid var(--mist); box-shadow: var(--sh-sm); }
+.bilang__col--fr { background: var(--grad-navy); color: var(--white); border-color: transparent; box-shadow: var(--sh-lg); }
+.bilang__flag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ice); color: var(--navy); }
+.bilang__col--fr .bilang__flag { background: rgba(255, 255, 255, 0.14); color: var(--white); }
+.bilang__col h2 { margin-top: 18px; font-family: var(--serif); font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.9rem); line-height: 1.2; color: var(--navy); }
+.bilang__col--fr h2 { color: var(--white); }
+.bilang__col p { margin-top: 14px; color: #33435b; line-height: 1.7; }
+.bilang__col--fr p { color: rgba(255, 255, 255, 0.85); }
+.bilang__col--fr a { color: var(--amber); font-weight: 700; }
+.bilang__col a { color: var(--amber-deep); font-weight: 700; }
+.pdoc-doc { margin-top: 30px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; align-items: center; padding: 22px; border-radius: var(--r-xl); background: var(--white); border: 1px solid var(--mist); box-shadow: var(--sh-md); }
+.pdoc-doc img { width: 150px; height: 170px; object-fit: cover; object-position: 50% 15%; border-radius: var(--r-lg); }
+.pdoc-doc p { color: var(--muted); margin-top: 8px; }
+.pdoc-doc h3 { font-family: var(--serif); font-size: 1.35rem; color: var(--navy); }
+
+@media (max-width: 1100px) {
+  .pdoc__grid { grid-template-columns: 1fr; }
+  .pdoc__aside { position: static; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .icards--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .phero--short { min-height: 0; }
+  .phero--short .phero__inner { padding-bottom: 44px; }
+}
+@media (max-width: 680px) {
+  .icards, .icards--3, .insurers, .bilang { grid-template-columns: 1fr; }
+  .fgroup__head, .fgroup th, .fgroup td { padding-inline: 18px; }
+  .fgroup td { white-space: normal; min-width: 92px; }
+  .pdoc-doc { grid-template-columns: 1fr; }
+  .pdoc-doc img { width: 100%; height: 240px; }
+}
+.bank--light { margin-top: 0; }
+.bank--light > div { border-top-color: var(--mist); }
+.bank--light > div:first-child { border-top: 0; }
+.bank--light dt { color: var(--muted); }
+.bank--light dd { color: var(--navy); }
+.callout a { color: var(--amber-deep); font-weight: 700; }
+.qa__a p + p { margin-top: 12px; }
+.faqlist { margin-top: 18px; }

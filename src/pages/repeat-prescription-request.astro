@@ -1,0 +1,92 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+---
+<PatientPage
+  title="Repeat Prescription Request | The London Skin and Hair Clinic"
+  description="How existing patients of The London Skin and Hair Clinic can request a repeat prescription: who is eligible, how much notice we need, fees and how to collect."
+  slug="repeat-prescription-request"
+  heading="Requesting a repeat prescription"
+  lede="For existing patients whose dermatologist has agreed to issue more medication and who have been seen within the last 12 months."
+  image="/images/photos/doctor-desk.webp"
+  facts={[['Notice needed', 'About 2 weeks'], ['Standard request', '£15'], ['Urgent (within 48 hours)', '£30'], ['Dispensed by the clinic', 'No admin fee']]}
+  helpTitle="Speak to the dispensary team"
+  helpText="Call and ask for the dispensary team, or email dispensary@LSAH.co.uk."
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Eligibility</p>
+    <h2 class="h2 reveal">When we can issue a repeat prescription</h2>
+    <div class="prose reveal">
+      <p>Our dermatologists issue a repeat prescription only when all of the following apply:</p>
+      <ul>
+        <li>Your dermatologist has advised they will issue a repeat prescription without a consultation.</li>
+        <li>You have been seen for this condition within the last 12 months.</li>
+        <li>We have prescribed the medication for you before; it is not a new or different medication.</li>
+        <li>The medication does not need blood tests and monitoring, as isotretinoin (Roaccutane) and biologics do.</li>
+      </ul>
+    </div>
+    <div class="callout reveal">
+      <strong>Ask when you have about 2 weeks of medication left.</strong> Our doctors often work here once a week, and outside the clinic they work in the NHS, where they cannot complete private work. It can take a few days for a prescription to be approved, written and signed.
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">How to request</p>
+    <h2 class="h2 reveal">Email the dispensary team</h2>
+    <div class="prose reveal">
+      <p>Email <a href="mailto:dispensary@LSAH.co.uk">dispensary@LSAH.co.uk</a> with:</p>
+      <ul>
+        <li>Your name and date of birth</li>
+        <li>The names of the medications you would like repeated</li>
+        <li>The quantity you need, for example 3 months</li>
+      </ul>
+    </div>
+    <div class="icards">
+      <article class="icard reveal">
+        <span class="icard__num">01</span>
+        <h3>We check your request</h3>
+        <p>Our team confirms you have been seen within the last 12 months, that the medication has been prescribed before and that no monitoring, blood tests or review is needed.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">02</span>
+        <h3>Your doctor approves it</h3>
+        <p>We ask your dermatologist for a new prescription. They prescribe enough to last until your next review or, if none is set, up to 12 months from your last consultation.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">03</span>
+        <h3>You pay the invoice</h3>
+        <p>Once the prescription is approved and signed, we send you an invoice for payment.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">04</span>
+        <h3>Collect or receive it</h3>
+        <p>We dispense the medication to you, or provide the paper prescription for collection, post it to you or email it to a pharmacy near you. We cannot send prescriptions to patients electronically.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Fees</p>
+    <h2 class="h2 reveal">What it costs</h2>
+    <div class="icards icards--3">
+      <article class="icard reveal">
+        <span class="icard__num">£15</span>
+        <h3>Paper prescription</h3>
+        <p>Our standard administration fee for issuing a paper prescription.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">£30</span>
+        <h3>Urgent request</h3>
+        <p>When you need the prescription within 48 hours of your request.</p>
+      </article>
+      <article class="icard icard--navy reveal">
+        <span class="icard__num">£0</span>
+        <h3>From our dispensary</h3>
+        <p>No administration fee when you buy the medication from the clinic.</p>
+      </article>
+    </div>
+    <div class="prose reveal">
+      <p>Our dispensary is fully stocked with dermatology medications and price matches pharmacies within the M25, so it is often quicker and more convenient for us to supply your medication directly.</p>
+      <p>If you need blood tests, a pregnancy test or other monitoring, we will confirm what is required and help you book it so your request can move forward. You can also ask your GP for blood tests, although practices vary in whether they provide them.</p>
+    </div>
+  </section>
+</PatientPage>

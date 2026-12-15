@@ -1,0 +1,68 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+---
+<PatientPage
+  title="Patient Registration | The London Skin and Hair Clinic"
+  description="How to register as a new patient at The London Skin and Hair Clinic: your appointment confirmation, medical history questionnaire, referrals and the details we ask for."
+  slug="patient-registration"
+  heading="Registering as a new patient"
+  lede="We are accepting new patients. Registering is quick: once you book, we email you everything you need to confirm your details and complete your medical history before you arrive."
+  image="/images/photos/checkin.webp"
+  facts={[['New patients', 'Welcome'], ['Referral needed', 'No'], ['Medical questionnaire', 'Online'], ['Arrive', '15 min early']]}
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">How it works</p>
+    <h2 class="h2 reveal">From booking to your first appointment</h2>
+    <div class="icards icards--3">
+      <article class="icard reveal">
+        <span class="icard__num">01</span>
+        <h3>Check your confirmation</h3>
+        <p>When you book, we email you a confirmation of your appointment. Please check the date, time and practitioner, and contact us straight away if anything is wrong or the email does not arrive.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">02</span>
+        <h3>Update your details</h3>
+        <p>The email shows the contact details we hold for you. Use the links to update your email address, phone number, correspondence address and GP details.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">03</span>
+        <h3>Complete your medical history</h3>
+        <p>Follow the secure links in your confirmation email to complete a medical history questionnaire before you attend, so your dermatologist has the full picture.</p>
+      </article>
+    </div>
+    <div class="callout reveal">
+      <strong>Do I need a referral?</strong> We do not need a referral to book an appointment for you. If you are using private health insurance, your insurer may require one. Please bring it along so your dermatologist can review it and correspond with the GP or specialist who referred you.
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">What we ask for</p>
+    <h2 class="h2 reveal">The information we need to register you</h2>
+    <div class="icards">
+      <article class="icard reveal">
+        <span class="icard__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>About you</h3>
+        <ul>
+          <li>Salutation</li><li>First name and last name</li><li>Gender</li><li>Date of birth</li><li>Mobile phone number</li><li>Email address</li><li>Postal address</li>
+        </ul>
+      </article>
+      <div style="display:grid;gap:18px">
+        <article class="icard reveal">
+          <span class="icard__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v18M3 12h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+          <h3>Your GP</h3>
+          <p>If you would like us to send a copy of your medical reports to your GP:</p>
+          <ul><li>GP name</li><li>GP surgery name</li><li>GP surgery address</li></ul>
+        </article>
+        <article class="icard reveal">
+          <span class="icard__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          <h3>Your insurer</h3>
+          <p>If you would like us to invoice your private health insurer:</p>
+          <ul><li>Name of your insurer</li><li>Membership number</li><li>Authorisation code</li></ul>
+        </article>
+      </div>
+    </div>
+    <div class="callout callout--navy reveal">
+      We can only invoice insurers we have a direct billing agreement with. <a href="/insured-patient-guide/">See the insurers we work with</a>.
+    </div>
+  </section>
+</PatientPage>

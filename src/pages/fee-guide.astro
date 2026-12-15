@@ -1,0 +1,70 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import { feeGroups } from '../data/patients.js';
+---
+<PatientPage
+  title="Fee Guide | Private Dermatologist Costs | The London Skin and Hair Clinic"
+  description="The cost of seeing a private dermatologist at The London Skin and Hair Clinic: consultation fees, tests, procedures, hair and scalp treatments and other services."
+  slug="fee-guide"
+  heading="Our fee guide"
+  lede="Clear prices for consultations, tests and procedures. Once we know your treatment plan, we are happy to give you a more precise quote before your appointment or procedure."
+  image="/images/photos/consult-desk.webp"
+  factsTitle="Consultation fees"
+  facts={[['New skin condition', '£300'], ['New hair or scalp condition', '£395'], ['Follow-up', '£255']]}
+  helpTitle="Need a quote?"
+  helpText="Tell us about your treatment plan and we will give you a precise quote before your appointment or procedure."
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">What you pay for</p>
+    <h2 class="h2 reveal">How our fees work</h2>
+    <div class="prose reveal">
+      <p>Consultation fees cover new or follow-up appointments with your dermatologist. Diagnostic tests, such as blood tests, skin swabs and scrapings, allergy testing and pathology from surgery, are charged separately.</p>
+      <p>Treatments such as injections, cryotherapy (freezing with liquid nitrogen) and outpatient surgery, including biopsies and removal of malignant lesions, are quoted according to the type of treatment and the time it takes.</p>
+    </div>
+    <nav class="ftabs reveal" aria-label="Fee sections">
+      {feeGroups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+  </section>
+
+  <section class="psec" aria-label="Fees">
+    {feeGroups.map((g, i) => (
+      <div class={`fgroup reveal${i === 0 ? ' fgroup--feature' : ''}`} id={g.id}>
+        <div class="fgroup__head"><h3>{g.title}</h3><span>{g.rows.length} items</span></div>
+        <table>
+          <tbody>
+            {g.rows.map(([name, price]) => (<tr><th scope="row">{name}</th><td>{price}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Before you book</p>
+    <h2 class="h2 reveal">Notes on our fees</h2>
+    <div class="prose reveal">
+      <ul>
+        <li>As a private clinic we charge for every appointment, including follow-up appointments, and for each procedure, so that we can keep offering the high level of service, facilities and expertise we are known for.</li>
+        <li>The clinic and our dermatologists are all fee-assured: we bill within the published fee schedules of all UK health insurers. Your insurer may still not cover our charges in full, and you are liable for any charges not covered. Please confirm cover with your insurer before each appointment, diagnostic test (including swabs and blood tests) and treatment (including injections, cryotherapy and biopsies).</li>
+        <li>Insured patients are responsible for making sure their insurer covers the full cost of their appointments, tests and procedures, and for any excess, co-payment or amount their insurer does not cover.</li>
+        <li>Health insurers do not cover psychodermatology or complex dermatology appointments, appointments and procedures for cosmetic conditions, medications or prescription items, or charges for issuing repeat prescriptions.</li>
+        <li>We cannot bill insurers for psychodermatology or complex dermatology appointments, laser consultations or treatment, hyperhidrosis treatment (botulinum injections), surgery for non-medical reasons (such as removing a mole for cosmetic reasons), hair consultations for androgenetic alopecia (male or female pattern hair loss), PRP treatment, trichology consultations, reviews or scalp treatments, or products bought at the clinic.</li>
+        <li>Blood tests, biopsies, allergy tests, bacterial or fungal swabs and skin scrapings carry an additional charge, as do minor procedures such as steroid injections, cryotherapy, biopsies and removal of lesions. Any prescriptions issued are private prescriptions, so you pay the full cost of the medication rather than the NHS rate.</li>
+        <li>Appointments are for a single episode of care and one patient. If you have several conditions, or more than one person would like to be seen, please tell us when you book so we can allow enough time. We may charge a consultation fee for each condition and each person.</li>
+        <li>Patients not seen within 12 months are billed as a new episode of care, at the new consultation fee.</li>
+      </ul>
+    </div>
+    <div class="icards">
+      <article class="icard reveal">
+        <span class="icard__num">£100</span>
+        <h3>Missed appointments</h3>
+        <p>We charge a £100 non-attendance fee if you do not give 24 hours notice that you cannot attend or need to reschedule.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">£10</span>
+        <h3>Payment on the day</h3>
+        <p>Our terms are payment in full on the day of your appointment. Where charges are not settled on the day, we add a £10 processing fee per appointment. <a href="/payment/">Ways to pay</a></p>
+      </article>
+    </div>
+  </section>
+</PatientPage>

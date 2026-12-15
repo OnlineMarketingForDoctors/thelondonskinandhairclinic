@@ -1,0 +1,108 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import { contact } from '../data/site.js';
+
+const hours = [
+  ['Monday', '9:00am to 5:30pm'],
+  ['Tuesday', '9:00am to 5:30pm'],
+  ['Wednesday', '9:00am to 6:00pm'],
+  ['Thursday', '9:00am to 5:30pm'],
+  ['Friday', '9:00am to 5:00pm'],
+  ['Saturday', '9:30am to 5:00pm'],
+];
+---
+<PatientPage
+  title="Coronavirus Guidance | The London Skin and Hair Clinic"
+  description="Coronavirus guidance for patients of The London Skin and Hair Clinic: face coverings, distancing, rescheduling after a positive test and preparing for a video consultation."
+  slug="coronavirus"
+  heading="Coronavirus: what to expect at the clinic"
+  lede="We follow UK government, Public Health England and NHS guidance for independent healthcare on social distancing and PPE. Updated October 2022."
+  image="/images/photos/waiting.webp"
+  facts={[['Face coverings', 'Optional'], ['During procedures', 'Masks worn'], ['Tested positive?', 'Reschedule'], ['Video consultations', 'Available']]}
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">In the clinic</p>
+    <h2 class="h2 reveal">Our current guidance</h2>
+    <div class="icards">
+      <article class="icard reveal">
+        <h3>Face coverings</h3>
+        <p>Patients and staff no longer need to wear face coverings in the clinic. We still supply masks for anyone who would like one, and our staff are happy to wear a mask if you would feel more comfortable. Face coverings are still worn during procedures and close-contact treatments.</p>
+      </article>
+      <article class="icard reveal">
+        <h3>Distancing</h3>
+        <p>We no longer have social distancing rules in place, but where possible please keep space between yourself and others to help reduce the risk of infection.</p>
+      </article>
+      <article class="icard reveal">
+        <h3>If you test positive</h3>
+        <p>Please reschedule your face to face appointment until you test negative. A remote video consultation may be suitable instead, so check with our team first.</p>
+      </article>
+      <article class="icard icard--navy reveal">
+        <h3>A CQC-registered hospital</h3>
+        <p>As a CQC-registered hospital, we continue to operate in line with all government directives for the independent healthcare sector on the COVID response.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Opening hours</p>
+    <h2 class="h2 reveal">When our team is available</h2>
+    <div class="icards">
+      <article class="icard reveal">
+        <dl class="bank bank--light">
+          {hours.map(([d, h]) => (<div><dt>{d}</dt><dd>{h}</dd></div>))}
+        </dl>
+        <p>Excluding bank holidays.</p>
+      </article>
+      <article class="icard reveal">
+        <h3>Contact us</h3>
+        <p>During opening hours our team is available on <a href={contact.phoneHref}>{contact.phone}</a> or by email at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+        <p>Out of hours, you can book medical dermatology appointments directly with our dermatologists online.</p>
+        <p><a class="link-arrow" href={contact.booking}>Book online</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Video consultations</p>
+    <h2 class="h2 reveal">How to prepare for a video consultation</h2>
+    <div class="prose reveal">
+      <p>We use secure videoconferencing for remote consultations. Your appointment confirmation email includes a link you can click to join. For the best consultation, we recommend that you:</p>
+      <ul>
+        <li>Use Chrome as your browser to open your email and the video link.</li>
+        <li>Test that your webcam, speaker and microphone work before your appointment.</li>
+        <li>Use a quiet, well-lit room indoors with a good broadband connection. Please do not plan your appointment while out walking or in a cafe: we want you to have the best possible connection and conditions.</li>
+        <li>You can join on a mobile, but on the mobile version you will only see the dermatologist, not yourself.</li>
+      </ul>
+    </div>
+    <h3 class="h3 reveal">Camera or microphone not working?</h3>
+    <div class="prose reveal">
+      <p>Your computer may be blocking apps from using your camera or microphone. Check the settings below, and make sure https://connect-pabau.com is not in your list of blocked sites.</p>
+    </div>
+    <div class="icards icards--3">
+      <article class="icard reveal">
+        <h3>Chrome</h3>
+        <ul>
+          <li>Open the Chrome menu, then Settings, Advanced, Privacy and Security, Site Settings.</li>
+          <li>Select Camera and make sure Blocked is not selected.</li>
+          <li>Select Microphone and make sure Blocked is not selected.</li>
+        </ul>
+      </article>
+      <article class="icard reveal">
+        <h3>Mac</h3>
+        <ul>
+          <li>Choose Apple menu, then System Preferences.</li>
+          <li>Click Security and Privacy, then Privacy, then Camera.</li>
+          <li>Tick the checkbox next to an app to let it use your camera.</li>
+        </ul>
+      </article>
+      <article class="icard reveal">
+        <h3>Windows</h3>
+        <ul>
+          <li>Press Windows + I, or click the Settings icon in the Start menu.</li>
+          <li>Click Privacy, then choose Camera in the left pane.</li>
+          <li>Turn on "Let apps use my camera" and choose which apps can use it.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</PatientPage>

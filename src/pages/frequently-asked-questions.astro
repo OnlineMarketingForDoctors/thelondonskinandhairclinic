@@ -1,0 +1,80 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+
+// Answers from the live FAQ page, with the clinic's updated fees and answers
+// on same-day procedures and video consultations.
+const groups = [
+  {
+    id: 'booking', title: 'Booking and appointments',
+    items: [
+      { q: 'Do I need a referral to be seen at your clinic?', a: ['You do not need a referral to book an appointment at our clinic. If you have private health insurance, many insurers require a referral before they will cover the fees, so check their requirements with them. If your GP has written a referral for you, please bring it along, as it may hold useful information for your dermatologist.'] },
+      { q: 'How quickly can I get an appointment?', a: ['We offer appointments Monday to Saturday, including lunchtime and evening appointments. If you are self-paying and do not mind which dermatologist you see, we can often book you in within a few days. If you are using private health insurance or would like to see a specific dermatologist, it may take up to a few weeks.'] },
+      { q: 'Do you offer video consultations?', a: ['Yes. Many of our dermatologists offer remote video consultations as well as face to face appointments at our clinic beside Holborn station. For hair loss or scalp conditions we will need to see you in clinic so the dermatologist can examine your scalp and take photographs. For skin cancer or moles we do require you to be seen in person at the clinic for assessment.'] },
+      { q: 'What happens during a dermatology consultation?', a: ['Your dermatologist may review your medical history, ask you a series of questions and examine you. They may need to run additional tests, such as skin swabs, blood tests or a skin biopsy. While your dermatologist may be able to give a diagnosis and treatment plan in a single consultation, in most cases they will want to see you again after a period of time to check how you are responding, and to adjust your treatment plan if needed.'] },
+      { q: 'How long do consultations last?', a: ['We set aside around 15 to 20 minutes for each appointment. If you have several conditions to be treated, or are bringing more than one patient to the appointment, please let us know in advance so we can allow enough time.'] },
+      { q: 'Can I have a procedure on the day of my consultation?', a: ['Procedures are usually booked on a separate day. This gives you time to consider the information first, and many insurers need a medical report before they approve a procedure. However, if you are travelling from far, let us know when you book your appointment and we will do our best to accommodate you.'] },
+    ],
+  },
+  {
+    id: 'fees', title: 'Fees and insurance',
+    items: [
+      { q: 'How much does it cost to see a dermatologist?', a: ['A new skin condition consultation is £300, a new hair or scalp condition consultation is £395, and a follow-up appointment is £255. Consultations for specialised conditions may cost more.', 'Tests such as skin scrapings, swabs, blood tests or biopsies, and procedures such as cryotherapy, injections or surgery, are charged separately. Any medication prescribed is on a private prescription, so your pharmacy will charge the full price rather than the NHS price.'], link: { label: 'View the fee guide', href: '/fee-guide/' } },
+      { q: 'I have private health insurance. Do you bill them directly or do I pay upfront?', a: ['If you have a valid membership number and authorisation code from one of our approved insurers, we can bill them directly for medical consultations and treatment. Without a valid authorisation code, you pay on the day and we give you an invoice to submit to your insurer.', 'Please contact your insurer for approval before every appointment, treatment (including injections and cryotherapy) and test (including blood tests). We cannot bill insurers for laser consultations and treatment, cosmetic treatments or products.'], link: { label: 'Read the insured patient guide', href: '/insured-patient-guide/' } },
+      { q: 'Do you offer NHS appointments?', a: ['We are a private medical dermatology clinic, so we are not associated with the NHS and do not offer NHS appointments. If you would like an NHS appointment, speak to your GP about seeing a dermatologist at your local NHS hospital. This is at your GP\'s discretion.'] },
+    ],
+  },
+  {
+    id: 'prescriptions', title: 'Prescriptions and records',
+    items: [
+      { q: 'Can I get a repeat prescription?', a: ['For a repeat prescription you will usually need a follow-up consultation, so your dermatologist can check how you are responding and whether the medication is still right for you. Some specialist medication can only be prescribed after blood tests.', 'If you are on long-term medication, your dermatologist will tell you whether they can issue repeat prescriptions without an appointment and note this in your medical report. You will need to be seen at least once every 12 months to receive repeat prescriptions, as part of our dermatologists\' duty of care. Not every medication can be repeated without you being seen, in clinic or by video.'], link: { label: 'Request a repeat prescription', href: '/repeat-prescription-request/' } },
+      { q: 'Can I get the medication you prescribe from my GP or on the NHS?', a: ['Our dermatologists are happy to work closely with your GP or other specialists, and can write to your GP to ask whether they would prescribe the medication through the NHS. Some medication can only be prescribed by a dermatologist, not a GP. Whether your GP prescribes is at their discretion, and they work within a prescribing policy and budget.'] },
+      { q: 'Can your team request my records from the NHS, another provider, a specialist or a laboratory?', a: ['Before or during your treatment with us, you may have reports, imaging, blood tests, medical photographs or pathology results from other providers that are relevant to your care. As a private clinic we are not affiliated with the NHS or other clinics and laboratories, so we do not have access to their records, and data protection rules often prevent them sharing information with a third party.', 'The quickest way is for you to ask the provider, specialist, clinic or laboratory where your care took place for the documents, and have them sent to you. Then forward them to us by secure encrypted email (such as Egress) or bring them to your appointment, and we will load them onto our system. Ideally send PDFs in portrait orientation at A4 size.', 'Please do not ask our team or clinicians to contact other providers for copies of your results. We are happy to keep your GP or other care providers informed: give us their details and we will send them a copy of your treatment letter after each appointment.'] },
+    ],
+  },
+  {
+    id: 'dermatology', title: 'About dermatology',
+    items: [
+      { q: 'What is a dermatologist?', a: ['A dermatologist is a doctor who has studied general medicine and then trained further in dermatology: conditions affecting the skin, scalp, hair, genitals, nails and lips, anywhere on the surface of the body. Some dermatologists specialise further, in areas such as hair loss and scalp conditions, allergies, paediatric dermatology or surgical dermatology. A dermatologist must be on the General Medical Council (GMC) specialist register for dermatology.'], link: { label: 'Meet our dermatologists', href: '/find-a-dermatologist/' } },
+      { q: 'What conditions do you treat?', a: ['Our dermatologists diagnose and treat conditions affecting the skin, hair, scalp, genitals, nails and lips, anywhere on the surface of the body. If your condition is not listed on our website, email or call us and we will tell you whether we can help.'], link: { label: 'Browse conditions we treat', href: '/dermatology-conditions/' } },
+    ],
+  },
+];
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+---
+<PatientPage
+  title="Frequently Asked Questions | The London Skin and Hair Clinic"
+  description="Answers to common questions about seeing a private dermatologist at The London Skin and Hair Clinic: referrals, fees, insurance, video consultations, prescriptions and records."
+  slug="frequently-asked-questions"
+  heading="Frequently asked questions"
+  lede="Answers to the questions our patients ask most about booking, fees, insurance, prescriptions and what to expect from a consultation."
+  image="/images/photos/consult-wide.webp"
+  factsTitle="Topics"
+  facts={groups.map((g) => [g.title, String(g.items.length)])}
+  helpTitle="Can't find your answer?"
+  helpText="Call or email and our patient team will help."
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">{total} questions</p>
+    <h2 class="h2 reveal">Browse by topic</h2>
+    <nav class="ftabs reveal" aria-label="FAQ topics">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+  </section>
+
+  {groups.map((g, gi) => (
+    <section class="psec" id={g.id} aria-labelledby={`h-${g.id}`}>
+      <h2 id={`h-${g.id}`} class="h3 reveal">{g.title}</h2>
+      <div class="faqlist">
+        {g.items.map((f, i) => (
+          <details class="qa reveal" open={gi === 0 && i === 0}>
+            <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+            <div class="qa__a">
+              {f.a.map((p) => <p>{p}</p>)}
+              {f.link && <a class="link-arrow" href={f.link.href}>{f.link.label}</a>}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+</PatientPage>
