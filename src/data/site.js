@@ -18,14 +18,58 @@ export const contact = {
   googleReviews: 'https://www.google.com/maps/search/?api=1&query=The+London+Skin+and+Hair+Clinic',
 };
 
+// One-line summaries for the Conditions page, condensed from each condition's
+// page on the live site.
+const CONDITION_DESC = {
+  'dermatology-conditions-acne': 'Spots, blackheads and inflamed breakouts on the face, chest or back, in teenagers and adults.',
+  'contact-dermatitis': 'Dry, inflamed, irritated skin caused by a reaction to something it has touched.',
+  cysts: 'Common, slow-growing lumps beneath the skin, such as epidermoid and pilar cysts.',
+  'eczema-and-dermatitis': 'Dry, itchy, inflamed patches of skin that tend to flare up and settle down again.',
+  'fungal-skin-infection': 'Infections of the skin, hair or nails, such as athlete’s foot and fungal nail infections.',
+  hyperhidrosis: 'Excessive sweating beyond what the body needs to stay cool, in one area or all over.',
+  impetigo: 'A contagious bacterial infection of the skin’s surface that causes crusted sores.',
+  keloids: 'Raised scars that grow beyond the original wound, after cuts, acne, burns or piercings.',
+  melasma: 'Brown, grey or tan patches of darker pigmentation, usually on sun-exposed areas of the face.',
+  milia: 'Tiny white or yellowish bumps just beneath the skin, often around the eyes and cheeks.',
+  moles: 'Checks for new or changing moles, which are usually harmless but can sometimes signal skin cancer.',
+  onycholysis: 'Separation of the nail from the nail bed, starting at the tip of a fingernail or toenail.',
+  psoriasis: 'A long-term inflammatory condition that causes red, scaly patches on the skin, scalp and nails.',
+  rosacea: 'Facial redness, flushing and visible blood vessels, most often in adults between 30 and 60.',
+  scabies: 'An intensely itchy rash caused by tiny mites, spread by close skin-to-skin contact.',
+  'skin-cancer': 'Diagnosis of melanoma, basal cell carcinoma and squamous cell carcinoma, where early detection matters.',
+  urticaria: 'Hives: raised, itchy welts that appear suddenly and can come and go over hours or days.',
+  vitiligo: 'Areas of skin that lose their pigment, leaving pale or white patches.',
+  'warts-verrucas': 'Common, non-cancerous growths caused by HPV, usually on the hands and feet.',
+  'alopecia-areata': 'An autoimmune condition that causes patchy hair loss on the scalp and elsewhere on the body.',
+  'androgenetic-alopecia-female': 'Female pattern hair loss: gradual thinning over the crown and parting.',
+  'androgenetic-alopecia-male': 'Male pattern hair loss: a receding hairline and thinning at the crown.',
+  'excessive-dandruff': 'Persistent, visible flaking of the scalp, often with itching and irritation.',
+  folliculitis: 'Inflamed hair follicles on the scalp, beard area or body.',
+  'frontal-fibrosing-alopecia': 'A scarring form of hair loss that gradually moves the hairline and temples back.',
+  'lichen-planopilaris': 'Scarring hair loss with redness, scaling and irritation around the hair follicles.',
+  'scarring-alopecia': 'A group of conditions that destroy hair follicles and cause permanent hair loss.',
+  'seborrhoeic-dermatitis-scalp': 'Redness, flaking and a greasy, yellowish scale on an irritated scalp.',
+  'tinea-capitis': 'Scalp ringworm: a fungal infection of the scalp and hair, most common in children.',
+  'cradle-cap': 'Scaly, greasy patches on a baby’s scalp in the first few months, which are harmless.',
+  'epidermolysis-bullosa': 'A rare inherited condition that makes the skin fragile and prone to blistering.',
+  'haemangioma-of-infancy': 'Common vascular birthmarks that grow in early infancy and then slowly shrink.',
+  molluscum: 'A common viral infection in children that causes small clusters of raised bumps.',
+  balanitis: 'Inflammation of the head of the penis, often with inflammation of the foreskin.',
+  'genital-warts': 'Small, fleshy growths in the genital or anal area caused by HPV.',
+};
+
+const CONDITIONS_PAGE = '/dermatology-conditions/';
+
 export const conditions = [
   {
     id: 'skin',
     title: 'Skin conditions',
     blurb: 'Rashes, spots, lumps, moles and pigmentation, from first diagnosis to long-term care.',
+    intro: 'From acne and eczema to changing moles and skin cancer checks, our consultant dermatologists diagnose and manage conditions of the skin and nails. Most are diagnosed at your first consultation, with tests such as a biopsy arranged in clinic when needed.',
     image: '/images/ai/skin-profile.webp',
     alt: 'Profile of a woman with clear, healthy skin lit against a navy backdrop',
-    href: u('dermatology-conditions'),
+    photo: '/images/photos/dermatoscope-face.webp',
+    photoAlt: 'A dermatologist examining a patient’s face through a dermatoscope',
     links: [
       ['Acne', 'dermatology-conditions-acne'], ['Contact Dermatitis', 'contact-dermatitis'], ['Cysts', 'cysts'],
       ['Eczema and Dermatitis', 'eczema-and-dermatitis'], ['Fungal Skin Infection', 'fungal-skin-infection'],
@@ -38,10 +82,13 @@ export const conditions = [
   {
     id: 'hair',
     title: 'Hair loss and scalp',
+    pageTitle: 'Hair loss and scalp conditions',
     blurb: 'Thinning, shedding, patches and an itchy or flaky scalp, assessed by hair specialists.',
+    intro: 'Hair loss can be distressing, and the cause is not always obvious. Dermatologists with a special interest in hair examine your scalp, take photographs and arrange tests such as a scalp biopsy where needed. Hair and scalp consultations take place in clinic so your scalp can be examined properly.',
     image: '/images/ai/hair-scalp.webp',
     alt: 'A woman running her fingers through long dark hair, seen from behind',
-    href: u('dermatology-conditions'),
+    photo: '/images/photos/scalp-exam.webp',
+    photoAlt: 'A dermatologist examining a patient’s scalp with a dermatoscope',
     links: [
       ['Alopecia Areata', 'alopecia-areata'], ['Androgenetic Alopecia (Female)', 'androgenetic-alopecia-female'],
       ['Androgenetic Alopecia (Male)', 'androgenetic-alopecia-male'], ['Excessive Dandruff', 'excessive-dandruff'],
@@ -53,26 +100,40 @@ export const conditions = [
   {
     id: 'children',
     title: 'Children and babies',
+    pageTitle: 'Children’s skin conditions',
     blurb: 'Paediatric dermatology in a calm setting, with a play corner for younger patients.',
+    intro: 'Our paediatric dermatologists see babies, children and teenagers. Appointments are unhurried, explanations are pitched for parents and children alike, and younger patients have a play corner while they wait.',
     image: '/images/photos/baby.webp',
     alt: 'A toddler sitting up on the examination couch at the clinic',
-    href: u('dermatology-conditions'),
+    photo: '/images/photos/child-scope.webp',
+    photoAlt: 'A dermatologist examining a young boy’s skin with a dermatoscope',
     links: [
-      ['Acne', 'dermatology-conditions-acne'], ['Cradle Cap', 'cradle-cap'], ['Eczema and Dermatitis', 'eczema-and-dermatitis'],
+      ['Acne', 'dermatology-conditions-acne', 'Teenage breakouts, managed early to clear spots and reduce the risk of scarring.'],
+      ['Cradle Cap', 'cradle-cap'],
+      ['Eczema and Dermatitis', 'eczema-and-dermatitis', 'Dry, itchy, inflamed skin that is very common in babies and children and tends to flare and settle.'],
       ['Epidermolysis Bullosa', 'epidermolysis-bullosa'], ['Haemangioma of Infancy', 'haemangioma-of-infancy'],
-      ['Molluscum', 'molluscum'], ['Impetigo', 'impetigo'], ['Rosacea', 'rosacea'],
+      ['Molluscum', 'molluscum'],
+      ['Impetigo', 'impetigo', 'A contagious skin infection that is most common in young children and causes crusted sores.'],
+      ['Rosacea', 'rosacea', 'Facial redness, flushing and spots, which can occasionally affect children as well as adults.'],
     ],
   },
   {
     id: 'sexual',
     title: 'Sexual health',
+    pageTitle: 'Sexual health conditions',
     blurb: 'Discreet, private assessment of genital skin conditions by a consultant.',
+    intro: 'Discreet, private assessment of genital skin conditions by a consultant dermatologist, in a confidential setting. If you are unsure whether we can help, call us and we will advise.',
     image: '/images/ai/private-door.webp',
     alt: 'A private consultation room door with warm light behind frosted glass',
-    href: u('dermatology-conditions'),
     links: [['Balanitis', 'balanitis'], ['Genital Warts', 'genital-warts']],
   },
-].map((g) => ({ ...g, links: g.links.map(([label, slug]) => ({ label, href: u(slug) })) }));
+].map((g) => ({
+  ...g,
+  pageTitle: g.pageTitle || g.title,
+  href: `${CONDITIONS_PAGE}#${g.id}`,
+  links: g.links.map(([label, slug, desc]) => ({ label, href: u(slug), desc: desc || CONDITION_DESC[slug] })),
+}));
+
 
 export const treatments = [
   {
@@ -270,7 +331,7 @@ export const faqs = [
 ];
 
 export const navMain = [
-  { label: 'Conditions', href: u('dermatology-conditions'), mega: 'conditions' },
+  { label: 'Conditions', href: CONDITIONS_PAGE, mega: 'conditions' },
   { label: 'Treatments', href: u('dermatology-treatments'), mega: 'treatments' },
   { label: 'Dermatologists', href: u('find-a-dermatologist') },
   { label: 'Fees', href: u('fee-guide') },
