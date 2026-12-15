@@ -1366,3 +1366,4 @@ html:has(.cnav) { scroll-padding-top: 150px; }
   .hdr__phone-num { font-size: 1.02rem; }
   .hdr__cta { padding: 10px 14px; font-size: 0.7rem; }
 }
+.chelp__bg--flip { transform: scaleX(-1); } /* mirrored so the receptionist sits on the right, clear of the card */
