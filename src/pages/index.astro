@@ -14,9 +14,7 @@ const igPosts = Array.from({ length: 8 }, (_, i) => `/images/instagram/post-${i 
 >
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
-    <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="/images/hero-poster.webp" data-hero-video aria-hidden="true">
-      <source src="/video/hero.mp4" type="video/mp4" />
-    </video>
+    <video class="hero__video" muted loop playsinline preload="none" poster="/images/hero-poster.webp" data-hero-video data-src="/video/hero.mp4" aria-hidden="true"></video>
     <div class="hero__shade" aria-hidden="true"></div>
 
     <button class="hero__play load-in" style="--d:5.5" type="button" data-vbox-open aria-haspopup="dialog">
@@ -31,6 +29,15 @@ const igPosts = Array.from({ length: 8 }, (_, i) => `/images/instagram/post-${i 
         <h1 id="hero-title" class="hero__title load-in" style="--d:0">
           Expert care for your skin and hair in the heart of London
         </h1>
+        <div class="hero__inline load-in" style="--d:0.6">
+          <video class="hero__inline-video" muted loop playsinline preload="none" poster="/images/hero-poster.webp" data-hero-video data-src="/video/hero-mobile.mp4" aria-hidden="true"></video>
+          <button class="hero__inline-play" type="button" data-vbox-open aria-haspopup="dialog">
+            <span class="hero__play-btn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            </span>
+            <span class="hero__play-label">Play video</span>
+          </button>
+        </div>
         <p class="hero__sub load-in" style="--d:1">
           Consultant dermatologists who diagnose and treat skin, hair and nail conditions in adults and children, at a modern private clinic beside Holborn station.
         </p>
@@ -464,29 +471,36 @@ const igPosts = Array.from({ length: 8 }, (_, i) => `/images/instagram/post-${i 
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Hero video: smaller file on phones, pause when off-screen or reduced motion */
-  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  if (video) {
-    if (window.innerWidth < 760) {
-      video.querySelector('source')?.setAttribute('src', '/video/hero-mobile.mp4');
-      video.load();
-    }
-    if (reduce) video.pause();
-    else new IntersectionObserver(([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause())).observe(video);
-  }
+  /* Hero loops: the full-bleed background on desktop, the inline frame on phones.
+     Only the one that is displayed is loaded and played, and only while on screen. */
+  const loops = [...document.querySelectorAll<HTMLVideoElement>('[data-hero-video]')];
+  const shown = (v: HTMLVideoElement) => getComputedStyle(v).display !== 'none' && getComputedStyle(v.parentElement!).display !== 'none';
+  const onScreen = new Map<HTMLVideoElement, boolean>();
+  const sync = () => loops.forEach((v) => {
+    if (shown(v)) {
+      if (!v.getAttribute('src')) { v.src = v.dataset.src || ''; }
+      if (!reduce && onScreen.get(v) && !document.body.classList.contains('vbox-open')) v.play().catch(() => {});
+      else v.pause();
+    } else v.pause();
+  });
+  const loopIO = new IntersectionObserver((entries) => { entries.forEach((e) => onScreen.set(e.target as HTMLVideoElement, e.isIntersecting)); sync(); });
+  loops.forEach((v) => loopIO.observe(v));
+  window.matchMedia('(max-width: 900px)').addEventListener('change', sync);
 
   /* Video lightbox */
   const vbox = document.querySelector<HTMLDialogElement>('[data-vbox]');
   const vboxVideo = document.querySelector<HTMLVideoElement>('[data-vbox-video]');
-  const vboxOpen = document.querySelector<HTMLButtonElement>('[data-vbox-open]');
-  if (vbox && vboxVideo && vboxOpen) {
-    vboxOpen.addEventListener('click', () => {
+  const vboxOpeners = [...document.querySelectorAll<HTMLButtonElement>('[data-vbox-open]')];
+  let lastOpener: HTMLButtonElement | null = null;
+  if (vbox && vboxVideo && vboxOpeners.length) {
+    vboxOpeners.forEach((btn) => btn.addEventListener('click', () => {
+      lastOpener = btn;
       vbox.showModal();
       document.body.classList.add('vbox-open');
-      video?.pause();
+      loops.forEach((v) => v.pause());
       vboxVideo.currentTime = 0;
       vboxVideo.play().catch(() => {});
-    });
+    }));
     const close = () => vbox.open && vbox.close();
     vbox.querySelector('[data-vbox-close]')?.addEventListener('click', close);
     // click on the dark backdrop (outside the frame) closes
@@ -494,8 +508,8 @@ const igPosts = Array.from({ length: 8 }, (_, i) => `/images/instagram/post-${i 
     vbox.addEventListener('close', () => {
       vboxVideo.pause();
       document.body.classList.remove('vbox-open');
-      if (video && !reduce) video.play().catch(() => {});
-      vboxOpen.focus();
+      sync();
+      lastOpener?.focus();
     });
   }
 

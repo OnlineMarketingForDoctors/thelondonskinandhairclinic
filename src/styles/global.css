@@ -306,6 +306,17 @@ address { font-style: normal; }
 .hero__play-label { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); }
 @media (prefers-reduced-motion: reduce) { .hero__play-btn::before, .hero__play-btn::after { animation: none; opacity: 0; } }
 
+/* Inline hero video (phones and tablets only) */
+.hero__inline { display: none; position: relative; margin-top: 24px; border-radius: var(--r-lg); overflow: hidden; background: var(--navy-deep); box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.18); }
+.hero__inline-video { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+.hero__inline::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(26, 48, 72, 0.55) 0%, rgba(26, 48, 72, 0) 55%); pointer-events: none; }
+.hero__inline-play {
+  position: absolute; z-index: 1; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 12px;
+  padding: 0; border: 0; background: none; cursor: pointer; color: var(--white);
+}
+.hero__inline-play .hero__play-btn { width: 56px; height: 56px; }
+.hero__inline-play .hero__play-label { font-size: 0.72rem; }
+
 /* Video lightbox */
 .vbox { width: min(1100px, 92vw); max-width: none; max-height: none; padding: 0; border: 0; background: transparent; overflow: visible; }
 .vbox::backdrop { background: rgba(10, 22, 42, 0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -352,12 +363,15 @@ body.vbox-open { overflow: hidden; }
   .hero { align-items: flex-end; }
   .hero__inner { grid-template-columns: 1fr; padding-bottom: 60px; }
   .hero__shade { background: linear-gradient(0deg, rgba(26, 48, 72, 0.96) 0%, rgba(26, 48, 72, 0.85) 55%, rgba(26, 48, 72, 0.35) 100%); }
-  /* On phones the copy fills the hero, so the button sits above it as a row */
-  .hero__inner { padding-top: calc(var(--hdr-h) + 120px); }
-  .hero__play { left: var(--gutter); top: calc(var(--hdr-h) + 28px); translate: none; grid-auto-flow: column; align-items: center; gap: 14px; }
-  .hero__play-btn { width: 64px; height: 64px; }
-  .hero__play-btn svg { width: 24px; height: 24px; }
-  .hero__play-label { font-size: 0.7rem; }
+  /* On phones and tablets: brand gradient instead of the background loop,
+     and the video sits in a frame between the headline and the text */
+  .hero { background:
+    radial-gradient(120% 60% at 100% 0%, rgba(239, 131, 81, 0.22) 0%, rgba(239, 131, 81, 0) 60%),
+    radial-gradient(90% 50% at 0% 100%, rgba(68, 105, 143, 0.55) 0%, rgba(68, 105, 143, 0) 70%),
+    var(--grad-navy); }
+  .hero__video, .hero__shade, .hero__play { display: none; }
+  .hero__inner { padding-top: calc(var(--hdr-h) + 24px); }
+  .hero__inline { display: block; }
   .hero__scroll { display: none; }
 }
 @media (max-width: 520px) {
