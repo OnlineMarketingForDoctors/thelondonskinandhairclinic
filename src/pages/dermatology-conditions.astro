@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import { conditions, contact } from '../data/site.js';
 
 const [skin, hair, kids, sexual] = conditions;
-const total = new Set(conditions.flatMap((g) => g.links.map((l) => l.href))).size;
 const arrow = '<svg viewBox="0 0 18 10" width="18" height="10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <Base
@@ -30,7 +29,7 @@ const arrow = '<svg viewBox="0 0 18 10" width="18" height="10" aria-hidden="true
       </div>
 
       <div class="phero__index load-in" style="--d:4">
-        <p class="phero__index-title">{total} conditions in four areas</p>
+        <p class="phero__index-title">Browse by area</p>
         <ul>
           {conditions.map((g) => (
             <li>
