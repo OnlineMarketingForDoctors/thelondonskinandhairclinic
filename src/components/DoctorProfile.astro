@@ -1,0 +1,250 @@
+---
+// Shared layout for a specialist's profile page. Pass a profile object from
+// src/data/profiles/. Sections with no data are left out.
+import { contact } from '../data/site.js';
+import { dermatologists } from '../data/dermatologists.js';
+
+const { p } = Astro.props;
+const me = dermatologists.find((d) => d.slug === p.slug);
+const insurerList = me?.insurers?.filter((i) => i !== 'Self-paying') ?? [];
+// Other specialists with the same focus (hair first, then children), for the "you may also like" row
+const related = dermatologists
+  .filter((d) => d.slug !== p.slug && (me?.hair ? d.hair : me?.children ? d.children : true))
+  .slice(0, 4);
+const initials = (name) => name.replace(/^(Dr|Miss|Mr|Mrs|Ms|Professor)\s+/, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+const sections = [
+  ['about', 'About'],
+  ['expertise', 'Expertise'],
+  ['availability', 'Availability and fees'],
+  ['background', 'Qualifications'],
+  p.publications?.length || p.media?.length ? ['research', 'Research and media'] : null,
+].filter(Boolean);
+const icons = {
+  hair: '<path d="M8 26c0-8 3-14 8-18 5 4 8 10 8 18M12 26c0-5 1.5-9 4-12 2.5 3 4 7 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  mind: '<path d="M16 6c-5.5 0-10 4-10 9 0 3 1.6 5.6 4 7.2V27h8v-3h3a3 3 0 003-3v-3l2-1-2-4c0-4-3.5-7-8-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 14c1-2 5-2 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  skin: '<circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  children: '<circle cx="16" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 27c0-5 3.6-9 8-9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+};
+---
+<!-- PROFILE HERO -->
+<section class="prohero" aria-labelledby="pro-name">
+  <div class="wrap prohero__grid">
+    <div class="prohero__copy">
+      <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li><li><a href="/find-a-dermatologist/">Dermatologists</a></li><li aria-current="page">{p.name}</li></ol>
+      </nav>
+      <h1 id="pro-name" class="phero__title load-in" style="--d:1">{p.name}</h1>
+      <p class="prohero__role load-in" style="--d:1.5">{p.role}<span>{p.letters}</span></p>
+      <p class="phero__lede load-in" style="--d:2">{p.intro}</p>
+      {p.highlights?.length > 0 && (
+        <ul class="prohero__chips load-in" style="--d:2.5">
+          {p.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      )}
+      <div class="phero__ctas load-in" style="--d:3">
+        <a class="btn btn--amber btn--lg" href={contact.booking}>Book with {p.shortName}</a>
+        <a class="btn btn--glass btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
+      </div>
+    </div>
+    <div class="prohero__media load-in" style="--d:1.5">
+      <figure class="prohero__photo">
+        <img src={p.photo} alt={p.photoAlt} width={p.photoSize[0]} height={p.photoSize[1]} fetchpriority="high" />
+      </figure>
+      {p.schedule?.length > 0 && (
+        <div class="prohero__clinic">
+          <p class="prohero__clinic-title">Clinic times</p>
+          {p.schedule.map((s) => (
+            <p><strong>{s.day}</strong> {s.hours}{s.note && <span>{s.note}</span>}</p>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION NAV -->
+<nav class="cnav" aria-label="Profile sections">
+  <div class="wrap cnav__inner">
+    <ul>
+      {sections.map(([id, label]) => <li><a href={`#${id}`} data-cnav-link={id}>{label}</a></li>)}
+    </ul>
+    <a class="btn btn--amber cnav__book" href={contact.booking}>Book with {p.shortName}</a>
+  </div>
+</nav>
+
+<!-- TESTIMONIALS -->
+{p.testimonials?.length > 0 && (
+  <section class="protest" aria-label={`What patients say about ${p.name}`}>
+    <div class="wrap">
+      <ul class="protest__list">
+        {p.testimonials.map((t) => (
+          <li class="protest__item reveal">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <blockquote><p>{t.quote}</p></blockquote>
+            <p class="protest__name">{t.name}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<!-- ABOUT + AT A GLANCE -->
+<section class="cgroup proabout" id="about" data-cgroup aria-labelledby="h-about">
+  <div class="wrap proabout__grid">
+    <div>
+      <h2 id="h-about" class="h2 reveal">Why see {p.name}</h2>
+      {p.why.map((para) => <p class="proabout__p reveal">{para}</p>)}
+    </div>
+    {p.glance?.length > 0 && (
+      <aside class="proglance reveal" aria-labelledby="h-glance">
+        <h3 id="h-glance">At a glance</h3>
+        <ul>{p.glance.map((g) => <li>{g}</li>)}</ul>
+        <a class="btn btn--amber btn--block" href={contact.booking}>Book with {p.shortName}</a>
+      </aside>
+    )}
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="cgroup proexp" id="expertise" data-cgroup aria-labelledby="h-exp">
+  <div class="wrap">
+    <h2 id="h-exp" class="h2 h2--light reveal">Areas of expertise</h2>
+    <p class="cgroup__intro cgroup__intro--light reveal">{p.shortName} diagnoses and treats a wide range of conditions, including:</p>
+    <ul class="proexp__list">
+      {p.expertise.map((e) => (
+        <li class="proexp__item reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true" set:html={icons[e.icon] || icons.skin} />
+          <h3>{e.title}</h3>
+          <p>{e.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- AVAILABILITY AND FEES -->
+<section class="cgroup proavail" id="availability" data-cgroup aria-labelledby="h-avail">
+  <div class="wrap proavail__grid">
+    <div class="proavail__card reveal">
+      <h2 id="h-avail" class="h3">Clinic times</h2>
+      <dl class="proavail__times">
+        {p.schedule.map((s) => (<div><dt>{s.day}</dt><dd>{s.hours}{s.note && <span>{s.note}</span>}</dd></div>))}
+      </dl>
+      {p.scheduleNote && <p class="proavail__note">{p.scheduleNote}</p>}
+      <a class="btn btn--amber" href={contact.booking}>See available times</a>
+    </div>
+    <div class="proavail__card reveal">
+      <h2 class="h3">Insurers and fees</h2>
+      <p>{p.insurers}</p>
+      {insurerList.length > 0 && (
+        <>
+          <p class="proavail__label">Recognised by</p>
+          <ul class="chip-list">{insurerList.map((i) => <li>{i}</li>)}</ul>
+        </>
+      )}
+      <a class="link-arrow" href="https://thelondonskinandhairclinic.com/fee-guide/">View the fee guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUALIFICATIONS, TRAINING, ROLES -->
+<section class="cgroup probg" id="background" data-cgroup aria-labelledby="h-bg">
+  <div class="wrap">
+    <h2 id="h-bg" class="h2 reveal">Qualifications and experience</h2>
+    <div class="probg__grid">
+      <div class="probg__col reveal">
+        <h3>Qualifications and memberships</h3>
+        <ul class="probg__ticks">{p.qualifications.map((q) => <li>{q}</li>)}</ul>
+      </div>
+      <div class="probg__col reveal">
+        <h3>Education and training</h3>
+        {p.training.map((t) => <p>{t}</p>)}
+      </div>
+      {p.roles?.length > 0 && (
+        <div class="probg__col reveal">
+          <h3>NHS and academic roles</h3>
+          {p.roles.map((t) => <p>{t}</p>)}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH AND MEDIA -->
+{(p.publications?.length > 0 || p.media?.length > 0) && (
+  <section class="cgroup proresearch" id="research" data-cgroup aria-labelledby="h-research">
+    <div class="wrap proresearch__grid">
+      {p.publications?.length > 0 && (
+        <div class="reveal">
+          <h2 id="h-research" class="h2">Research and publications</h2>
+          <p class="cgroup__intro">{p.researchIntro}</p>
+          <details class="propubs">
+            <summary>Selected peer-reviewed publications ({p.publications.length})</summary>
+            <ol>{p.publications.map((pub) => <li>{pub}</li>)}</ol>
+          </details>
+        </div>
+      )}
+      {p.media?.length > 0 && (
+        <div class="reveal">
+          <h2 class="h2">In the media</h2>
+          <p class="cgroup__intro">{p.mediaIntro}</p>
+          <ul class="promedia">
+            {p.media.map((m) => (
+              <li>
+                {m.href
+                  ? <a href={m.href} target="_blank" rel="noopener"><span class="promedia__outlet">{m.outlet}</span><span class="promedia__title">{m.title}</span><span class="promedia__date">{m.date}</span></a>
+                  : <div><span class="promedia__outlet">{m.outlet}</span><span class="promedia__title">{m.title}</span><span class="promedia__date">{m.date}</span></div>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<!-- RELATED SPECIALISTS -->
+{related.length > 0 && (
+  <section class="prorel" aria-labelledby="h-rel">
+    <div class="wrap">
+      <div class="prorel__head">
+        <h2 id="h-rel" class="h2 reveal">{me?.hair ? 'Other hair and scalp specialists' : 'Other specialists'}</h2>
+        <a class="link-arrow reveal" href="/find-a-dermatologist/">See all our specialists</a>
+      </div>
+      <ul class="prorel__list">
+        {related.map((d) => (
+          <li class="reveal">
+            <a class="prorel__card" href={d.href}>
+              <span class="prorel__photo">
+                {d.photo ? <img src={d.photo} alt="" loading="lazy" width="300" height="300" /> : <span aria-hidden="true">{initials(d.name)}</span>}
+              </span>
+              <span class="prorel__name">{d.name}</span>
+              <span class="prorel__role">{d.role}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<!-- BOOK -->
+<section class="chelp" aria-labelledby="h-probook">
+  <img class="chelp__bg" src="/images/photos/reception.webp" alt="" width="1600" height="1067" loading="lazy" />
+  <div class="wrap chelp__inner">
+    <div class="chelp__card reveal">
+      <h2 id="h-probook" class="h2">Book a consultation with {p.name}</h2>
+      <p>Book online at any time, or call our team and we will find an appointment that suits you.</p>
+      <div class="chelp__ctas">
+        <a class="btn btn--amber btn--lg" href={contact.booking}>Book with {p.shortName}</a>
+        <a class="btn btn--outline btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
+      </div>
+      <a class="link-arrow" href={`mailto:${contact.email}`}>Email {contact.email}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/section-nav.ts';
+</script>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import DoctorProfile from '../components/DoctorProfile.astro';
+import p from '../data/profiles/alia-ahmed.js';
+---
+<Base
+  title={`${p.name}, ${p.role} | The London Skin and Hair Clinic`}
+  description="Dr Alia Ahmed is a Consultant Dermatologist specialising in hair loss, scalp conditions and psychodermatology for adults, young people and children, with Saturday clinics in Holborn."
+>
+  <DoctorProfile p={p} />
+</Base>

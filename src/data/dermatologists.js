@@ -4,6 +4,9 @@
 // Profile links point at the live site until the profile pages are rebuilt.
 export const INSURERS = ["AXA", "Aetna", "Allianz", "Aviva", "BUPA", "Blue Cross Blue Shield", "Cigna", "Exeter Family Friendly", "GeoBlue", "HTH Worldwide", "Healix", "Vitality", "WPA"];
 
+// Profiles rebuilt on the new site link internally; the rest go to the live site.
+const BUILT = new Set(['dermatologist-dr-alia-ahmed']);
+
 export const dermatologists = [
   {
     "name": "Dr Morteza Moatamedi",
@@ -588,4 +591,4 @@ export const dermatologists = [
       "WPA"
     ]
   }
-].map((d) => ({ ...d, href: `https://thelondonskinandhairclinic.com/${d.slug}/` }));
+].map((d) => ({ ...d, href: BUILT.has(d.slug) ? `/${d.slug}/` : `https://thelondonskinandhairclinic.com/${d.slug}/` }));
