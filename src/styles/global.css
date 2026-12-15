@@ -372,12 +372,13 @@ body.vbox-open { overflow: hidden; }
   .hero__video, .hero__shade, .hero__play { display: none; }
   .hero__inner { padding-top: calc(var(--hdr-h) + 24px); }
   .hero__inline { display: block; }
+  .hero__badges { justify-self: center; justify-content: center; }
   .hero__scroll { display: none; }
 }
 @media (max-width: 520px) {
   .hero__points li { font-size: 0.96rem; }
   .hero__ctas .btn { width: 100%; }
-  .hero__badges { gap: 8px; flex-wrap: nowrap; }
+  .hero__badges { gap: 8px; }
   .gbadge { padding: 10px 12px 10px 10px; gap: 8px; }
   .gbadge__g { width: 40px; height: 40px; }
   .gbadge__g svg { width: 26px; height: 26px; }
