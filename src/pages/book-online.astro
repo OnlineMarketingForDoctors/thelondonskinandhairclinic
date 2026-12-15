@@ -12,7 +12,7 @@ import { contact } from '../data/site.js';
   lede="Choose your appointment, your dermatologist and a time that suits you, on your phone, tablet or computer. Online booking is open 24 hours a day, even when the clinic is closed."
   image="/images/photos/group-team.webp"
   imagePos="50% 20%"
-  ctaHref={PABAU}
+  ctaHref="#book"
   ctaLabel="Book online now"
   factsTitle="Online booking"
   facts={[['Open', '24 hours a day'], ['Holding fee', '£25'], ['Refundable with', '24 hours notice'], ['Confirmation', 'SMS and email']]}
@@ -21,15 +21,19 @@ import { contact } from '../data/site.js';
   closingTitle="Book your appointment in a few minutes"
   closingText="See live availability for all of our consultant dermatologists and choose the time that suits you."
 >
-  <section class="psec">
-    <div class="bookcta reveal">
-      <div>
-        <p class="psec__eyebrow">Live availability</p>
-        <h2 class="h2">See availability and book now</h2>
-        <p>Pick a skin, hair and scalp, or follow-up appointment, then choose a dermatologist or the soonest available time.</p>
-      </div>
-      <a class="btn btn--amber btn--lg" href={PABAU}>Book online now</a>
+  <section class="psec" id="book" aria-labelledby="h-book">
+    <p class="psec__eyebrow">Live availability</p>
+    <h2 id="h-book" class="h2">Choose your appointment and time</h2>
+    <p class="pabau__intro">Pick a skin, hair and scalp, or follow-up appointment, then choose a dermatologist or "Anyone" for the soonest available time.</p>
+    <div class="pabau">
+      <iframe
+        src={PABAU}
+        title="Online booking for The London Skin and Hair Clinic"
+        allow="payment"
+        loading="eager"
+      ></iframe>
     </div>
+    <p class="pabau__fallback">Booking not loading? <a href={PABAU} target="_blank" rel="noopener">Open online booking in a new tab</a> or call <a href={contact.phoneHref}>{contact.phone}</a>.</p>
   </section>
 
   <section class="psec">

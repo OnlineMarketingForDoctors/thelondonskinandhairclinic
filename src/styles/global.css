@@ -1395,3 +1395,15 @@ html:has(.cnav) { scroll-padding-top: 150px; }
 .icard--navy a { color: var(--amber); }
 .mega--contact { width: 300px; }
 .hdr__nav > ul > li:has(.mega--contact) { position: relative; }
+
+/* Book online: embedded Pabau booking */
+.pabau__intro { margin-top: 14px; color: var(--muted); font-size: 1.06rem; max-width: 60ch; }
+.pabau { margin-top: 26px; border-radius: var(--r-xl); overflow: hidden; background: var(--white); border: 1px solid var(--mist); box-shadow: var(--sh-lg); }
+.pabau iframe { display: block; width: 100%; height: clamp(760px, 110vh, 1150px); border: 0; }
+.pabau__fallback { margin-top: 14px; font-size: 0.95rem; color: var(--muted); }
+.pabau__fallback a { color: var(--amber-deep); font-weight: 700; }
+#book { scroll-margin-top: 160px; }
+@media (max-width: 680px) {
+  .pabau { margin-inline: calc(var(--gutter) * -1); border-radius: 0; border-inline: 0; }
+  .pabau iframe { height: 85svh; min-height: 640px; }
+}
