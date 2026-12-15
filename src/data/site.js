@@ -381,6 +381,7 @@ export const navMain = [
   { label: 'Treatments', href: TREATMENTS_PAGE, mega: 'treatments' },
   { label: 'Dermatologists', href: '/find-a-dermatologist/' },
   { label: 'Fees', href: '/fee-guide/' },
+  { label: 'For patients', href: '/patient-registration/', mega: 'patients' },
   { label: 'About', href: u('our-vision-mission-and-values') },
   { label: 'Contact', href: u('contact-our-clinic') },
 ];
@@ -395,3 +396,20 @@ export const patientLinks = [
 export const legalLinks = [
   ['Privacy Policy', u('privacy-policy')], ['Terms and Conditions', '/terms-and-conditions/'], ['CMA 2014 Order', u('cma-2014-order')],
 ].map(([label, href]) => ({ label, href }));
+
+// "For patients" dropdown, grouped as on the live site's menu
+export const patientsMenu = [
+  {
+    title: 'Helpful information',
+    links: [
+      ['Patient registration', '/patient-registration/'], ['Fee guide', '/fee-guide/'],
+      ['Insured patient guide', '/insured-patient-guide/'], ['Repeat prescription request', '/repeat-prescription-request/'],
+      ['FAQs', '/frequently-asked-questions/'], ['Terms and conditions', '/terms-and-conditions/'],
+      ['Coronavirus', '/coronavirus/'], ['Payment', '/payment/'],
+    ].map(([label, href]) => ({ label, href })),
+  },
+  {
+    title: 'Alternative languages',
+    links: [{ label: 'Dermatologie privée', href: '/dermatologie-privee/', lang: 'fr' }],
+  },
+];

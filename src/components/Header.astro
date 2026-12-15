@@ -1,6 +1,6 @@
 ---
-import { navMain, conditions, treatments, contact } from '../data/site.js';
-const megas = { conditions, treatments };
+import { navMain, conditions, treatments, patientsMenu, contact } from '../data/site.js';
+const megas = { conditions, treatments, patients: patientsMenu };
 ---
 <header class="hdr" data-header>
   <div class="hdr__bar">
@@ -14,13 +14,13 @@ const megas = { conditions, treatments };
           <li class={item.mega ? 'has-mega' : ''}>
             <a href={item.href}>{item.label}</a>
             {item.mega && (
-              <div class="mega">
+              <div class={`mega mega--${item.mega}`}>
                 <div class="mega__inner">
                   {megas[item.mega].map((g) => (
                     <div class="mega__col">
                       {g.href ? <a class="mega__title" href={g.href}>{g.title}</a> : <p class="mega__title">{g.title}</p>}
                       <ul>
-                        {g.links.slice(0, 10).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+                        {g.links.slice(0, 10).map((l) => <li><a href={l.href} lang={l.lang}>{l.label}</a></li>)}
                       </ul>
                     </div>
                   ))}
@@ -55,7 +55,16 @@ const megas = { conditions, treatments };
   <div class="mnav" id="mnav" hidden>
     <nav aria-label="Mobile">
       <ul>
-        {navMain.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {navMain.map((item) => item.mega === 'patients' ? (
+          <li>
+            <details class="mnav__sub">
+              <summary>{item.label}</summary>
+              <ul>
+                {patientsMenu.flatMap((g) => g.links).map((l) => <li><a href={l.href} lang={l.lang}>{l.label}</a></li>)}
+              </ul>
+            </details>
+          </li>
+        ) : <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
       <a class="mnav__phone" href={contact.phoneHref}><span>Call us now</span>{contact.phone}</a>
       <a class="btn btn--amber btn--block" href={contact.booking}>Book a consultation</a>

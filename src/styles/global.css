@@ -228,7 +228,7 @@ address { font-style: normal; }
 [aria-expanded='true'] .burger i:nth-child(2) { opacity: 0; }
 [aria-expanded='true'] .burger i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 1480px) {
+@media (min-width: 0) { /* compact menu text at every width: the full menu no longer fits the 1480px bar at a larger size */
   .hdr__nav > ul { gap: 18px; }
   .hdr__nav > ul > li > a { font-size: 0.74rem; letter-spacing: 0.07em; }
   .hdr__actions { gap: 16px; }
@@ -1343,3 +1343,26 @@ html:has(.cnav) { scroll-padding-top: 150px; }
 .callout a { color: var(--amber-deep); font-weight: 700; }
 .qa__a p + p { margin-top: 12px; }
 .faqlist { margin-top: 18px; }
+
+/* "For patients" dropdown: compact two-column panel */
+.mega--patients { width: min(620px, calc(100vw - 2 * var(--gutter))); }
+.mega--patients .mega__inner { grid-auto-flow: row; grid-template-columns: 1.5fr 1fr; }
+.mega--patients .mega__col:first-child ul { columns: 1; }
+.mega--patients .mega__col:last-child { padding-left: 28px; border-left: 1px solid var(--mist); }
+.mnav__sub summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 12px 0; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.mnav__sub summary::-webkit-details-marker { display: none; }
+.mnav__sub summary::after { content: '+'; font-size: 1.5rem; font-weight: 400; color: var(--amber); transition: transform 0.3s var(--ease); }
+.mnav__sub[open] summary::after { transform: rotate(45deg); }
+.mnav .mnav__sub ul { gap: 0; margin: 4px 0 10px; padding-left: 14px; border-left: 2px solid var(--amber); }
+.mnav .mnav__sub ul a { padding: 9px 0; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; border-bottom: 0; color: rgba(255, 255, 255, 0.85); }
+.hdr__nav > ul > li:has(.mega--patients) { position: relative; }
+.hdr__nav > ul > li > a { white-space: nowrap; }
+@media (max-width: 1440px) {
+  .hdr__bar { column-gap: 14px; }
+  .hdr__nav > ul { gap: 14px; }
+  .hdr__nav > ul > li > a { letter-spacing: 0.05em; }
+  .hdr__logo img { width: 190px; }
+  .hdr__actions { gap: 12px; }
+  .hdr__phone-num { font-size: 1.02rem; }
+  .hdr__cta { padding: 10px 14px; font-size: 0.7rem; }
+}
