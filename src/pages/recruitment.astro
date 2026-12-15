@@ -1,0 +1,41 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+const INDEED = 'https://uk.indeed.com/The-London-Skin-Hair-Clinic-jobs';
+---
+<PatientPage
+  section="contact"
+  title="Recruitment and Careers | The London Skin and Hair Clinic"
+  description="Careers at The London Skin and Hair Clinic: sessional consultant dermatologist opportunities, and roles for clinic administrators, nurses, HCAs, clinicians and dispensary technicians."
+  slug="recruitment"
+  heading="Join our team"
+  lede="Great service starts with great people. We are always looking for passionate, patient-focused people to join us."
+  image="/images/photos/group-doctors.webp"
+  imagePos="50% 25%"
+  factsTitle="Careers"
+  facts={[['Consultant dermatologists', 'Sessional'], ['Clinic team roles', 'Ongoing'], ['Agencies', 'Not used']]}
+  helpTitle="Questions about working with us?"
+  helpText="Email admin@LSAH.co.uk for consultant roles, or luke.fry@LSAH.co.uk for clinic team roles."
+  closingTitle="Looking for a dermatologist instead?"
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Current opportunities</p>
+    <h2 class="h2 reveal">Roles at the clinic</h2>
+    <div class="prose reveal">
+      <p>Please note that we do not use agencies and prefer to recruit directly.</p>
+    </div>
+    <div class="icards">
+      <article class="icard icard--navy reveal">
+        <h3>Consultant dermatologists (sessional)</h3>
+        <p>If you are a consultant dermatologist with a substantive NHS post, on the GMC specialist register for dermatology and recognised by all UK private health insurers, we may have an opportunity for you. We are particularly interested in consultants whose specialist expertise would complement our existing team.</p>
+        <p>To discuss opportunities and register your interest, email Director Bruno Ballardin at <a href="mailto:admin@LSAH.co.uk">admin@LSAH.co.uk</a>.</p>
+      </article>
+      <article class="icard reveal">
+        <h3>Clinic team</h3>
+        <p>We are always looking for good people. If you are an experienced:</p>
+        <ul><li>Clinic administrator</li><li>Nurse</li><li>HCA or clinician</li><li>Dispensary technician</li></ul>
+        <p>send a cover letter and an up to date CV to our Manager, Luke, at <a href="mailto:luke.fry@LSAH.co.uk">luke.fry@LSAH.co.uk</a>.</p>
+      </article>
+    </div>
+    <p class="reveal" style="margin-top:24px"><a class="link-arrow" href={INDEED} target="_blank" rel="noopener">See our current vacancies on Indeed</a></p>
+  </section>
+</PatientPage>

@@ -1,0 +1,68 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import { contact } from '../data/site.js';
+---
+<PatientPage
+  section="contact"
+  title="Contact Us and Find Our Clinic | The London Skin and Hair Clinic"
+  description="Contact The London Skin and Hair Clinic at 233 High Holborn, London WC1V 7DN, beside Holborn station. Phone, email, opening hours and how to reach us by tube, bus, train or car."
+  slug="contact-our-clinic"
+  heading="Contact us and find the clinic"
+  lede="We are on the first floor of 233 High Holborn, right next to Holborn station on the Central and Piccadilly lines."
+  image="/images/photos/holborn-street.webp"
+  factsTitle="Get in touch"
+  facts={[['Phone', contact.phone], ['Email', contact.email], ...contact.hours]}
+  helpTitle="Call or email us"
+  helpText="Our team can answer questions, book appointments and help you find the right dermatologist."
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Clinic location</p>
+    <h2 class="h2 reveal">233 High Holborn, London WC1V 7DN</h2>
+    <div class="prose reveal">
+      <p>Please arrive 15 minutes before your appointment, so there is time to complete your registration forms, including the medical questionnaire, and to update the contact details we hold for you.</p>
+    </div>
+    <div class="map reveal">
+      <iframe title="Map showing The London Skin and Hair Clinic, 233 High Holborn" src="https://maps.google.com/maps?q=The%20London%20Skin%20and%20Hair%20Clinic&t=m&z=15&output=embed&iwloc=near" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <p class="reveal" style="margin-top:16px"><a class="link-arrow" href={contact.maps} target="_blank" rel="noopener">Open in Google Maps</a></p>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Getting here</p>
+    <h2 class="h2 reveal">How to reach us</h2>
+    <div class="icards">
+      <article class="icard reveal">
+        <span class="icard__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11h14M8 21l2-4M16 21l-2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></span>
+        <h3>By tube</h3>
+        <p>Holborn station (Central and Piccadilly lines) is right next to the clinic. Take the right-hand exit, walk along High Holborn past Superdrug and New Look, and look for 233 above the door.</p>
+        <p>Chancery Lane (Central line) is about a 10 minute walk away.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        <h3>When you arrive</h3>
+        <p>Press our clinic bell outside the building, then take the lift or stairs up one level to the first floor, where our reception team will welcome you.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 11h16M8 21l1.5-4M16 21l-1.5-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>By bus or train</h3>
+        <p>Many bus routes run along High Holborn. The clinic is a short taxi ride from King's Cross and St Pancras International stations.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v3M19 16v3M5 11h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>By car</h3>
+        <p>Pay-by-phone parking for up to 2 hours is available behind the clinic around Lincoln's Inn Fields. Please allow plenty of time for London traffic and parking. We are inside the congestion charge zone.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Out of hours</p>
+    <h2 class="h2 reveal">Book any time, online</h2>
+    <div class="prose reveal">
+      <p>When the clinic is closed, you can still book medical dermatology appointments directly with our dermatologists online. <a href="/book-online/">Book online</a></p>
+    </div>
+    <div class="callout callout--navy reveal">
+      <strong>Our registered address.</strong> Our registered address for the Care Quality Commission (CQC) and Companies House is London Skin and Hair Clinic Ltd, 233 High Holborn, London, England, WC1V 7DN.
+    </div>
+  </section>
+</PatientPage>

@@ -12,7 +12,7 @@ export const contact = {
     ['Monday to Friday', '9:00am to 6:00pm'],
     ['Saturday', '9:30am to 5:00pm'],
   ],
-  booking: u('book-online'),
+  booking: '/book-online/',
   maps: 'https://www.google.com/maps/search/?api=1&query=The+London+Skin+and+Hair+Clinic+233+High+Holborn+London+WC1V+7DN',
   instagram: 'https://www.instagram.com/thelondonskinandhairclinic/',
   googleReviews: 'https://www.google.com/maps/search/?api=1&query=The+London+Skin+and+Hair+Clinic',
@@ -383,14 +383,15 @@ export const navMain = [
   { label: 'Fees', href: '/fee-guide/' },
   { label: 'For patients', href: '/patient-registration/', mega: 'patients' },
   { label: 'About', href: u('our-vision-mission-and-values') },
-  { label: 'Contact', href: u('contact-our-clinic') },
+  { label: 'Contact', href: '/contact-our-clinic/', mega: 'contact' },
 ];
 
 export const patientLinks = [
   ['Patient Registration', '/patient-registration/'], ['Fee Guide', '/fee-guide/'], ['Insured Patient Guide', '/insured-patient-guide/'],
   ['Repeat Prescription Request', '/repeat-prescription-request/'], ['FAQs', '/frequently-asked-questions/'], ['Payment', '/payment/'],
   ['Dermatologie Privée', '/dermatologie-privee/'],
-  ['For GPs and Referrers', u('for-gps-and-specialists')], ['News', u('news')], ['Recruitment', u('recruitment')],
+  ['For GPs and Referrers', u('for-gps-and-specialists')], ['News', u('news')], ['Recruitment', '/recruitment/'],
+  ['Feedback and Complaints', '/feedback/'], ['Media', '/media/'],
 ].map(([label, href]) => ({ label, href }));
 
 export const legalLinks = [
@@ -411,5 +412,16 @@ export const patientsMenu = [
   {
     title: 'Alternative languages',
     links: [{ label: 'Dermatologie privée', href: '/dermatologie-privee/', lang: 'fr' }],
+  },
+];
+
+// "Contact" dropdown, as on the live site's menu
+export const contactMenu = [
+  {
+    title: 'Contact us',
+    links: [
+      ['Book a consultation', '/book-online/'], ['Find us', '/contact-our-clinic/'],
+      ['Feedback and complaints', '/feedback/'], ['Media', '/media/'], ['Recruitment', '/recruitment/'],
+    ].map(([label, href]) => ({ label, href })),
   },
 ];

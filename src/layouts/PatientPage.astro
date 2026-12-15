@@ -1,13 +1,20 @@
 ---
-// Shared layout for the "For patients" pages: short photo hero with a glass
+// Shared layout for the "For patients" and "Contact" pages (set `section`): short photo hero with a glass
 // facts card, a bar linking all the patient pages, a two-column body with a
 // sticky help card, and a closing booking band.
 import Base from './Base.astro';
 import { contact } from '../data/site.js';
 import { patientPages } from '../data/patients.js';
+import { contactPages } from '../data/contactPages.js';
+
+const SECTIONS = {
+  patients: { label: 'For patients', pages: patientPages },
+  contact: { label: 'Contact', pages: contactPages },
+};
 
 const {
-  title, description, slug, heading, lede,
+  title, description, slug, heading, lede, section = 'patients',
+  ctaHref = contact.booking, ctaLabel = 'Book a consultation',
   image = '/images/photos/reception.webp', imagePos = '60% 40%',
   facts, factsTitle = 'At a glance',
   helpTitle = 'Questions about this page?',
@@ -15,7 +22,8 @@ const {
   closingTitle = 'Ready to see a consultant dermatologist?',
   closingText = 'Book online in a few minutes, or call our team and we will find the right specialist and a time that suits you.',
 } = Astro.props;
-const page = patientPages.find((p) => p.slug === slug);
+const sec = SECTIONS[section];
+const page = sec.pages.find((p) => p.slug === slug);
 ---
 <Base title={title} description={description}>
   <section class="phero phero--short" aria-labelledby="phero-title">
@@ -24,12 +32,12 @@ const page = patientPages.find((p) => p.slug === slug);
     <div class="wrap phero__inner">
       <div class="phero__copy">
         <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb">
-          <ol><li><a href="/">Home</a></li><li>For patients</li><li aria-current="page">{page?.label}</li></ol>
+          <ol><li><a href="/">Home</a></li><li>{sec.label}</li><li aria-current="page">{page?.label}</li></ol>
         </nav>
         <h1 id="phero-title" class="phero__title load-in" style="--d:1">{heading}</h1>
         {lede && <p class="phero__lede load-in" style="--d:2">{lede}</p>}
         <div class="phero__ctas load-in" style="--d:3">
-          <a class="btn btn--amber btn--lg" href={contact.booking}>Book a consultation</a>
+          <a class="btn btn--amber btn--lg" href={ctaHref}>{ctaLabel}</a>
           <a class="btn btn--glass btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
         </div>
       </div>
@@ -45,10 +53,10 @@ const page = patientPages.find((p) => p.slug === slug);
     </div>
   </section>
 
-  <nav class="cnav pnav" aria-label="For patients">
+  <nav class="cnav pnav" aria-label={sec.label}>
     <div class="wrap cnav__inner">
       <ul>
-        {patientPages.map((p) => (
+        {sec.pages.map((p) => (
           <li><a href={p.href} lang={p.lang} class={p.slug === slug ? 'is-active' : undefined} aria-current={p.slug === slug ? 'page' : undefined}>{p.short}</a></li>
         ))}
       </ul>
@@ -67,7 +75,7 @@ const page = patientPages.find((p) => p.slug === slug);
           <a class="phelp__phone" href={contact.phoneHref}>{contact.phone}</a>
           <a class="phelp__mail" href={`mailto:${contact.email}`}>{contact.email}</a>
           <address>{contact.address.join(', ')}</address>
-          <a class="btn btn--amber btn--block" href={contact.booking}>Book a consultation</a>
+          <a class="btn btn--amber btn--block" href={ctaHref}>{ctaLabel}</a>
         </div>
         <slot name="aside" />
       </aside>
@@ -81,7 +89,7 @@ const page = patientPages.find((p) => p.slug === slug);
         <h2 id="h-close" class="h2">{closingTitle}</h2>
         <p>{closingText}</p>
         <div class="chelp__ctas">
-          <a class="btn btn--amber btn--lg" href={contact.booking}>Book a consultation</a>
+          <a class="btn btn--amber btn--lg" href={ctaHref}>{ctaLabel}</a>
           <a class="btn btn--outline btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
         </div>
         <a class="link-arrow" href="/find-a-dermatologist/">Find a dermatologist</a>

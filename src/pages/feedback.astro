@@ -1,0 +1,83 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import reviews from '../data/reviews.json';
+import { contact } from '../data/site.js';
+
+const COMPLAINT_FORM = 'https://thelondonskinandhairclinic.com/wp-content/uploads/2025/09/LSAH_Complaint_process_and_form.pdf';
+const picks = ['Peter Symonds', 'Alexandra Hesse', 'Hannah Thornton', 'Izzy Karran']
+  .map((n) => reviews.find((r) => r.name === n)).filter(Boolean);
+---
+<PatientPage
+  section="contact"
+  title="Feedback and Complaints | The London Skin and Hair Clinic"
+  description="How to give feedback or raise a concern or complaint with The London Skin and Hair Clinic, and how we handle complaints."
+  slug="feedback"
+  heading="Feedback and complaints"
+  lede="Patient feedback helps us be better at what we do. Whether something went well or not, we want to hear about it."
+  image="/images/photos/reception.webp"
+  factsTitle="Complaints"
+  facts={[['Acknowledged within', '3 working days'], ['Investigated within', '10 working days'], ['Raise within', '12 months']]}
+  helpTitle="Want to speak to the Manager?"
+  helpText="Call and ask for the Practice Manager, Mr Luke Fry, or email us."
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Patient feedback</p>
+    <h2 class="h2 reveal">Every patient is invited to tell us how we did</h2>
+    <div class="prose reveal">
+      <p>After each appointment, every patient is emailed a short, two-question satisfaction survey. All of our dermatologists and staff see the feedback, positive or negative, because we believe everyone on our team should know when we have done something right, and when we have got something wrong.</p>
+      <p>If you received great service, or feel one of our team went above and beyond, please tell us in the comments section of the survey.</p>
+    </div>
+    <div class="rating reveal">
+      <span class="rating__score">4.6</span>
+      <p><strong>Rated 4.6 out of 5</strong>from 500 Google reviews</p>
+      <a class="link-arrow" href={contact.googleReviews} target="_blank" rel="noopener">Read our Google reviews</a>
+    </div>
+    <ul class="rmini">
+      {picks.map((r) => (
+        <li class="reveal">
+          <span class="rmini__stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote>"{r.quote}"</blockquote>
+          <cite>{r.name}</cite>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Raising a concern</p>
+    <h2 class="h2 reveal">If something is not right, tell us</h2>
+    <div class="prose reveal">
+      <p>We know we do not always get things right. The easiest way for us to fix an issue is if you let us know at the clinic, at the time of your appointment. Please speak to our reception team or any member of staff, or ask to speak with the Manager, so we can understand your concerns and try to put things right there and then.</p>
+      <p>If you would rather not say something at the time, email us at <a href={`mailto:${contact.email}`}>{contact.email}</a> or call <a href={contact.phoneHref}>{contact.phone}</a> and ask to speak to the Practice Manager, Mr Luke Fry.</p>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Formal complaints</p>
+    <h2 class="h2 reveal">How to make a formal complaint</h2>
+    <div class="prose reveal">
+      <p>If you are not happy with how we have dealt with your concerns, you can raise a formal written complaint. We will confirm it in writing and respond within a reasonable timeframe.</p>
+    </div>
+    <div class="icards">
+      <article class="icard reveal">
+        <span class="icard__num">01</span>
+        <h3>Complete the form</h3>
+        <p>Download our complaints process and form, and fill it in with as much detail as you can.</p>
+        <p><a class="link-arrow" href={COMPLAINT_FORM} target="_blank" rel="noopener">Download the complaints form (PDF)</a></p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">02</span>
+        <h3>Send it to us</h3>
+        <p>Email it to <a href={`mailto:${contact.email}`}>{contact.email}</a>, or post it to:</p>
+        <p><strong>The Directors</strong><br />The London Skin and Hair Clinic<br />233 High Holborn, First Floor<br />London WC1V 7DN</p>
+      </article>
+    </div>
+    <div class="prose reveal">
+      <ul>
+        <li>We acknowledge your complaint within 3 working days, and aim to complete our investigation within 10 working days of receiving it. If it will take longer, we will explain why and tell you when we expect to finish.</li>
+        <li>If your complaint is about a Manager, another Manager or a Director will lead the investigation.</li>
+        <li>Please raise complaints within 12 months of the incident. We are unable to investigate complaints made more than three years after the incident.</li>
+      </ul>
+    </div>
+  </section>
+</PatientPage>

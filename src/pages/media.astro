@@ -1,0 +1,50 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+---
+<PatientPage
+  section="contact"
+  title="Media Enquiries | The London Skin and Hair Clinic"
+  description="Media, speaking and filming enquiries for Dr Martin Wade and the consultant dermatologists at The London Skin and Hair Clinic."
+  slug="media"
+  heading="Media and speaking enquiries"
+  lede="Our dermatologists provide expert comment on the skin, hair and dermatology for radio, television and the press."
+  image="/images/photos/wade-portrait.webp"
+  imagePos="50% 25%"
+  factsTitle="Media enquiries"
+  facts={[['Expert comment', 'Yes'], ['Speaking events', 'Yes'], ['Filming at the clinic', 'Yes']]}
+  helpTitle="Media enquiries"
+  helpText="For media, speaking or filming requests, email admin@LSAH.co.uk."
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">In the media</p>
+    <h2 class="h2 reveal">Expert dermatology comment</h2>
+    <div class="prose reveal">
+      <p>Dr Martin Wade and the dermatologists at The London Skin and Hair Clinic are often asked to give expert comment and advice to the media on the skin, hair and dermatology. They have been interviewed on radio and television and quoted in the press, and our clinic premises have been used for filming.</p>
+    </div>
+    <div class="icards icards--3">
+      <article class="icard reveal">
+        <h3>Interviews and comment</h3>
+        <p>Expert comment for print, online, radio and television on skin, hair and scalp conditions.</p>
+      </article>
+      <article class="icard reveal">
+        <h3>Keynote speaking</h3>
+        <p>Consultant dermatologists available to speak at events and conferences.</p>
+      </article>
+      <article class="icard reveal">
+        <h3>Filming</h3>
+        <p>Our clinic beside Holborn station has been used as a location for filming.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="psec">
+    <div class="bookcta reveal">
+      <div>
+        <p class="psec__eyebrow">Get in touch</p>
+        <h2 class="h2">Request a dermatologist</h2>
+        <p>To request one of our dermatologists for a keynote speaking event or media interview, or to ask about filming, please email us.</p>
+      </div>
+      <a class="btn btn--amber btn--lg" href="mailto:admin@LSAH.co.uk">Email admin@LSAH.co.uk</a>
+    </div>
+  </section>
+</PatientPage>

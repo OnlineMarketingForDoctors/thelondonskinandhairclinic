@@ -1,6 +1,8 @@
 ---
-import { navMain, conditions, treatments, patientsMenu, contact } from '../data/site.js';
-const megas = { conditions, treatments, patients: patientsMenu };
+import { navMain, conditions, treatments, patientsMenu, contactMenu, contact } from '../data/site.js';
+const megas = { conditions, treatments, patients: patientsMenu, contact: contactMenu };
+// Menus with no landing page of their own open as a sub-list in the mobile menu
+const SUB = new Set(['patients', 'contact']);
 ---
 <header class="hdr" data-header>
   <div class="hdr__bar">
@@ -55,12 +57,12 @@ const megas = { conditions, treatments, patients: patientsMenu };
   <div class="mnav" id="mnav" hidden>
     <nav aria-label="Mobile">
       <ul>
-        {navMain.map((item) => item.mega === 'patients' ? (
+        {navMain.map((item) => SUB.has(item.mega) ? (
           <li>
             <details class="mnav__sub">
               <summary>{item.label}</summary>
               <ul>
-                {patientsMenu.flatMap((g) => g.links).map((l) => <li><a href={l.href} lang={l.lang}>{l.label}</a></li>)}
+                {megas[item.mega].flatMap((g) => g.links).map((l) => <li><a href={l.href} lang={l.lang}>{l.label}</a></li>)}
               </ul>
             </details>
           </li>
