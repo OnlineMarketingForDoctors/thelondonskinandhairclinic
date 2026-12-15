@@ -908,6 +908,9 @@ html:has(.cnav) { scroll-padding-top: 150px; }
 /* Help band */
 .chelp { position: relative; padding: clamp(90px, 11vw, 160px) 0; overflow: hidden; isolation: isolate; }
 .chelp__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.chelp__bg--top { object-position: 50% 8%; } /* keep people's heads in frame */
+/* photo of people: start the card below their faces */
+.chelp--people { padding-top: clamp(250px, 27vw, 400px); padding-bottom: clamp(50px, 6vw, 90px); }
 .chelp::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(26, 48, 72, 0.82) 0%, rgba(26, 48, 72, 0.45) 60%, rgba(26, 48, 72, 0.25) 100%); }
 .chelp__card { max-width: 620px; padding: clamp(28px, 4vw, 48px); border-radius: var(--r-xl); background: rgba(255, 255, 255, 0.95); box-shadow: var(--sh-lg); }
 .chelp__card > p { margin-top: 16px; color: var(--muted); font-size: 1.08rem; }
