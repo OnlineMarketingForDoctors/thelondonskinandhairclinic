@@ -820,9 +820,9 @@ html:has(.cnav) { scroll-padding-top: 150px; }
   /* Phones and tablets: the photo runs full width across the top and
      fades into the navy behind the text */
   .phero { --img-h: clamp(300px, 70vw, 520px); display: block; background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-deep) 30%, var(--navy) 100%); }
-  .phero__bg { inset: 0 0 auto 0; height: var(--img-h); object-position: 60% 35%; }
+  .phero__bg { inset: 0 0 auto 0; height: var(--img-h); object-position: 60% 35%; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.6) 68%, rgba(0, 0, 0, 0.2) 86%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.6) 68%, rgba(0, 0, 0, 0.2) 86%, transparent 100%); }
   .phero__shade { inset: 0 0 auto 0; height: var(--img-h); background:
-    linear-gradient(180deg, rgba(26, 48, 72, 0.6) 0%, rgba(26, 48, 72, 0) 28%, rgba(26, 48, 72, 0.2) 55%, var(--navy-deep) 100%); }
+    linear-gradient(180deg, rgba(26, 48, 72, 0.6) 0%, rgba(26, 48, 72, 0) 28%); }
   .phero__inner { grid-template-columns: 1fr; padding-top: calc(var(--img-h) - 70px); padding-bottom: 50px; }
   .phero__index { justify-self: stretch; width: 100%; }
 }
@@ -1183,8 +1183,9 @@ html:has(.cnav) { scroll-padding-top: 150px; }
   .prohero__grid { grid-template-columns: 1fr; padding-top: 0; padding-bottom: 50px; gap: 0; }
   .prohero__media { order: -1; margin-inline: calc(var(--gutter) * -1); padding-bottom: 0; }
   .prohero__photo { position: relative; }
-  .prohero__photo img { border-radius: 0; box-shadow: none; aspect-ratio: auto; height: clamp(320px, 78vw, 520px); object-position: 72% 25%; }
-  .prohero__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26, 48, 72, 0.55) 0%, rgba(26, 48, 72, 0) 30%, rgba(26, 48, 72, 0.15) 60%, var(--navy-deep) 100%); }
+  /* the photo itself fades to transparent, so it melts into whatever gradient is behind it */
+  .prohero__photo img { border-radius: 0; box-shadow: none; aspect-ratio: auto; height: clamp(340px, 82vw, 540px); object-position: 72% 25%; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.6) 68%, rgba(0, 0, 0, 0.2) 86%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.6) 68%, rgba(0, 0, 0, 0.2) 86%, transparent 100%); }
+  .prohero__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26, 48, 72, 0.55) 0%, rgba(26, 48, 72, 0) 30%); pointer-events: none; }
   .prohero__clinic { display: none; }
   .prohero__copy { margin-top: -70px; position: relative; }
 }
