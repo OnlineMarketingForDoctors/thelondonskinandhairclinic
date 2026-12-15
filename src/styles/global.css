@@ -209,8 +209,7 @@ address { font-style: normal; }
   padding: 30px 34px; border-radius: var(--r-lg);
   background: var(--white); box-shadow: var(--sh-lg); border: 1px solid var(--mist);
 }
-.mega__col .mega__title { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--navy); margin-bottom: 10px; text-decoration: none; }
-.mega__col a.mega__title:hover { color: var(--amber-deep); translate: none; }
+.mega__col .mega__title { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--navy); margin-bottom: 10px; }
 .mega__col a { display: block; padding: 4px 0; font-size: 0.92rem; color: var(--muted); text-decoration: none; transition: color 0.2s, translate 0.25s var(--ease); }
 .mega__col a:hover { color: var(--navy); translate: 4px 0; }
 

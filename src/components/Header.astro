@@ -18,7 +18,7 @@ const megas = { conditions, treatments };
                 <div class="mega__inner">
                   {megas[item.mega].map((g) => (
                     <div class="mega__col">
-                      {g.href ? <a class="mega__title" href={g.href}>{g.title}</a> : <p class="mega__title">{g.title}</p>}
+                      <p class="mega__title">{g.title}</p>
                       <ul>
                         {g.links.slice(0, 10).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
                       </ul>
