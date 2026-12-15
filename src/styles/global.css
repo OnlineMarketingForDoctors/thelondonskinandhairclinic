@@ -814,9 +814,18 @@ html:has(.cnav) { scroll-padding-top: 150px; }
 .phero__index li:first-child a { border-top: 0; }
 .phero__index a:hover { color: var(--amber); padding-left: 6px; }
 .phero__count { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.16); font-size: 0.85rem; font-weight: 700; }
+.phero__inline { display: none; margin-top: 24px; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.18); }
+.phero__inline img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 @media (max-width: 900px) {
-  .phero__inner { grid-template-columns: 1fr; padding-bottom: 50px; }
-  .phero__shade { background: linear-gradient(0deg, rgba(26, 48, 72, 0.96) 0%, rgba(26, 48, 72, 0.85) 60%, rgba(26, 48, 72, 0.45) 100%); }
+  /* Phones and tablets: brand gradient instead of the background photo,
+     with the photo in a frame between the headline and the text */
+  .phero { background:
+    radial-gradient(120% 60% at 100% 0%, rgba(239, 131, 81, 0.22) 0%, rgba(239, 131, 81, 0) 60%),
+    radial-gradient(90% 50% at 0% 100%, rgba(68, 105, 143, 0.55) 0%, rgba(68, 105, 143, 0) 70%),
+    var(--grad-navy); }
+  .phero__bg, .phero__shade { display: none; }
+  .phero__inline { display: block; }
+  .phero__inner { grid-template-columns: 1fr; padding-top: calc(var(--hdr-h) + 24px); padding-bottom: 50px; }
   .phero__index { justify-self: stretch; width: 100%; }
 }
 @media (max-width: 520px) { .phero__ctas .btn { width: 100%; } }
