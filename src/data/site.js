@@ -135,10 +135,45 @@ export const conditions = [
 }));
 
 
+// One-line summaries for the Treatments page, condensed from each treatment's
+// page on the live site.
+const TREATMENT_DESC = {
+  'acne-treatment': 'Assessment and treatment of all forms of acne, including adult acne, matched to its type and severity.',
+  'isotretinoin-acne-treatment-roaccutane': 'Oral isotretinoin for severe or persistent acne, prescribed and monitored by a dermatologist with regular blood tests.',
+  'photodynamic-therapy': 'Targeted light therapy for some non-melanoma skin cancers and sun damage, as conventional PDT or daylight PDT in summer.',
+  phototherapy: 'Narrowband UVB light therapy for psoriasis, eczema and vitiligo when creams alone are not giving enough control.',
+  cryotherapy: 'Freezing with liquid nitrogen to remove skin tags, warts, actinic keratoses and some superficial skin cancers.',
+  'iontopheresis-treatment': 'An in-clinic treatment for excessive sweating of the hands or feet, without injections.',
+  'skin-surgery': 'Outpatient skin surgery, including excisions, shave excisions, curettage and cautery, punch biopsies and nail surgery.',
+  'wart-treatment': 'Cryotherapy for persistent or spreading warts and verrucas that have not cleared with over-the-counter treatments.',
+  'prp-for-hair-loss': 'Platelet-rich plasma from your own blood, injected into the scalp, for pattern hair loss or alopecia areata in men and women.',
+  'prp-with-exosomes-hybrid-hair-loss-treatment': 'A hybrid treatment combining PRP with exosomes from your own cells, aimed at increasing hair density.',
+  'tricopat-hair-loss-treatment': 'A needle-free treatment for pattern hair loss and telogen effluvium, combining acoustic waves, LED light and growth factors.',
+  'dutasteride-mesotherapy-scalp-injections': 'Dutasteride and biotin injected into the scalp to slow the progression of hereditary hair thinning.',
+  'steroid-injections': 'Injections that reduce inflammation around the hair follicles in patches of alopecia areata on the scalp, brows or beard.',
+  trichology: 'Detailed assessment of hair loss and scalp conditions to find the cause and agree the right next steps.',
+  'male-pattern-balding': 'Assessment of male pattern hair loss, with scalp examination and photographs to track changes over time.',
+  'dcp-treatment-for-alopecia-areata': 'Diphencyprone (DCP) immunotherapy for patchy alopecia areata, started after assessment by a hair specialist.',
+  'jak-inhibitor-biologics-for-alopecia-areata': 'JAK inhibitor medicines for alopecia areata, considered when conventional treatment has not worked well enough.',
+  'mole-mapping': 'A painless skin check with a dermatoscope to find and record moles that need monitoring.',
+  'skin-biopsy': 'A small sample of skin, analysed by a dermatology pathologist to confirm a diagnosis.',
+  'scalp-biopsy': 'Small samples of scalp and hair follicles, used to find the cause of hair loss when examination alone cannot.',
+  'patch-testing': 'Tests to find the substances behind allergic contact dermatitis, for ongoing rashes or eczema.',
+  'allergy-testing': 'A single blood test (ALEX2) that checks your response to more than 300 allergens.',
+  'skin-prick-allergy-test': 'Skin prick testing for allergies to common airborne and food allergens.',
+};
+
+const TREATMENTS_PAGE = '/dermatology-treatments/';
+
 export const treatments = [
   {
     id: 'skin',
     title: 'Medical skin treatments',
+    intro: 'When a skin condition needs more than a prescription, these are the treatments and procedures our dermatologists carry out in clinic, from light therapies to minor surgery.',
+    pagePhoto: '/images/photos/phototherapy-laser.webp',
+    pagePhotoAlt: 'A clinician using a handheld light therapy device on a patient\u2019s arm',
+    pageSat: '/images/photos/cryo-sm.webp',
+    pageSatAlt: 'A patient having cryotherapy at the clinic',
     summary: 'Prescription treatments, light therapies and minor surgery for acne, rosacea, psoriasis, warts and skin lesions.',
     image: '/images/photos/phototherapy-booth.webp',
     alt: 'A patient standing in the clinic’s full-body phototherapy cabinet',
@@ -153,6 +188,11 @@ export const treatments = [
   {
     id: 'hair',
     title: 'Medical hair treatments',
+    intro: 'Hair loss treatment always follows a diagnosis. After examining your scalp, a dermatologist with a special interest in hair explains which options suit your type of hair loss, and whether treatment is likely to help.',
+    pagePhoto: '/images/photos/scalp-exam-wide.webp',
+    pagePhotoAlt: 'A dermatologist examining a seated patient\u2019s scalp',
+    pageSat: '/images/photos/scalp-parting-sm.webp',
+    pageSatAlt: 'Close-up of a scalp parting being examined',
     summary: 'Evidence-based options for alopecia and thinning hair, from injections and PRP to the latest JAK inhibitors.',
     image: '/images/photos/scalp-exam.webp',
     alt: 'A dermatologist examining a patient’s scalp with a dermatoscope',
@@ -170,6 +210,11 @@ export const treatments = [
   {
     id: 'tests',
     title: 'Diagnostics and tests',
+    intro: 'Most diagnoses are made at your consultation. When a test is needed to confirm one, we can usually arrange it here at the clinic.',
+    pagePhoto: '/images/photos/mole-check.webp',
+    pagePhotoAlt: 'A dermatologist checking a mole on a patient\u2019s shoulder with a dermatoscope',
+    pageSat: '/images/ai/dermatoscope.webp',
+    pageSatAlt: 'A handheld dermatoscope with its lens lit',
     summary: 'Mole mapping, biopsies and allergy testing on site, so you get answers without a separate referral.',
     image: '/images/photos/dermatoscope-face.webp',
     alt: 'A dermatologist examining a patient’s face through a dermatoscope',
@@ -182,7 +227,8 @@ export const treatments = [
   },
 ].map((g) => ({
   ...g,
-  links: g.links.map(([label, slug]) => ({ label, href: slug.startsWith('http') ? slug : u(slug) })),
+  href: `${TREATMENTS_PAGE}#${g.id}`,
+  links: g.links.map(([label, slug]) => ({ label, href: slug.startsWith('http') ? slug : u(slug), desc: TREATMENT_DESC[slug] })),
 }));
 
 export const team = [
@@ -332,7 +378,7 @@ export const faqs = [
 
 export const navMain = [
   { label: 'Conditions', href: CONDITIONS_PAGE, mega: 'conditions' },
-  { label: 'Treatments', href: u('dermatology-treatments'), mega: 'treatments' },
+  { label: 'Treatments', href: TREATMENTS_PAGE, mega: 'treatments' },
   { label: 'Dermatologists', href: u('find-a-dermatologist') },
   { label: 'Fees', href: u('fee-guide') },
   { label: 'About', href: u('our-vision-mission-and-values') },

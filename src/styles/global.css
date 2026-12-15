@@ -929,3 +929,54 @@ html:has(.cnav) { scroll-padding-top: 150px; }
   .ckids__mosaic { height: 300px; }
   .chelp__ctas .btn { width: 100%; }
 }
+
+/* ==========================================================
+   TREATMENTS PAGE (also uses the Conditions page hero, nav, cards)
+   ========================================================== */
+/* Image with an overlapping satellite photo */
+.stack { position: relative; }
+.stack__main img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--r-xl); box-shadow: var(--sh-lg); }
+.stack__sat { position: absolute; bottom: 0; width: 44%; border-radius: var(--r-lg); overflow: hidden; border: 6px solid var(--white); box-shadow: var(--sh-lg); }
+.stack__sat img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.stack--sat-left { padding: 0 0 50px 70px; }
+.stack--sat-left .stack__sat { left: 0; }
+.stack--sat-right { padding: 0 70px 50px 0; }
+.stack--sat-right .stack__sat { right: 0; }
+.stack--dark .stack__main img { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6); }
+.stack--dark .stack__sat { border-color: rgba(255, 255, 255, 0.9); }
+.stack--tall .stack__main img { aspect-ratio: 4 / 5; }
+.stack--tall .stack__sat { width: 50%; }
+.stack--tall .stack__sat img { aspect-ratio: 1; }
+
+/* Diagnosis first */
+.tfirst { padding: calc(var(--section) * 0.8) 0; background: var(--white); }
+.tfirst__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 90px); align-items: start; }
+.tfirst__points { display: grid; gap: 14px; }
+.tfirst__points li { display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: start; padding: 22px 24px; border-radius: var(--r-md); background: var(--ice); border: 1px solid var(--mist); }
+.tfirst__points svg { width: 52px; height: 52px; padding: 11px; border-radius: 14px; color: var(--amber-deep); background: var(--white); box-shadow: var(--sh-sm); }
+.tfirst__points h3 { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; line-height: 1.3; color: var(--navy); }
+.tfirst__points p { margin-top: 6px; color: var(--muted); font-size: 0.96rem; }
+
+/* Skin treatments */
+.tskin { background: var(--ice); }
+.tskin__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 90px); align-items: center; margin-bottom: 60px; }
+
+/* Hair treatments */
+.thair { position: relative; overflow: hidden; background: var(--grad-navy); color: var(--white); }
+.thair::before { content: ''; position: absolute; width: 760px; height: 760px; right: -300px; top: -320px; border-radius: 50%; background: radial-gradient(circle, rgba(239, 131, 81, 0.2) 0%, rgba(239, 131, 81, 0) 65%); pointer-events: none; }
+.thair__grid { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 90px); align-items: start; }
+.thair__aside { position: sticky; top: 170px; }
+.thair__aside .stack { margin-top: 36px; }
+
+/* Tests */
+.ttests { background: var(--white); }
+.ttests__head { max-width: 760px; margin-bottom: 50px; }
+.ttests__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
+
+@media (max-width: 960px) {
+  .tfirst__grid, .tskin__head, .thair__grid, .ttests__grid { grid-template-columns: 1fr; }
+  .thair__aside { position: static; }
+  .stack--sat-left { padding: 0 0 40px 40px; }
+  .stack--sat-right { padding: 0 40px 40px 0; }
+  .stack--tall .stack__main img { aspect-ratio: 5 / 4; }
+}

@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import { treatments, contact } from '../data/site.js';
+
+const [skin, hair, tests] = treatments;
+const arrow = '<svg viewBox="0 0 18 10" width="18" height="10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base
+  title="Dermatology Treatments and Tests | The London Skin and Hair Clinic"
+  description="Medical skin and hair treatments, skin surgery and diagnostic tests carried out by consultant dermatologists at our private clinic beside Holborn station."
+>
+  <!-- PAGE HERO (shared styles with the Conditions page) -->
+  <section class="phero" aria-labelledby="phero-title">
+    <img class="phero__bg" src="/images/photos/surgery.webp" alt="" width="1600" height="1067" fetchpriority="high" />
+    <div class="phero__shade" aria-hidden="true"></div>
+    <div class="wrap phero__inner">
+      <div class="phero__copy">
+        <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb">
+          <ol><li><a href="/">Home</a></li><li aria-current="page">Treatments</li></ol>
+        </nav>
+        <h1 id="phero-title" class="phero__title load-in" style="--d:1">Dermatology treatments and tests</h1>
+        <p class="phero__lede load-in" style="--d:2">
+          Medical skin and hair treatments, skin surgery and diagnostic tests, carried out by our consultant dermatologists at the clinic beside Holborn station.
+        </p>
+        <div class="phero__ctas load-in" style="--d:3">
+          <a class="btn btn--amber btn--lg" href={contact.booking}>Book a consultation</a>
+          <a class="btn btn--glass btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
+        </div>
+      </div>
+
+      <div class="phero__index load-in" style="--d:4">
+        <p class="phero__index-title">Browse by area</p>
+        <ul>
+          {treatments.map((g) => (
+            <li>
+              <a href={`#${g.id}`}>
+                <span>{g.title}</span>
+                <span class="phero__count">{g.links.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY SECTION NAV -->
+  <nav class="cnav" aria-label="Treatment areas">
+    <div class="wrap cnav__inner">
+      <ul>
+        {treatments.map((g) => <li><a href={`#${g.id}`} data-cnav-link={g.id}>{g.title}</a></li>)}
+      </ul>
+      <a class="btn btn--amber cnav__book" href={contact.booking}>Book a consultation</a>
+    </div>
+  </nav>
+
+  <!-- DIAGNOSIS FIRST -->
+  <section class="tfirst" aria-labelledby="h-first">
+    <div class="wrap tfirst__grid">
+      <div>
+        <h2 id="h-first" class="h2 reveal">Treatment starts with a diagnosis</h2>
+        <p class="cgroup__intro reveal">
+          You do not need to choose a treatment before you book. Your dermatologist examines your skin, hair or scalp, makes a diagnosis and explains your options, including when no treatment is needed.
+        </p>
+      </div>
+      <ul class="tfirst__points">
+        <li class="reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div><h3>Most conditions are diagnosed at your first consultation</h3><p>Tests such as swabs, blood tests or a biopsy are arranged on site when a diagnosis needs confirming.</p></div>
+        </li>
+        <li class="reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 16h14" stroke="currentColor" stroke-width="1.8"/></svg>
+          <div><h3>Many are managed with prescribed medication</h3><p>Prescriptions can be collected from our on-site dispensary, with a follow-up to check how you are responding.</p></div>
+        </li>
+        <li class="reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 13h22M11 4v6M21 4v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div><h3>Procedures are usually booked on a separate day</h3><p>This gives you time to consider your options, and lets insurers approve treatment first. Travelling from far? Tell us when you book.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKIN: split header with image stack, four-column cards -->
+  <section class="cgroup tskin" id={skin.id} aria-labelledby="h-tskin" data-cgroup>
+    <div class="wrap">
+      <div class="tskin__head">
+        <div>
+          <p class="cgroup__count reveal">{skin.links.length} treatments</p>
+          <h2 id="h-tskin" class="h2 reveal">{skin.title}</h2>
+          <p class="cgroup__intro reveal">{skin.intro}</p>
+        </div>
+        <div class="stack stack--sat-left reveal">
+          <figure class="stack__main"><img src={skin.pagePhoto} alt={skin.pagePhotoAlt} width="1600" height="848" loading="lazy" /></figure>
+          <figure class="stack__sat" data-parallax="0.06"><img src={skin.pageSat} alt={skin.pageSatAlt} width="800" height="533" loading="lazy" /></figure>
+        </div>
+      </div>
+      <ul class="cards cards--4">
+        {skin.links.map((l) => (
+          <li class="reveal">
+            <a class="ccard" href={l.href}>
+              <span class="ccard__name">{l.label}</span>
+              <span class="ccard__desc">{l.desc}</span>
+              <span class="ccard__go" set:html={arrow} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- HAIR: dark band, sticky column with image, glass cards -->
+  <section class="cgroup thair" id={hair.id} aria-labelledby="h-thair" data-cgroup>
+    <div class="wrap thair__grid">
+      <div class="thair__aside">
+        <p class="cgroup__count cgroup__count--light reveal">{hair.links.length} treatments</p>
+        <h2 id="h-thair" class="h2 h2--light reveal">{hair.title}</h2>
+        <p class="cgroup__intro cgroup__intro--light reveal">{hair.intro}</p>
+        <div class="stack stack--sat-right stack--dark reveal">
+          <figure class="stack__main"><img src={hair.pagePhoto} alt={hair.pagePhotoAlt} width="1600" height="1067" loading="lazy" /></figure>
+          <figure class="stack__sat" data-parallax="-0.05"><img src={hair.pageSat} alt={hair.pageSatAlt} width="800" height="533" loading="lazy" /></figure>
+        </div>
+      </div>
+      <ul class="cards cards--2 cards--glass">
+        {hair.links.map((l) => (
+          <li class="reveal">
+            <a class="ccard" href={l.href}>
+              <span class="ccard__name">{l.label}</span>
+              <span class="ccard__desc">{l.desc}</span>
+              <span class="ccard__go" set:html={arrow} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- TESTS: cards left, tall image right -->
+  <section class="cgroup ttests" id={tests.id} aria-labelledby="h-ttests" data-cgroup>
+    <div class="wrap">
+      <div class="ttests__head">
+        <p class="cgroup__count reveal">{tests.links.length} tests</p>
+        <h2 id="h-ttests" class="h2 reveal">{tests.title}</h2>
+        <p class="cgroup__intro reveal">{tests.intro}</p>
+      </div>
+      <div class="ttests__grid">
+        <ul class="cards cards--2">
+          {tests.links.map((l) => (
+            <li class="reveal">
+              <a class="ccard" href={l.href}>
+                <span class="ccard__name">{l.label}</span>
+                <span class="ccard__desc">{l.desc}</span>
+                <span class="ccard__go" set:html={arrow} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="stack stack--tall stack--sat-left reveal">
+          <figure class="stack__main"><img src={tests.pagePhoto} alt={tests.pagePhotoAlt} width="1600" height="1067" loading="lazy" /></figure>
+          <figure class="stack__sat" data-parallax="0.05"><img src={tests.pageSat} alt={tests.pageSatAlt} width="1100" height="1100" loading="lazy" /></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOT LISTED -->
+  <section class="chelp" aria-labelledby="h-help">
+    <img class="chelp__bg" src="/images/photos/treatment-room.webp" alt="" width="1600" height="1067" loading="lazy" />
+    <div class="wrap chelp__inner">
+      <div class="chelp__card reveal">
+        <h2 id="h-help" class="h2">Not sure what you need?</h2>
+        <p>
+          If the treatment you are looking for is not listed, or you would like advice before booking, call or email our team. We can tell you whether one of our dermatologists can help.
+        </p>
+        <div class="chelp__ctas">
+          <a class="btn btn--amber btn--lg" href={contact.booking}>Book a consultation</a>
+          <a class="btn btn--outline btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
+        </div>
+        <a class="link-arrow" href={`mailto:${contact.email}`}>Email {contact.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/section-nav.ts';
+</script>
