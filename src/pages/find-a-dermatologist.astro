@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site.js';
+import { dermatologists, INSURERS } from '../data/dermatologists.js';
+
+const insurers = [...INSURERS].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+const initials = (name) => name.replace(/^(Dr|Miss|Mr|Mrs|Ms|Professor)\s+/, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+const specialties = [
+  'Paediatric dermatology', 'Acne in children and adults', 'Skin cancer', 'Psoriasis', 'Eczema', 'Vitiligo',
+  'Rashes and blistering conditions', 'Sexual health conditions', 'Nails', 'Oral conditions', 'Hair loss and scalp conditions', 'Allergies',
+];
+---
+<Base
+  title="Find a Dermatologist in London | The London Skin and Hair Clinic"
+  description="Browse our consultant dermatologists and plastic surgeon. Filter by condition, patient age and insurer, and book a face to face or video consultation."
+>
+  <!-- PAGE HERO -->
+  <section class="phero" aria-labelledby="phero-title">
+    <img class="phero__bg" src="/images/photos/group-doctors.webp" alt="" width="1600" height="1067" fetchpriority="high" />
+    <div class="phero__shade" aria-hidden="true"></div>
+    <div class="wrap phero__inner">
+      <div class="phero__copy">
+        <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb">
+          <ol><li><a href="/">Home</a></li><li aria-current="page">Dermatologists</li></ol>
+        </nav>
+        <h1 id="phero-title" class="phero__title load-in" style="--d:1">Find a dermatologist</h1>
+        <p class="phero__lede load-in" style="--d:2">
+          All our dermatologists are on the GMC Specialist Register for Dermatology and are members of the British Association of Dermatologists. Many are recognised by UK and international private health insurers.
+        </p>
+        <div class="phero__ctas load-in" style="--d:3">
+          <a class="btn btn--amber btn--lg" href="#directory">Browse specialists</a>
+          <a class="btn btn--glass btn--lg" href={contact.booking}>Book a consultation</a>
+        </div>
+      </div>
+      <div class="phero__index dhelp load-in" style="--d:4">
+        <p class="phero__index-title">Not sure who to see?</p>
+        <p>Tell our team about your condition and we will recommend the most appropriate dermatologist for you.</p>
+        <a class="dhelp__phone" href={contact.phoneHref}>{contact.phone}</a>
+        <a class="dhelp__mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTORY -->
+  <section class="ddir" id="directory" aria-labelledby="h-dir">
+    <div class="wrap">
+      <div class="ddir__head">
+        <h2 id="h-dir" class="h2 reveal">Our specialists</h2>
+        <p class="cgroup__intro reveal">
+          Each profile covers the specialist's training, NHS post, the conditions they see, the treatments they offer, the insurers that recognise them and when they are available.
+        </p>
+      </div>
+
+      <form class="dfilter" data-dfilter aria-label="Filter specialists" onsubmit="return false">
+        <fieldset class="dfilter__group">
+          <legend>Condition</legend>
+          <div class="dfilter__pills">
+            <label><input type="radio" name="cond" value="" checked /><span>All</span></label>
+            <label><input type="radio" name="cond" value="skin" /><span>Skin</span></label>
+            <label><input type="radio" name="cond" value="hair" /><span>Hair and scalp</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dfilter__group">
+          <legend>Patient age</legend>
+          <div class="dfilter__pills">
+            <label><input type="radio" name="age" value="" checked /><span>All</span></label>
+            <label><input type="radio" name="age" value="adults" /><span>Adults</span></label>
+            <label><input type="radio" name="age" value="children" /><span>Children (under 18)</span></label>
+          </div>
+        </fieldset>
+        <div class="dfilter__group">
+          <label class="dfilter__label" for="dfilter-ins">Insurer or funding</label>
+          <select id="dfilter-ins" name="ins">
+            <option value="">All insurers and self-paying</option>
+            <option value="Self-paying">Self-paying</option>
+            {insurers.map((i) => <option value={i}>{i}</option>)}
+          </select>
+        </div>
+        <div class="dfilter__meta">
+          <p class="dfilter__count" aria-live="polite" data-dcount>Showing all {dermatologists.length} specialists</p>
+          <button class="dfilter__clear" type="reset" data-dclear hidden>Clear filters</button>
+        </div>
+      </form>
+
+      <ul class="dgrid" data-dgrid>
+        {dermatologists.map((d) => (
+          <li
+            class="dcard"
+            data-age={[d.adults && 'adults', d.children && 'children'].filter(Boolean).join(' ')}
+            data-cond={[d.skin && 'skin', d.hair && 'hair'].filter(Boolean).join(' ')}
+            data-ins={d.insurers.join('|')}
+          >
+            <figure class="dcard__photo">
+              {d.photo
+                ? <img src={d.photo} alt={`Portrait of ${d.name}`} loading="lazy" width="600" height="750" />
+                : <span class="dcard__initials" aria-hidden="true">{initials(d.name)}</span>}
+              <span class="dcard__tags">
+                {d.children && <span>Children</span>}
+                {d.hair && <span>Hair and scalp</span>}
+              </span>
+            </figure>
+            <div class="dcard__body">
+              <h3 class="dcard__name"><a href={d.href}>{d.name}</a></h3>
+              <p class="dcard__role">{d.role}</p>
+              {d.letters && <p class="dcard__letters">{d.letters}</p>}
+              <p class="dcard__summary">{d.summary}</p>
+              <div class="dcard__actions">
+                <a class="link-arrow" href={d.href} aria-label={`View ${d.name}'s profile`}>View profile</a>
+                <a class="dcard__book" href={contact.booking} aria-label={`Book with ${d.name}`}>Book</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="dempty" data-dempty hidden>
+        <h3 class="h3">No specialists match these filters</h3>
+        <p>Try a different combination, or call us on <a href={contact.phoneHref}>{contact.phone}</a> and our team will recommend someone.</p>
+        <button class="btn btn--navy" type="button" data-dclear-empty>Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING + SPECIALTIES -->
+  <section class="dbook" aria-labelledby="h-book">
+    <div class="wrap dbook__grid">
+      <div class="stack stack--sat-right reveal">
+        <figure class="stack__main"><img src="/images/photos/checkin.webp" alt="A patient checking in at the clinic reception" width="1600" height="1067" loading="lazy" /></figure>
+        <figure class="stack__sat" data-parallax="-0.05"><img src="/images/photos/consult-desk-sm.webp" alt="A dermatologist talking with a patient at his desk" width="800" height="533" loading="lazy" /></figure>
+      </div>
+      <div>
+        <h2 id="h-book" class="h2 reveal">Booking an appointment</h2>
+        <p class="cgroup__intro reveal">
+          Book online at any time, day or night: the booking portal shows each dermatologist's schedule so you can choose a day and time that suits you. Appointments run Monday to Saturday, including lunchtimes and evenings, in clinic or by video.
+        </p>
+        <div class="dbook__ways reveal">
+          <a class="btn btn--amber" href={contact.booking}>Book online</a>
+          <a class="btn btn--outline" href={contact.phoneHref}>Call {contact.phone}</a>
+          <a class="link-arrow" href={`mailto:${contact.email}`}>Email {contact.email}</a>
+        </div>
+        <h3 class="dbook__h3 reveal">Our dermatologists specialise in</h3>
+        <ul class="chip-list reveal">
+          {specialties.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section class="chelp" aria-labelledby="h-help">
+    <img class="chelp__bg" src="/images/photos/group-team.webp" alt="" width="1600" height="1067" loading="lazy" />
+    <div class="wrap chelp__inner">
+      <div class="chelp__card reveal">
+        <h2 id="h-help" class="h2">Let us match you with the right specialist</h2>
+        <p>If you are not sure which dermatologist to choose after reading the profiles, our team will recommend the most appropriate one for your condition.</p>
+        <div class="chelp__ctas">
+          <a class="btn btn--amber btn--lg" href={contact.booking}>Book a consultation</a>
+          <a class="btn btn--outline btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
+        </div>
+        <a class="link-arrow" href={`mailto:${contact.email}`}>Email {contact.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  /* Directory filters: condition, patient age and insurer, combined */
+  const form = document.querySelector<HTMLFormElement>('[data-dfilter]');
+  const cards = [...document.querySelectorAll<HTMLElement>('.dcard')];
+  const count = document.querySelector<HTMLElement>('[data-dcount]');
+  const clear = document.querySelector<HTMLButtonElement>('[data-dclear]');
+  const empty = document.querySelector<HTMLElement>('[data-dempty]');
+  if (form) {
+    const apply = () => {
+      const f = new FormData(form);
+      const cond = String(f.get('cond') || '');
+      const age = String(f.get('age') || '');
+      const ins = String(f.get('ins') || '');
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok = (!cond || c.dataset.cond!.split(' ').includes(cond))
+          && (!age || c.dataset.age!.split(' ').includes(age))
+          && (!ins || c.dataset.ins!.split('|').includes(ins));
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      const filtered = !!(cond || age || ins);
+      if (count) count.textContent = filtered ? `Showing ${shown} of ${cards.length} specialists` : `Showing all ${cards.length} specialists`;
+      if (clear) clear.hidden = !filtered;
+      if (empty) empty.hidden = shown > 0;
+    };
+    form.addEventListener('change', apply);
+    form.addEventListener('reset', () => setTimeout(apply));
+    document.querySelector('[data-dclear-empty]')?.addEventListener('click', () => form.reset());
+    apply();
+  }
+</script>

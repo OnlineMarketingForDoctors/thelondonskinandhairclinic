@@ -379,7 +379,7 @@ export const faqs = [
 export const navMain = [
   { label: 'Conditions', href: CONDITIONS_PAGE, mega: 'conditions' },
   { label: 'Treatments', href: TREATMENTS_PAGE, mega: 'treatments' },
-  { label: 'Dermatologists', href: u('find-a-dermatologist') },
+  { label: 'Dermatologists', href: '/find-a-dermatologist/' },
   { label: 'Fees', href: u('fee-guide') },
   { label: 'About', href: u('our-vision-mission-and-values') },
   { label: 'Contact', href: u('contact-our-clinic') },
