@@ -1,0 +1,99 @@
+---
+// Condition page: photo hero with key points, CTAs and the Google and CQC
+// badges; the reviews strip; a sticky bar linking to each section; the page's
+// own sections (default slot); FAQs; and a closing booking band.
+import Base from './Base.astro';
+import ReviewsStrip from '../components/ReviewsStrip.astro';
+import GoogleG from '../components/GoogleG.astro';
+import { contact } from '../data/site.js';
+
+const { c } = Astro.props;
+const fill = (html) => html.replace(/\{(\w+)\}/g, (_, k) => c.links?.[k] ?? '#');
+---
+<Base title={c.title} description={c.description}>
+  <section class="chero" aria-labelledby="chero-title">
+    <img class="chero__bg" src={c.hero.image} alt="" width="2000" height="1125" fetchpriority="high" style={`object-position:${c.hero.pos ?? '70% 40%'}`} />
+    <div class="chero__shade" aria-hidden="true"></div>
+    <div class="wrap chero__inner">
+      <div class="chero__copy">
+        <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb">
+          <ol><li><a href="/">Home</a></li><li><a href="/dermatology-conditions/">Conditions</a></li><li aria-current="page">{c.name}</li></ol>
+        </nav>
+        <h1 id="chero-title" class="chero__title load-in" style="--d:1">{c.name}</h1>
+        <p class="chero__lede load-in" style="--d:2">{c.lede}</p>
+        <ul class="chero__ticks load-in" style="--d:3">
+          {c.bullets.map((b) => <li>{b}</li>)}
+        </ul>
+        <div class="chero__ctas load-in" style="--d:4">
+          <a class="btn btn--amber btn--lg" href={contact.booking}>Book a consultation</a>
+          <a class="btn btn--glass btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
+        </div>
+      </div>
+      <div class="hero__badges chero__badges load-in" style="--d:5">
+        <a class="gbadge" href={contact.googleReviews} target="_blank" rel="noopener" aria-label="Rated 4.6 out of 5 from 500 Google reviews">
+          <span class="gbadge__g" aria-hidden="true"><GoogleG size={34} /></span>
+          <span class="gbadge__body">
+            <span class="gbadge__score">4.6 <span class="stars stars--sm" aria-hidden="true">★★★★★</span></span>
+            <span class="gbadge__count">500 Google reviews</span>
+          </span>
+        </a>
+        <a class="cqcbadge" href="https://www.cqc.org.uk/location/1-13772675135" target="_blank" rel="noopener" aria-label="Registered with the Care Quality Commission. View our CQC profile">
+          <img src="/images/brand/cqc-white.webp" alt="Care Quality Commission" width="480" height="154" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ReviewsStrip />
+
+  <nav class="cnav" aria-label={`${c.name} sections`} data-cnav>
+    <div class="wrap cnav__inner">
+      <ul>
+        {c.sections.map(([id, label]) => <li><a href={`#${id}`} data-cnav-link={id}>{label}</a></li>)}
+      </ul>
+      <a class="btn btn--amber cnav__book" href={contact.booking}>Book a consultation</a>
+    </div>
+  </nav>
+
+  <slot />
+
+  {c.faqs?.length > 0 && (
+    <section class="csec cfaq" id="faqs" aria-labelledby="h-faqs" data-cgroup>
+      <div class="wrap cfaq__grid">
+        <div class="cfaq__aside">
+          <p class="psec__eyebrow reveal">Questions</p>
+          <h2 id="h-faqs" class="h2 reveal">{c.name} FAQs</h2>
+          <p class="lede reveal">Answers to the questions our dermatologists are asked most about {c.name.toLowerCase()}.</p>
+          <a class="btn btn--navy reveal" href={contact.booking}>Book a consultation</a>
+        </div>
+        <div>
+          {c.faqs.map((f, i) => (
+            <details class="qa reveal" open={i === 0}>
+              <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+              <div class="qa__a"><p set:html={fill(f.a)} /></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="chelp" aria-labelledby="h-close">
+    <img class="chelp__bg" src="/images/photos/consult-desk.webp" alt="" width="1600" height="1067" loading="lazy" />
+    <div class="wrap chelp__inner">
+      <div class="chelp__card reveal">
+        <h2 id="h-close" class="h2">See a consultant dermatologist about your {c.name.toLowerCase()}</h2>
+        <p>Book online in a few minutes, or call our team and we will find the right specialist and a time that suits you.</p>
+        <div class="chelp__ctas">
+          <a class="btn btn--amber btn--lg" href={contact.booking}>Book a consultation</a>
+          <a class="btn btn--outline btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
+        </div>
+        <a class="link-arrow" href="/find-a-dermatologist/">Find a dermatologist</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/section-nav.ts';
+</script>

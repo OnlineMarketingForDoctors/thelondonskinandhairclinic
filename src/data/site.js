@@ -2,6 +2,8 @@
 // matching pages are rebuilt on the new site.
 export const OLD = 'https://thelondonskinandhairclinic.com';
 const u = (slug) => `${OLD}/${slug}/`;
+// Condition pages rebuilt on this site: links to them stay internal
+const BUILT_PAGES = new Set(['dermatology-conditions-acne']);
 
 export const contact = {
   phone: '020 7183 4565',
@@ -131,7 +133,7 @@ export const conditions = [
   ...g,
   pageTitle: g.pageTitle || g.title,
   href: `${CONDITIONS_PAGE}#${g.id}`,
-  links: g.links.map(([label, slug, desc]) => ({ label, href: u(slug), desc: desc || CONDITION_DESC[slug] })),
+  links: g.links.map(([label, slug, desc]) => ({ label, href: BUILT_PAGES.has(slug) ? `/${slug}/` : u(slug), desc: desc || CONDITION_DESC[slug] })),
 }));
 
 

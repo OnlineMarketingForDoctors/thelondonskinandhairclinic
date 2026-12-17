@@ -1,0 +1,39 @@
+---
+// Google score summary plus the homepage reviews carousel, without a heading.
+// Behaviour comes from src/scripts/carousel.ts.
+import reviews from '../data/reviews.json';
+import ReviewCard from './ReviewCard.astro';
+import GoogleG from './GoogleG.astro';
+import { contact } from '../data/site.js';
+---
+<section class="rstrip" aria-label="Google reviews">
+  <div class="wrap rstrip__head">
+    <a class="rstrip__score" href={contact.googleReviews} target="_blank" rel="noopener">
+      <span class="rstrip__g"><GoogleG size={34} /></span>
+      <span class="rstrip__num">4.6</span>
+      <span class="rstrip__stars">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span>500 Google reviews</span>
+      </span>
+      <span class="visually-hidden">Rated 4.6 out of 5 from 500 Google reviews (opens Google)</span>
+    </a>
+    <div class="carousel__ctrls">
+      <button class="round-btn" type="button" aria-label="Previous review" data-car-prev>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="round-btn" type="button" aria-label="Next review" data-car-next>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Google reviews">
+    <ul class="carousel__track" data-car-track>
+      {[...reviews, ...reviews].map((r, i) => (
+        <ReviewCard r={r} aria-roledescription="slide" aria-label={i < reviews.length ? `Review ${i + 1} of ${reviews.length}` : undefined} aria-hidden={i >= reviews.length ? 'true' : undefined} inert={i >= reviews.length} />
+      ))}
+    </ul>
+  </div>
+</section>
+<script>
+  import '../scripts/carousel.ts';
+</script>

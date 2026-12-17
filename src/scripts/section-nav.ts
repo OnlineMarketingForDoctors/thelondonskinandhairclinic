@@ -1,18 +1,21 @@
-// Sticky section nav on the Conditions and Treatments pages: highlights the
-// pill for the section that is on screen. Sections carry data-cgroup and
-// pills carry data-cnav-link with the section id.
-/* Highlight the area in the sticky nav that is currently on screen */
+// Sticky section nav (Conditions, Treatments and condition pages): highlights
+// the pill for the section being read. Sections carry data-cgroup and pills
+// carry data-cnav-link with the section id. The current section is the last
+// one whose top has scrolled past the sticky bar.
 const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-cnav-link]')].map((a) => [a.dataset.cnavLink, a]));
 const groups = [...document.querySelectorAll<HTMLElement>('[data-cgroup]')];
-if ('IntersectionObserver' in window && groups.length) {
-  const visible = new Map<string, number>();
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
-    let best = '';
-    let max = 0;
-    visible.forEach((r, id) => { if (r > max) { max = r; best = id; } });
-    links.forEach((a, id) => {
-      const on = id === best;
+if (groups.length && links.size) {
+  let current = '';
+  const update = () => {
+    const line = 170; // just below the header and the sticky bar
+    let id = '';
+    for (const g of groups) if (g.getBoundingClientRect().top <= line) id = g.id;
+    // at the very bottom of the page, the last section is the current one
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = groups[groups.length - 1].id;
+    if (id === current) return;
+    current = id;
+    links.forEach((a, key) => {
+      const on = key === id;
       a.classList.toggle('is-active', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       // keep the active pill in view on phones, where the bar scrolls sideways
@@ -21,6 +24,13 @@ if ('IntersectionObserver' in window && groups.length) {
         if (ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
       }
     });
-  }, { rootMargin: '-140px 0px -45% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
-  groups.forEach((g) => io.observe(g));
+  };
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }

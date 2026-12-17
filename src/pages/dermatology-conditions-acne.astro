@@ -1,0 +1,169 @@
+---
+import ConditionPage from '../layouts/ConditionPage.astro';
+import c from '../data/conditionPages/acne.js';
+import { contact } from '../data/site.js';
+const L = c.links;
+---
+<ConditionPage c={c}>
+  <!-- OVERVIEW -->
+  <section class="csec" id="overview" aria-labelledby="h-overview" data-cgroup>
+    <div class="wrap csplit">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Overview</p>
+        <h2 id="h-overview" class="h2 reveal">What is acne?</h2>
+        <div class="prose reveal">
+          <p>Acne affects nearly every teenager at some stage, but it can also affect adults. When it progresses beyond occasional breakouts or continues into later life, it is considered a medical condition that may benefit from specialist assessment.</p>
+          <p>At The London Skin and Hair Clinic, consultant dermatologists assess acne to understand the underlying causes and severity, helping patients manage the condition effectively and reduce the risk of long-term scarring.</p>
+          <p>Patients seeking specialist dermatology advice in London can access assessment and guidance on managing acne and its underlying causes.</p>
+          <p>Acne vulgaris is the more formal and historical name for acne. Early <a href={L.treatment}>treatment of acne</a> will result in less scarring. A dermatologist can prescribe a much broader range of medications than a GP.</p>
+        </div>
+        <a class="btn btn--amber btn--lg reveal" href={contact.booking} style="margin-top:28px">View availability and book online</a>
+      </div>
+      <div class="stack stack--sat-left csplit__media reveal">
+        <figure class="stack__main"><img src="/images/ai/acne-consult.webp" alt="A dermatologist examining a teenager's acne in a consulting room" width="1400" height="1302" loading="lazy" /></figure>
+        <figure class="stack__sat" data-parallax="-0.05"><img src="/images/photos/dermatoscope-face-sm.webp" alt="A dermatologist examining a patient's facial skin with a dermatoscope" width="800" height="534" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAUSES -->
+  <section class="csec csec--ice" id="causes" aria-labelledby="h-causes" data-cgroup>
+    <div class="wrap csplit csplit--wide">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Causes</p>
+        <h2 id="h-causes" class="h2 reveal">What causes acne?</h2>
+        <div class="prose reveal">
+          <p>Acne is caused by changes in the pilosebaceous unit, the skin structure consisting of a hair follicle and its associated sebaceous gland, via androgen stimulation. This is why acne can only occur during or after puberty, apart from some very rare circumstances.</p>
+          <p>Acne is more common during the teenage years, because of the change in hormone levels during and shortly after puberty. Adult acne is more common in women, who account for about 80% of cases.</p>
+          <p>This is because of the hormonal changes women go through with their menstrual cycle each month, as well as the hormonal changes during pregnancy. Conditions such as polycystic ovary syndrome can also promote acne, as can certain prescription medications, such as oral corticosteroids. The use of anabolic steroids to increase sports performance or muscle mass can also lead to the development of acne.</p>
+          <p>The role of diet in acne has been a controversial topic over the years. We now know that high sugar and high fat foods can exacerbate acne in people who are prone to this condition. There are also weaker associations between certain food groups and acne, but food allergies as such do not cause the common form of acne.</p>
+          <p>Acne can also be caused by occluding the pores on the skin. This can happen when young patients use heavy moisturising creams or rich anti-ageing formulations that are not necessary at their age, heavy emollients, oils, or hairstyling products such as pomades.</p>
+        </div>
+      </div>
+      <aside class="cfacts reveal" aria-label="Acne causes at a glance">
+        <div class="cfacts__stat"><span>80%</span><p>of adult acne cases are in women</p></div>
+        <p class="cfacts__title">Common contributing factors</p>
+        <ul class="cfacts__list">
+          <li>Hormone changes during and after puberty</li>
+          <li>The menstrual cycle and pregnancy</li>
+          <li>Polycystic ovary syndrome</li>
+          <li>Some prescription medications, such as oral corticosteroids</li>
+          <li>Anabolic steroids</li>
+          <li>High sugar and high fat foods</li>
+          <li>Heavy creams, emollients, oils and hair products</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SYMPTOMS -->
+  <section class="csec csec--navy" id="symptoms" aria-labelledby="h-symptoms" data-cgroup>
+    <div class="wrap csplit csplit--wide">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow psec__eyebrow--light reveal">Symptoms</p>
+        <h2 id="h-symptoms" class="h2 h2--light reveal">What are the symptoms of acne?</h2>
+        <div class="prose prose--light reveal">
+          <p>Acne is characterised by non-inflammatory follicular papules or comedones and, in its more severe forms, by inflammatory papules, pustules and nodules. Acne vulgaris affects the areas of skin with the highest concentration of sebaceous glands: the face, the upper chest and the back.</p>
+          <p>Symptoms of acne vary with severity, ranging from mild blackheads and whiteheads to more inflamed or painful lesions.</p>
+          <p>Acne can be more inflammatory or more non-inflammatory, but in most cases it is a mix of both. Inflammatory or nodular lesions tend to be larger and sit deeper in the skin, so they may be painful. Acne of any severity may result in scarring.</p>
+        </div>
+      </div>
+      <aside class="cwhen reveal" aria-labelledby="h-when">
+        <h3 id="h-when">When to see a dermatologist</h3>
+        <p>The majority of teenagers with mild acne are able to control the condition with non-prescription washes or creams that are freely available in the pharmacy. If the acne becomes worse, or is not controlled by these simple measures, a visit to a dermatologist can help.</p>
+        <p>If a person's acne is causing scarring or post-inflammatory hyperpigmentation, however mild the acne may be, this is another reason to see a dermatologist.</p>
+        <a class="btn btn--amber" href={contact.booking}>Book a consultation</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- IMAGES -->
+  <section class="csec" id="images" aria-labelledby="h-images" data-cgroup>
+    <div class="wrap">
+      <p class="psec__eyebrow reveal">Images</p>
+      <h2 id="h-images" class="h2 reveal">Images of acne</h2>
+      <ul class="cimgs">
+        <li class="reveal"><figure><img src="/images/conditions/acne/dermnet-acne-1.webp" alt="Inflamed acne papules on the forehead" width="220" height="220" loading="lazy" /><figcaption>Acne on the forehead</figcaption></figure></li>
+        <li class="reveal"><figure><img src="/images/conditions/acne/dermnet-acne-2.webp" alt="Acne papules and pustules on the cheek" width="220" height="220" loading="lazy" /><figcaption>Acne on the cheek</figcaption></figure></li>
+        <li class="reveal"><figure><img src="/images/conditions/acne/dermnet-acne-3.webp" alt="Inflamed acne lesions around the nose and chin" width="220" height="220" loading="lazy" /><figcaption>Acne around the nose and chin</figcaption></figure></li>
+      </ul>
+      <p class="cimgs__credit reveal">These images are kindly provided by <a href="https://dermnetnz.org/" target="_blank" rel="noopener">DermNetNZ.org</a> for non-commercial use, for the purpose of education and information. The images have not been modified and DermNetNZ does not endorse The London Skin and Hair Clinic. You can find a copy of the licence at <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/nz/" target="_blank" rel="noopener">creativecommons.org/licenses/by-nc-nd/3.0/nz/</a>.</p>
+    </div>
+  </section>
+
+  <!-- DIAGNOSIS -->
+  <section class="csec csec--ice" id="diagnosis" aria-labelledby="h-diagnosis" data-cgroup>
+    <div class="wrap">
+      <p class="psec__eyebrow reveal">Diagnosis</p>
+      <h2 id="h-diagnosis" class="h2 reveal">How is acne diagnosed?</h2>
+      <p class="lede reveal">The diagnosis of acne is a clinical one.</p>
+      <div class="icards icards--3 csteps">
+        <article class="icard reveal">
+          <span class="icard__num">01</span>
+          <h3>Examination</h3>
+          <p>The dermatologist examines your skin and determines the extent, type and severity of your acne.</p>
+        </article>
+        <article class="icard reveal">
+          <span class="icard__num">02</span>
+          <h3>Understanding the causes</h3>
+          <p>This allows the dermatologist to understand the underlying causes and contributing factors, and to give appropriate guidance on managing the condition.</p>
+        </article>
+        <article class="icard reveal">
+          <span class="icard__num">03</span>
+          <h3>Tests if needed</h3>
+          <p>Occasionally a swab may be taken if there is any suspicion of a superimposed infection complicating the acne.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENT -->
+  <section class="csec" id="treatment" aria-labelledby="h-treatment" data-cgroup>
+    <div class="wrap">
+      <div class="csplit csplit--top">
+        <div class="csplit__copy">
+          <p class="psec__eyebrow reveal">Treatment</p>
+          <h2 id="h-treatment" class="h2 reveal">How do you treat acne?</h2>
+        </div>
+        <div class="prose reveal">
+          <p>Acne can often be managed effectively with the right approach, particularly when the underlying causes and contributing factors are identified early.</p>
+          <p>Assessment by a dermatologist is the first step to clearer skin. At your first appointment, the dermatologist will assess the extent, type and severity of your acne, and ask about any relevant medical or lifestyle factors.</p>
+          <p>They will also explore any contraindications to certain treatments and give guidance on suitable management options.</p>
+          <p>Management may include skincare advice, prescription treatments or procedures, depending on the severity of the acne and individual patient factors.</p>
+        </div>
+      </div>
+      <div class="ctreat">
+        <article class="ctreat__card ctreat__card--feature reveal">
+          <h3>Isotretinoin</h3>
+          <p>Sold under the Roaccutane® brand name in the United Kingdom and Accutane in the United States, <a href={L.isotretinoin}>isotretinoin</a> can only be prescribed by a dermatologist and is a very effective treatment.</p>
+          <p>As there are risks involved with this treatment, blood tests are needed before starting and during treatment to monitor the effect of the medication.</p>
+        </article>
+        <article class="ctreat__card reveal">
+          <h3>Lasers and light therapy</h3>
+          <p>Can help with acne outbreaks.</p>
+        </article>
+        <article class="ctreat__card reveal">
+          <h3>Steroid (triamcinolone) injections</h3>
+          <p>Can give rapid relief from large or painful lesions, and are performed by dermatologists where appropriate.</p>
+        </article>
+        <article class="ctreat__card reveal">
+          <h3>Specialised chemical peels</h3>
+          <p>Can be used to kickstart acne treatment regimes and unblock pores.</p>
+        </article>
+      </div>
+      <div class="icards cafter">
+        <article class="icard reveal">
+          <h3>Follow-up and maintenance</h3>
+          <p>In general, a dermatologist will want to see patients on acne treatment every 4 to 12 weeks until the acne has resolved, depending on the type of treatment they are on.</p>
+          <p>Once the acne is under control, your dermatologist can advise on good skincare products that are non-comedogenic (do not cause acne), help maintain your acne-free skin and support skin health.</p>
+        </article>
+        <article class="icard icard--navy reveal">
+          <h3>After acne: scarring, pigmentation and redness</h3>
+          <p>Once acne has resolved, there are treatments available to improve the appearance of the skin and address any residual acne scarring, pigmentation or redness.</p>
+          <p>These may include a dermatology-led skincare regime, prescription skincare such as topical retinoids, or laser treatments to support skin repair and collagen production.</p>
+          <p><a href={L.treatment}>See acne treatment</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</ConditionPage>
