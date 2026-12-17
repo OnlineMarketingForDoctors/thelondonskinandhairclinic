@@ -7,7 +7,9 @@ const groups = [...document.querySelectorAll<HTMLElement>('[data-cgroup]')];
 if (groups.length && links.size) {
   let current = '';
   const update = () => {
-    const line = 170; // just below the header and the sticky bar
+    // just below the sticky bar, wherever the header puts it
+    const bar = document.querySelector<HTMLElement>('.cnav');
+    const line = (bar ? bar.getBoundingClientRect().bottom : 140) + 30;
     let id = '';
     for (const g of groups) if (g.getBoundingClientRect().top <= line) id = g.id;
     // at the very bottom of the page, the last section is the current one

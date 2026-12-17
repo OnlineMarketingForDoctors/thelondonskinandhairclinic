@@ -1,5 +1,7 @@
 ---
-import { navMain, conditions, treatments, patientsMenu, contactMenu, aboutMenu, contact } from '../data/site.js';
+import { navMain, conditions, treatments, patientsMenu, contactMenu, aboutMenu, contact, OLD } from '../data/site.js';
+// Pages not yet rebuilt still point at the live site: show them greyed out, without a link
+const isLive = (href) => typeof href === 'string' && href.startsWith(OLD);
 const megas = { conditions, treatments, patients: patientsMenu, contact: contactMenu, about: aboutMenu };
 // Menus with no landing page of their own open as a sub-list in the mobile menu
 const SUB = new Set(['patients', 'contact', 'about']);
@@ -14,7 +16,7 @@ const SUB = new Set(['patients', 'contact', 'about']);
       <ul>
         {navMain.map((item) => (
           <li class={item.mega ? 'has-mega' : ''}>
-            <a href={item.href}>{item.label}</a>
+            <a href={item.href}>{item.label}{item.mega && <svg class="hdr__chev" viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>}</a>
             {item.mega && (
               <div class={`mega mega--${item.mega}`}>
                 <div class="mega__inner">
@@ -22,7 +24,7 @@ const SUB = new Set(['patients', 'contact', 'about']);
                     <div class="mega__col">
                       {g.href ? <a class="mega__title" href={g.href}>{g.title}</a> : <p class="mega__title">{g.title}</p>}
                       <ul>
-                        {g.links.slice(0, 10).map((l) => <li><a href={l.href} lang={l.lang}>{l.label}</a></li>)}
+                        {g.links.slice(0, 10).map((l) => <li>{isLive(l.href) ? <span class="mega__off">{l.label}</span> : <a href={l.href} lang={l.lang}>{l.label}</a>}</li>)}
                       </ul>
                     </div>
                   ))}

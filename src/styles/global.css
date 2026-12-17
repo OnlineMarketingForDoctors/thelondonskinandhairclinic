@@ -1736,3 +1736,37 @@ html:has(.cnav) { scroll-padding-top: 150px; }
 .ctypes li a { color: var(--amber-deep); font-weight: 700; }
 .ccost--2 { grid-template-columns: 1fr 1.6fr; }
 @media (max-width: 960px) { .ctypes--grid, .ccost--2 { grid-template-columns: 1fr; } }
+
+/* ==========================================================
+   HEADER: two rows on desktop (logo, phone and booking on top;
+   the menu below). Phones and tablets keep the single-row header.
+   --hdr-stuck is the scrolled header height that sticky bars and
+   sidebars sit beneath.
+   ========================================================== */
+.hdr__chev { flex: none; transition: transform 0.35s var(--ease); opacity: 0.8; }
+.has-mega:hover > a .hdr__chev, .has-mega:focus-within > a .hdr__chev { transform: rotate(180deg); }
+@media (min-width: 1280px) {
+  :root { --hdr-h: 138px; --hdr-stuck: 112px; }
+  html { scroll-padding-top: calc(var(--hdr-stuck) + 20px); }
+  html:has(.cnav) { scroll-padding-top: calc(var(--hdr-stuck) + 80px); }
+  .hdr__bar { grid-template-columns: auto 1fr auto; grid-template-rows: minmax(0, 1fr) 54px; column-gap: 24px; }
+  .hdr__logo { grid-column: 1; grid-row: 1; }
+  .hdr__logo img { width: 240px; }
+  .hdr__actions { grid-column: 3; grid-row: 1; gap: 26px; }
+  .hdr__phone-num { font-size: 1.3rem; }
+  .hdr__cta { padding: 13px 26px; font-size: 0.78rem; }
+  .hdr__nav { grid-column: 1 / -1; grid-row: 2; border-top: 1px solid rgba(255, 255, 255, 0.18); transition: border-color 0.4s; }
+  .hdr__nav > ul { justify-content: center; gap: clamp(26px, 3vw, 56px); }
+  .hdr__nav > ul > li > a { display: flex; align-items: center; gap: 7px; height: 100%; padding: 0; font-size: 0.88rem; letter-spacing: 0.09em; }
+  .hdr__nav > ul > li > a::after { bottom: 10px; right: 18px; }
+  .hdr__nav > ul > li:not(.has-mega) > a::after { right: 0; }
+  .hdr.is-scrolled .hdr__bar { height: var(--hdr-stuck); }
+  .hdr.is-scrolled .hdr__nav { border-top-color: var(--mist); }
+  /* sticky bars and sidebars sit beneath the taller header */
+  .cnav { top: var(--hdr-stuck); }
+  .treat__tabs, .faq__aside, .post__aside { top: calc(var(--hdr-stuck) + 24px); }
+  .cskin__aside, .thair__aside, .proglance, .pdoc__aside, .cfacts, .cfaq__aside { top: calc(var(--hdr-stuck) + 82px); }
+}
+/* Mega menu items whose pages are not rebuilt yet: shown, but not clickable */
+.mega__col .mega__off { display: block; padding: 4px 0; font-size: 0.92rem; color: #a9b4c2; cursor: default; }
+.mega__col li > a { color: var(--navy); font-weight: 600; }
