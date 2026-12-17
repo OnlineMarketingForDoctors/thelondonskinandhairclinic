@@ -26,6 +26,9 @@ const {
   closingTitle = 'Ready to see a consultant dermatologist?',
   closingText = 'Book online in a few minutes, or call our team and we will find the right specialist and a time that suits you.',
 } = Astro.props;
+// The hero's glass facts card is switched off on every page for now; each
+// page still passes its `facts`, so set this to true to bring them back.
+const SHOW_FACTS = false;
 const sec = SECTIONS[section];
 const page = sec.pages.find((p) => p.slug === slug);
 ---
@@ -46,7 +49,7 @@ const page = sec.pages.find((p) => p.slug === slug);
         </div>
       </div>
 
-      {facts && (
+      {SHOW_FACTS && facts && (
         <div class="phero__index pfacts load-in" style="--d:4">
           <p class="phero__index-title">{factsTitle}</p>
           <dl>
