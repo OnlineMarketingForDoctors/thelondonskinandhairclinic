@@ -3,7 +3,7 @@
 export const OLD = 'https://thelondonskinandhairclinic.com';
 const u = (slug) => `${OLD}/${slug}/`;
 // Condition pages rebuilt on this site: links to them stay internal
-const BUILT_PAGES = new Set(['dermatology-conditions-acne']);
+const BUILT_PAGES = new Set(['dermatology-conditions-acne', 'acne-treatment']);
 
 export const contact = {
   phone: '020 7183 4565',
@@ -230,7 +230,7 @@ export const treatments = [
 ].map((g) => ({
   ...g,
   href: `${TREATMENTS_PAGE}#${g.id}`,
-  links: g.links.map(([label, slug]) => ({ label, href: slug.startsWith('http') ? slug : u(slug), desc: TREATMENT_DESC[slug] })),
+  links: g.links.map(([label, slug]) => ({ label, href: slug.startsWith('http') ? slug : BUILT_PAGES.has(slug) ? `/${slug}/` : u(slug), desc: TREATMENT_DESC[slug] })),
 }));
 
 export const team = [

@@ -1,5 +1,5 @@
 ---
-// Condition page: photo hero with key points, CTAs and the Google and CQC
+// Condition and treatment pages: photo hero with key points, CTAs and the Google and CQC
 // badges; the reviews strip; a sticky bar linking to each section; the page's
 // own sections (default slot); FAQs; and a closing booking band.
 import Base from './Base.astro';
@@ -8,6 +8,8 @@ import GoogleG from '../components/GoogleG.astro';
 import { contact } from '../data/site.js';
 
 const { c } = Astro.props;
+const crumb = c.crumb ?? ['Conditions', '/dermatology-conditions/'];
+const closingTitle = c.closingTitle ?? `See a consultant dermatologist about your ${c.name.toLowerCase()}`;
 const fill = (html) => html.replace(/\{(\w+)\}/g, (_, k) => c.links?.[k] ?? '#');
 ---
 <Base title={c.title} description={c.description}>
@@ -17,7 +19,7 @@ const fill = (html) => html.replace(/\{(\w+)\}/g, (_, k) => c.links?.[k] ?? '#')
     <div class="wrap chero__inner">
       <div class="chero__copy">
         <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb">
-          <ol><li><a href="/">Home</a></li><li><a href="/dermatology-conditions/">Conditions</a></li><li aria-current="page">{c.name}</li></ol>
+          <ol><li><a href="/">Home</a></li><li><a href={crumb[1]}>{crumb[0]}</a></li><li aria-current="page">{c.name}</li></ol>
         </nav>
         <h1 id="chero-title" class="chero__title load-in" style="--d:1">{c.name}</h1>
         <p class="chero__lede load-in" style="--d:2">{c.lede}</p>
@@ -62,7 +64,7 @@ const fill = (html) => html.replace(/\{(\w+)\}/g, (_, k) => c.links?.[k] ?? '#')
         <div class="cfaq__aside">
           <p class="psec__eyebrow reveal">Questions</p>
           <h2 id="h-faqs" class="h2 reveal">{c.name} FAQs</h2>
-          <p class="lede reveal">Answers to the questions our dermatologists are asked most about {c.name.toLowerCase()}.</p>
+          <p class="lede reveal">{c.faqLede ?? `Answers to the questions our dermatologists are asked most about ${c.name.toLowerCase()}.`}</p>
           <a class="btn btn--navy reveal" href={contact.booking}>Book a consultation</a>
         </div>
         <div>
@@ -81,7 +83,7 @@ const fill = (html) => html.replace(/\{(\w+)\}/g, (_, k) => c.links?.[k] ?? '#')
     <img class="chelp__bg" src="/images/photos/consult-desk.webp" alt="" width="1600" height="1067" loading="lazy" />
     <div class="wrap chelp__inner">
       <div class="chelp__card reveal">
-        <h2 id="h-close" class="h2">See a consultant dermatologist about your {c.name.toLowerCase()}</h2>
+        <h2 id="h-close" class="h2">{closingTitle}</h2>
         <p>Book online in a few minutes, or call our team and we will find the right specialist and a time that suits you.</p>
         <div class="chelp__ctas">
           <a class="btn btn--amber btn--lg" href={contact.booking}>Book a consultation</a>

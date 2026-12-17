@@ -25,7 +25,7 @@ export default {
     ['faqs', 'FAQs'],
   ],
   links: {
-    treatment: `${OLD}/acne-treatment/`,
+    treatment: '/acne-treatment/',
     isotretinoin: `${OLD}/isotretinoin-acne-treatment-roaccutane/`,
     adultAcne: `${OLD}/managing-adult-breakouts-how-to-control-and-prevent-hormonal-acne/`,
     scars: `${OLD}/how-long-does-it-take-for-acne-scars-to-fade/`,

@@ -1,0 +1,154 @@
+---
+import ConditionPage from '../layouts/ConditionPage.astro';
+import c from '../data/conditionPages/acne-treatment.js';
+import { contact } from '../data/site.js';
+const L = c.links;
+---
+<ConditionPage c={c}>
+  <!-- OVERVIEW -->
+  <section class="csec" id="overview" aria-labelledby="h-overview" data-cgroup>
+    <div class="wrap csplit">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Overview</p>
+        <h2 id="h-overview" class="h2 reveal">Specialist acne treatment in London</h2>
+        <div class="prose reveal">
+          <p>At The London Skin and Hair Clinic we are experienced in treating all forms of <a href={L.acne}>acne</a>, including adult acne and acne vulgaris.</p>
+          <p>A dermatologist can prescribe a broader range of treatments than a GP, and a private dermatologist can offer more treatment options for acne and acne scars than are available through the NHS.</p>
+          <p>We offer topical and oral medications such as antibiotics and isotretinoin (Roaccutane).</p>
+          <p>Once the acne has resolved, patients of our clinic are offered a complimentary consultation to discuss treatment for acne scarring, including medical grade peels, microneedling and laser resurfacing, through our cosmetic dermatology department.</p>
+          <p>Acne treatment is available to patients seeking specialist dermatology care in London through consultation with our experienced dermatologists.</p>
+        </div>
+        <a class="btn btn--amber btn--lg reveal" href={contact.booking} style="margin-top:28px">View availability and book online</a>
+      </div>
+      <div class="stack stack--sat-left csplit__media reveal">
+        <figure class="stack__main"><img src="/images/ai/acne-consult.webp" alt="A dermatologist examining a teenager's acne in a consulting room" width="1400" height="1302" loading="lazy" /></figure>
+        <figure class="stack__sat" data-parallax="-0.05"><img src="/images/photos/dermatoscope-face-sm.webp" alt="A dermatologist examining a patient's facial skin with a dermatoscope" width="800" height="534" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS IT -->
+  <section class="csec csec--ice" id="what-is-it" aria-labelledby="h-what" data-cgroup>
+    <div class="wrap">
+      <div class="csplit csplit--top">
+        <div>
+          <p class="psec__eyebrow reveal">What is it?</p>
+          <h2 id="h-what" class="h2 reveal">What is acne treatment?</h2>
+        </div>
+        <div class="prose reveal">
+          <p>There are many options for treating acne, but typically it involves prescription oral and/or topical medication.</p>
+          <p>Acne treatment aims to reduce inflammation, prevent blocked pores, and control the bacteria that contribute to breakouts.</p>
+        </div>
+      </div>
+      <div class="glance" aria-labelledby="h-glance">
+        <h3 id="h-glance" class="glance__title reveal">At a glance</h3>
+        <dl class="glance__grid">
+          <div class="glance__item reveal"><dt>Guide price</dt><dd><strong>£300</strong> for a new patient consultation and <strong>£255</strong> for follow-up appointments</dd></div>
+          <div class="glance__item reveal"><dt>Frequency</dt><dd>Once every one to two months</dd></div>
+          <div class="glance__item reveal"><dt>Risk</dt><dd>Your dermatologist will explain any risks or side effects involved in the treatment plan</dd></div>
+          <div class="glance__item reveal"><dt>Aftercare</dt><dd>Maintenance skincare will be discussed and recommended</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENT OPTIONS -->
+  <section class="csec" id="treatment-options" aria-labelledby="h-options" data-cgroup>
+    <div class="wrap csplit">
+      <figure class="cphoto reveal"><img src="/images/ai/acne-treatment-options.webp" alt="Unbranded tubes of prescription skin creams and gels with a gentle cleanser" width="1400" height="1050" loading="lazy" /></figure>
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Treatment options</p>
+        <h2 id="h-options" class="h2 reveal">What is involved in acne treatment?</h2>
+        <div class="prose reveal">
+          <p>Treatments include specialised face washes, gels and creams (many of which require a prescription), and systemic treatment (tablets), including antibiotics, hormonal treatment and <a href={L.isotretinoin}>Roaccutane®</a>, which can only be prescribed by a dermatologist.</p>
+          <p>Lasers and light therapy are some of the newer treatments for acne, but these often prove to be an expensive way to gain temporary results. During a consultation, a dermatologist will assess your skin and recommend the most appropriate acne treatment based on your symptoms, skin type and medical history.</p>
+        </div>
+        <ul class="ctypes reveal" aria-label="Types of acne treatment">
+          <li><span>01</span>Specialised face washes, gels and creams</li>
+          <li><span>02</span>Antibiotic tablets</li>
+          <li><span>03</span>Hormonal treatment</li>
+          <li><span>04</span>Roaccutane® (isotretinoin)</li>
+          <li><span>05</span>Lasers and light therapy</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISKS -->
+  <section class="csec csec--navy" id="risks" aria-labelledby="h-risks" data-cgroup>
+    <div class="wrap csplit csplit--wide">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow psec__eyebrow--light reveal">Risks</p>
+        <h2 id="h-risks" class="h2 h2--light reveal">What are the risks or potential side effects of acne treatment?</h2>
+        <div class="prose prose--light reveal">
+          <p>The dermatologists will take you through the risks and side effects and the sort of results you should expect. This includes discussing potential side effects of medications such as antibiotics or Roaccutane, and how treatment will be monitored safely by your dermatologist.</p>
+        </div>
+      </div>
+      <aside class="cwhen reveal" aria-label="Monitoring">
+        <h3>Monitored by your dermatologist</h3>
+        <p>For some types of acne treatment, blood tests may be required before starting and once into treatment.</p>
+        <a class="btn btn--amber" href={contact.booking}>Book a consultation</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- AFTERCARE -->
+  <section class="csec" id="aftercare" aria-labelledby="h-aftercare" data-cgroup>
+    <div class="wrap csplit">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Aftercare</p>
+        <h2 id="h-aftercare" class="h2 reveal">What aftercare is required for acne treatment?</h2>
+        <div class="icards" style="margin-top:28px">
+          <article class="icard reveal">
+            <span class="icard__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3>Avoid the sun</h3>
+            <p>Patients on acne treatment should tend to avoid exposure to the sun.</p>
+          </article>
+          <article class="icard reveal">
+            <span class="icard__icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3c3 4 6 7.2 6 10.5A6 6 0 016 13.5C6 10.2 9 7 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <h3>Keep skincare gentle</h3>
+            <p>Bland cleansers and moisturisers should be used.</p>
+          </article>
+        </div>
+      </div>
+      <figure class="cphoto reveal"><img style="object-position:80% 40%" src="/images/ai/acne-aftercare.webp" alt="A young woman gently applying moisturiser to her face" width="1400" height="1050" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <!-- COST -->
+  <section class="csec csec--ice" id="cost" aria-labelledby="h-cost" data-cgroup>
+    <div class="wrap">
+      <p class="psec__eyebrow reveal">Cost</p>
+      <h2 id="h-cost" class="h2 reveal">What is the cost of acne treatment?</h2>
+      <div class="ccost">
+        <article class="ccost__card ccost__card--feature reveal">
+          <h3>A consultation is required</h3>
+          <p class="ccost__price">£300 <span>new patient consultation</span></p>
+          <p class="ccost__price">£255 <span>follow-up appointment</span></p>
+        </article>
+        <article class="ccost__card reveal">
+          <h3>Blood tests</h3>
+          <p>For some types of acne treatment, blood tests may be required before starting and once into treatment.</p>
+        </article>
+        <article class="ccost__card reveal">
+          <h3>Medication</h3>
+          <p>The cost of acne medication depends on the pharmacy, but ranges from £5 to £60 per month.</p>
+        </article>
+      </div>
+      <p class="reveal" style="margin-top:24px"><a class="link-arrow" href={L.fees}>See our full fee guide</a></p>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="csec" id="video" aria-labelledby="h-video" data-cgroup>
+    <div class="wrap cvideo">
+      <div>
+        <p class="psec__eyebrow reveal">Video</p>
+        <h2 id="h-video" class="h2 reveal">Acne treatment video</h2>
+      </div>
+      <figure class="post__video cvideo__frame reveal">
+        <iframe src={`https://www.youtube-nocookie.com/embed/${c.video.id}`} title={c.video.title} loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </figure>
+    </div>
+  </section>
+</ConditionPage>
