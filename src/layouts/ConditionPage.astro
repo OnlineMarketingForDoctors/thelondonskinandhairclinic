@@ -51,7 +51,6 @@ const fill = (html) => html.replace(/\{(\w+)\}/g, (_, k) => c.links?.[k] ?? '#')
       <ul>
         {c.sections.map(([id, label]) => <li><a href={`#${id}`} data-cnav-link={id}>{label}</a></li>)}
       </ul>
-      <a class="btn btn--amber cnav__book" href={contact.booking}>Book a consultation</a>
     </div>
   </nav>
 
