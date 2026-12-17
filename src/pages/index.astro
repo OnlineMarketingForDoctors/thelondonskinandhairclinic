@@ -166,7 +166,6 @@ const igPosts = Array.from({ length: 8 }, (_, i) => `/images/instagram/post-${i 
           {treatments.map((g, i) => (
             <button class="treat__tab" role="tab" id={`tt-${g.id}`} aria-controls={`tp-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} type="button">
               <span class="treat__tab-title">{g.title}</span>
-              <span class="treat__tab-count">{g.links.length} treatments</span>
             </button>
           ))}
           <a class="link-arrow treat__all" href="/dermatology-treatments/">View all treatments</a>
@@ -301,7 +300,6 @@ const igPosts = Array.from({ length: 8 }, (_, i) => `/images/instagram/post-${i 
             <img class="cpanel__img" src={g.image} alt={g.alt} loading="lazy" width="1100" height="1366" />
             <button class="cpanel__toggle" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`cp-${g.id}`}>
               <span class="cpanel__title">{g.title}</span>
-              <span class="cpanel__count">{g.links.length} conditions</span>
             </button>
             <div class="cpanel__body" id={`cp-${g.id}`}>
               <p>{g.blurb}</p>

@@ -30,7 +30,7 @@ import { feeGroups } from '../data/patients.js';
   <section class="psec" aria-label="Fees">
     {feeGroups.map((g, i) => (
       <div class={`fgroup reveal${i === 0 ? ' fgroup--feature' : ''}`} id={g.id}>
-        <div class="fgroup__head"><h3>{g.title}</h3><span>{g.rows.length} items</span></div>
+        <div class="fgroup__head"><h3>{g.title}</h3></div>
         <table>
           <tbody>
             {g.rows.map(([name, price]) => (<tr><th scope="row">{name}</th><td>{price}</td></tr>))}

@@ -48,7 +48,7 @@ const heading = cat ? cat.name : 'Blog';
 const suffix = n > 1 ? `, page ${n} of ${pages}` : '';
 const title = `${cat ? `${cat.name} | ` : ''}Blog${n > 1 ? ` (page ${n})` : ''} | The London Skin and Hair Clinic`;
 const lede = cat
-  ? `${list.length} ${list.length === 1 ? 'article' : 'articles'} on ${cat.name.toLowerCase()} from The London Skin and Hair Clinic${suffix}.`
+  ? `Articles on ${cat.name.toLowerCase()} from The London Skin and Hair Clinic${suffix}.`
   : `Practical advice on skin, hair and scalp conditions from our consultant dermatologists, plus research and news from the clinic${suffix}.`;
 ---
 <PatientPage
@@ -63,7 +63,7 @@ const lede = cat
   image="/images/ai/blog-hero.webp"
   imagePos="70% 40%"
   factsTitle={cat ? 'This category' : 'The blog'}
-  facts={[['Articles', String(list.length)], ['Latest', fmt(list[0].date)], ['Page', `${n} of ${pages}`]]}
+  facts={[['Latest', fmt(list[0].date)]]}
   asideStatic
   asideLabel="Blog categories and contact"
   helpTitle="Have a question about your skin?"
@@ -111,9 +111,9 @@ const lede = cat
   <div class="bcats" slot="aside-top">
     <p class="bcats__title">Categories</p>
     <ul>
-      <li><a href="/news/" aria-current={!cat ? 'page' : undefined}>All articles <span>{news.length}</span></a></li>
+      <li><a href="/news/" aria-current={!cat ? 'page' : undefined}>All articles</a></li>
       {categories.map((c) => (
-        <li><a href={`/news/category/${c.slug}/`} aria-current={cat?.slug === c.slug ? 'page' : undefined}>{c.name} <span>{c.count}</span></a></li>
+        <li><a href={`/news/category/${c.slug}/`} aria-current={cat?.slug === c.slug ? 'page' : undefined}>{c.name}</a></li>
       ))}
     </ul>
   </div>

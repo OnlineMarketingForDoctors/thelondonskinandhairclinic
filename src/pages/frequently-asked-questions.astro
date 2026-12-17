@@ -39,7 +39,6 @@ const groups = [
     ],
   },
 ];
-const total = groups.reduce((n, g) => n + g.items.length, 0);
 ---
 <PatientPage
   title="Frequently Asked Questions | The London Skin and Hair Clinic"
@@ -49,12 +48,12 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
   lede="Answers to the questions our patients ask most about booking, fees, insurance, prescriptions and what to expect from a consultation."
   image="/images/photos/consult-wide.webp"
   factsTitle="Topics"
-  facts={groups.map((g) => [g.title, String(g.items.length)])}
+  facts={groups.map((g) => [g.title, ''])}
   helpTitle="Can't find your answer?"
   helpText="Call or email and our patient team will help."
 >
   <section class="psec">
-    <p class="psec__eyebrow reveal">{total} questions</p>
+    <p class="psec__eyebrow reveal">Frequently asked</p>
     <h2 class="h2 reveal">Browse by topic</h2>
     <nav class="ftabs reveal" aria-label="FAQ topics">
       {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
