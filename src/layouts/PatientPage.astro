@@ -19,7 +19,7 @@ const {
   title, description, slug, heading, lede, section = 'patients',
   ctaHref = contact.booking, ctaLabel = 'Book a consultation',
   asideStatic = false, asideLabel = 'Contact the clinic', crumbs, crumbLabel,
-  image = '/images/photos/reception.webp', imagePos = '60% 40%',
+  image = '/images/photos/reception.webp', imagePos = '60% 40%', imageFlip = false,
   facts, factsTitle = 'At a glance',
   helpTitle = 'Questions about this page?',
   helpText = 'Our patient team is happy to help by phone or email.',
@@ -34,7 +34,7 @@ const page = sec.pages.find((p) => p.slug === slug);
 ---
 <Base title={title} description={description}>
   <section class="phero phero--short" aria-labelledby="phero-title">
-    <img class="phero__bg" src={image} alt="" width="1600" height="1067" fetchpriority="high" style={`object-position:${imagePos}`} />
+    <img class={`phero__bg${imageFlip ? ' phero__bg--flip' : ''}`} src={image} alt="" width="1600" height="1067" fetchpriority="high" style={`object-position:${imagePos}`} />
     <div class="phero__shade" aria-hidden="true"></div>
     <div class="wrap phero__inner">
       <div class="phero__copy">

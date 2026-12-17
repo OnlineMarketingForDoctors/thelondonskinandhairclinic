@@ -1505,3 +1505,4 @@ html:has(.cnav) { scroll-padding-top: 150px; }
 .rgrid .rcard { flex: none; box-shadow: var(--sh-sm); }
 .rgrid .rcard:hover { box-shadow: var(--sh-md); }
 @media (max-width: 680px) { .rgrid { grid-template-columns: 1fr; } }
+.phero__bg--flip { transform: scaleX(-1); } /* mirrored hero photo (set imageFlip on the page) */
