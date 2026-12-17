@@ -1,0 +1,162 @@
+---
+// Blog post template. Posts keep their old-site URLs (/<slug>/); content in
+// src/data/posts/. Static pages in src/pages always take priority over this.
+import Base from '../layouts/Base.astro';
+import { posts, postHref, builtPostUrls } from '../data/posts/index.js';
+import { dermatologists } from '../data/dermatologists.js';
+import { contact, posts as featured } from '../data/site.js';
+import news from '../data/news.json';
+import newsImages from '../data/newsImages.json';
+import categories from '../data/newsCategories.json';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { post: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const author = dermatologists.find((d) => d.slug === p.author);
+const cat = categories.find((c) => c.name === p.category);
+const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const words = p.body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
+  + p.faqs.reduce((n, f) => n + f.a.join(' ').split(/\s+/).length, 0);
+const minutes = Math.max(1, Math.round(words / 220));
+const toc = [...p.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '').replace(/&#8216;|&#8217;/g, "'")]);
+if (p.faqs.length) toc.push(['faqs', 'Frequently asked questions']);
+
+// Related: other recent posts that have an image, same category first
+const thumbs = { ...Object.fromEntries(featured.map((f) => [f.href, f])), ...newsImages };
+const self = `https://thelondonskinandhairclinic.com/${p.slug}/`;
+const pool = news.filter((n) => n.href !== self && thumbs[n.href]);
+const related = [...pool.filter((n) => n.cats.includes(p.category)), ...pool.filter((n) => !n.cats.includes(p.category))].slice(0, 3);
+
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
+  datePublished: p.date, image: p.image, author: author ? { '@type': 'Person', name: author.name, jobTitle: author.role } : undefined,
+  publisher: { '@type': 'MedicalClinic', name: 'The London Skin and Hair Clinic' },
+};
+---
+<Base title={`${p.title} | The London Skin and Hair Clinic`} description={p.description}>
+  <article class="post">
+    <header class="posthero">
+      <div class="wrap posthero__inner">
+        <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb">
+          <ol><li><a href="/">Home</a></li><li><a href="/news/">Blog</a></li>{cat && <li><a href={`/news/category/${cat.slug}/`}>{cat.name}</a></li>}</ol>
+        </nav>
+        <h1 class="posthero__title load-in" style="--d:1">{p.title}</h1>
+        <div class="posthero__meta load-in" style="--d:2">
+          {author && (
+            <span class="posthero__author">
+              {author.photo && <img src={author.photo} alt="" width="48" height="48" />}
+              <span><strong>{author.name}</strong>{author.role}</span>
+            </span>
+          )}
+          <span class="posthero__facts"><time datetime={p.date}>{fmt(p.date)}</time><span>{minutes} min read</span></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="post__feature load-in" style="--d:3"><img src={p.image} alt={p.alt} width="1200" height="800" fetchpriority="high" /></figure>
+    </div>
+
+    <div class="wrap post__grid">
+      <div class="post__main">
+        <div class="post__body" set:html={p.body} />
+
+        {p.faqs.length > 0 && (
+          <section class="post__faqs" id="faqs" aria-labelledby="h-faqs">
+            <h2 id="h-faqs">Frequently asked questions</h2>
+            {p.faqs.map((f, i) => (
+              <details class="qa" open={i === 0}>
+                <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+                <div class="qa__a">{f.a.map((x) => <p>{x}</p>)}</div>
+              </details>
+            ))}
+          </section>
+        )}
+
+        {p.cta && (
+          <section class="post__cta" aria-labelledby="h-cta">
+            <h2 id="h-cta">{p.cta.title}</h2>
+            <p>{p.cta.text}</p>
+            <div class="post__cta-btns">
+              <a class="btn btn--amber btn--lg" href={contact.booking}>Book a consultation</a>
+              <a class="btn btn--glass btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
+            </div>
+          </section>
+        )}
+
+        {author && (
+          <aside class="post__author" aria-label="About the author">
+            {author.photo && <img src={author.photo} alt={author.name} width="160" height="160" loading="lazy" />}
+            <div>
+              <p class="post__author-label">About the author</p>
+              <p class="post__author-name">{author.name}</p>
+              <p class="post__author-role">{author.role}, The London Skin and Hair Clinic</p>
+              {p.authorNote && <p>{p.authorNote}</p>}
+              <a class="link-arrow" href={author.href}>Read {author.name.replace(/^(Dr|Professor|Mr|Ms) /, '$1 ')}'s profile</a>
+            </div>
+          </aside>
+        )}
+      </div>
+
+      <aside class="post__aside" aria-label="In this article">
+        <nav class="post__toc">
+          <p>In this article</p>
+          <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+        </nav>
+        <div class="phelp">
+          <p class="phelp__title">Worried about a spot?</p>
+          <p>Our consultant dermatologists can check it and put your mind at rest.</p>
+          <a class="phelp__phone" href={contact.phoneHref}>{contact.phone}</a>
+          <a class="btn btn--amber btn--block" href={contact.booking}>Book a consultation</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="postrel" aria-labelledby="h-rel">
+      <div class="wrap">
+        <div class="postrel__head">
+          <h2 id="h-rel" class="h2 reveal">More from the blog</h2>
+          <a class="link-arrow reveal" href="/news/">See all articles</a>
+        </div>
+        <ul class="btiles btiles--3">
+          {related.map((n) => {
+            const t = thumbs[n.href];
+            return (
+              <li class="reveal">
+                <a href={builtPostUrls.get(n.href) ?? n.href}>
+                  <figure><img src={t.image} alt={t.alt} width="1200" height="800" loading="lazy" /></figure>
+                  <div>
+                    <p class="btiles__meta"><time datetime={n.date}>{fmt(n.date)}</time>{n.cats.slice(0, 1).map((c) => <span>{c}</span>)}</p>
+                    <h3>{n.title}</h3>
+                    <span class="btiles__more">Read article</span>
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Base>
+
+<script>
+  /* Highlight the contents entry for the section being read */
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.post__toc a')];
+  const targets = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean) as HTMLElement[];
+  if (targets.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle('is-active', a.hash === `#${e.target.id}`));
+      });
+    }, { rootMargin: '-120px 0px -65% 0px' });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

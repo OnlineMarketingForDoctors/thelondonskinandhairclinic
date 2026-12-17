@@ -34,6 +34,7 @@ const base = cat ? `/news/category/${cat.slug}/` : '/news/';
 const pageHref = (i) => (i === 1 ? base : `${base}page/${i}/`);
 // Photos for posts: the homepage's featured posts plus src/data/newsImages.json
 import newsImages from '../../data/newsImages.json';
+import { builtPostUrls } from '../../data/posts/index.js';
 const thumbs = { ...Object.fromEntries(featured.map((p) => [p.href, p])), ...newsImages };
 const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -76,7 +77,7 @@ const lede = cat
         const t = thumbs[p.href];
         return (
           <li>
-            <a href={p.href}>
+            <a href={builtPostUrls.get(p.href) ?? p.href}>
               {t
                 ? <figure><img src={t.image} alt={t.alt} width="1200" height="800" loading="lazy" /></figure>
                 : <figure class="btiles__ph" aria-hidden="true"><img src="/images/brand/logo.svg" alt="" width="120" height="21" loading="lazy" /><span>{p.cats[0] ?? 'Blog'}</span></figure>}
