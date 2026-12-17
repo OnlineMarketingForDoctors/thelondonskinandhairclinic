@@ -1,11 +1,11 @@
 ---
 import PatientPage from '../layouts/PatientPage.astro';
 import reviews from '../data/reviews.json';
+import ReviewCard from '../components/ReviewCard.astro';
+import GoogleG from '../components/GoogleG.astro';
 import { contact } from '../data/site.js';
 
 const COMPLAINT_FORM = 'https://thelondonskinandhairclinic.com/wp-content/uploads/2025/09/LSAH_Complaint_process_and_form.pdf';
-const picks = ['Peter Symonds', 'Alexandra Hesse', 'Hannah Thornton', 'Izzy Karran']
-  .map((n) => reviews.find((r) => r.name === n)).filter(Boolean);
 ---
 <PatientPage
   section="contact"
@@ -28,18 +28,13 @@ const picks = ['Peter Symonds', 'Alexandra Hesse', 'Hannah Thornton', 'Izzy Karr
       <p>If you received great service, or feel one of our team went above and beyond, please tell us in the comments section of the survey.</p>
     </div>
     <div class="rating reveal">
-      <span class="rating__score">4.6</span>
+      <span class="rating__g"><GoogleG size={40} label="Google" /></span>
+      <span class="rating__score">4.6 <span class="stars" aria-hidden="true">★★★★★</span></span>
       <p><strong>Rated 4.6 out of 5</strong>from 500 Google reviews</p>
       <a class="link-arrow" href={contact.googleReviews} target="_blank" rel="noopener">Read our Google reviews</a>
     </div>
-    <ul class="rmini">
-      {picks.map((r) => (
-        <li class="reveal">
-          <span class="rmini__stars" aria-label="5 out of 5 stars">★★★★★</span>
-          <blockquote>"{r.quote}"</blockquote>
-          <cite>{r.name}</cite>
-        </li>
-      ))}
+    <ul class="rgrid">
+      {reviews.map((r) => <ReviewCard r={r} class="rcard reveal" />)}
     </ul>
   </section>
 
@@ -81,3 +76,19 @@ const picks = ['Peter Symonds', 'Alexandra Hesse', 'Hannah Thornton', 'Izzy Karr
     </div>
   </section>
 </PatientPage>
+
+<script>
+  /* Review cards: show "Read more" only on clamped reviews, and expand on click */
+  document.querySelectorAll<HTMLElement>('.rgrid .rcard').forEach((c) => {
+    const text = c.querySelector<HTMLElement>('[data-clamp]');
+    const btn = c.querySelector<HTMLButtonElement>('[data-more]');
+    if (!text || !btn) return;
+    const check = () => btn.classList.toggle('is-hidden', !(text.scrollHeight > text.clientHeight + 4 || c.classList.contains('is-open')));
+    btn.addEventListener('click', () => {
+      const open = c.classList.toggle('is-open');
+      btn.textContent = open ? 'Show less' : 'Read more';
+    });
+    check();
+    window.addEventListener('resize', check);
+  });
+</script>

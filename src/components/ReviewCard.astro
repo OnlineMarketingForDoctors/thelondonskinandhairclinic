@@ -1,0 +1,18 @@
+---
+// One Google review card, as used in the homepage carousel and on the
+// Feedback page. Extra attributes are passed through to the <li>.
+import GoogleG from './GoogleG.astro';
+const { r, ...rest } = Astro.props;
+---
+<li class="rcard" {...rest}>
+  <GoogleG class="rcard__g" size={26} label="Google review" />
+  <div class="rcard__who">
+    <span class="rcard__avatar" aria-hidden="true">{r.name.trim().charAt(0)}</span>
+    <span class="rcard__name">{r.name}</span>
+  </div>
+  <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+  <div class="rcard__text" data-clamp>
+    {r.text.split('\n\n').map((p) => <p>{p}</p>)}
+  </div>
+  <button class="rcard__more is-hidden" type="button" data-more>Read more</button>
+</li>
