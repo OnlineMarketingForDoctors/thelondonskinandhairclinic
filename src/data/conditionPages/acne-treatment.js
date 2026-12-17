@@ -1,6 +1,5 @@
 // Acne treatment: copy kept from the live page (thelondonskinandhairclinic.com/acne-treatment/)
-// with light grammar fixes. Kleresca is left out and London Real Skin is not named,
-// as the clinic asked; acne scar treatment is described as our cosmetic dermatology service.
+// with light grammar fixes. Kleresca is left out, as the clinic asked.
 const OLD = 'https://thelondonskinandhairclinic.com';
 
 export default {
@@ -13,7 +12,7 @@ export default {
   lede: 'At The London Skin and Hair Clinic we are experienced in treating all forms of acne, including adult acne and acne vulgaris. Our dermatologists provide personalised acne treatment plans based on the type and severity of acne, helping patients achieve clearer skin through evidence-based medical therapies.',
   bullets: [
     'A private dermatologist can offer a broader range of treatment for acne than a GP or the NHS',
-    'Treatment for acne scars, including medical peels, microneedling and laser resurfacing, is available through our cosmetic dermatology department',
+    'Treatment for acne scars, including medical peels, microneedling and laser resurfacing, is available through London Real Skin, our cosmetic dermatology department',
     'Our dermatologists will recommend skincare to support your acne treatment',
     'Blood tests may be required to support some treatment options',
   ],
