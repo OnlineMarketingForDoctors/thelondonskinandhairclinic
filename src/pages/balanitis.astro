@@ -1,0 +1,139 @@
+---
+import ConditionPage from '../layouts/ConditionPage.astro';
+import c from '../data/conditionPages/balanitis.js';
+import { contact } from '../data/site.js';
+const L = c.links;
+---
+<ConditionPage c={c}>
+  <!-- OVERVIEW -->
+  <section class="csec" id="overview" aria-labelledby="h-overview" data-cgroup>
+    <div class="wrap csplit">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Overview</p>
+        <h2 id="h-overview" class="h2 reveal">What is balanitis?</h2>
+        <div class="prose reveal">
+          <p>Balanitis can occur at any age, but is most common in uncircumcised men, where the foreskin creates an environment that can trap moisture and irritants.</p>
+          <p>A related condition, balanitis xerotica obliterans (BXO), is a more chronic inflammatory disorder that can affect the glans, foreskin and urethral opening, sometimes leading to scarring.</p>
+          <p>At The London Skin and Hair Clinic, consultant dermatologists assess genital skin conditions, including balanitis, to confirm the underlying cause and guide appropriate management. Patients seeking a balanitis specialist in London can access expert, discreet care.</p>
+        </div>
+        <a class="btn btn--amber btn--lg reveal" href={contact.booking} style="margin-top:28px">Book a consultation</a>
+      </div>
+      <div class="stack stack--sat-left csplit__media reveal">
+        <figure class="stack__main"><img src="/images/photos/consult-man.webp" alt="A male patient in a consultation with a dermatologist" width="1600" height="1067" loading="lazy" /></figure>
+        <figure class="stack__sat" data-parallax="-0.05"><img src="/images/photos/consult-man-smile-sm.webp" alt="A patient smiling during his consultation" width="800" height="534" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAUSES -->
+  <section class="csec csec--ice" id="causes" aria-labelledby="h-causes" data-cgroup>
+    <div class="wrap csplit csplit--wide">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Causes</p>
+        <h2 id="h-causes" class="h2 reveal">What causes balanitis?</h2>
+        <div class="prose reveal">
+          <p>Balanitis can arise from a variety of causes, most commonly infection, irritation or underlying skin conditions.</p>
+          <p>The foreskin can create a warm, moist environment, which allows bacteria and yeast to thrive and contribute to inflammation.</p>
+          <p>The exact cause of balanitis xerotica obliterans (BXO) is not fully understood, although it is thought to involve inflammatory or autoimmune mechanisms.</p>
+        </div>
+      </div>
+      <aside class="cfacts reveal" aria-labelledby="h-causes-list">
+        <p class="cfacts__title" id="h-causes-list">Common causes include:</p>
+        <ul class="cfacts__list">
+          <li>Fungal (yeast) or bacterial infections</li>
+          <li>Poor hygiene or over-washing</li>
+          <li>Irritation from soaps, shower gels or topical products</li>
+          <li>Residual soap not rinsed away properly</li>
+          <li>Skin conditions such as eczema or psoriasis</li>
+          <li>Minor injury or friction</li>
+          <li>Certain medications</li>
+          <li>Sexually transmitted infections, in some cases</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SYMPTOMS -->
+  <section class="csec csec--navy" id="symptoms" aria-labelledby="h-symptoms" data-cgroup>
+    <div class="wrap csplit csplit--wide">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow psec__eyebrow--light reveal">Symptoms</p>
+        <h2 id="h-symptoms" class="h2 h2--light reveal">What are the symptoms of balanitis?</h2>
+        <div class="prose prose--light reveal">
+          <p>Symptoms can vary depending on the cause, but commonly include:</p>
+          <ul>
+            <li>Redness and inflammation of the glans</li>
+            <li>Soreness or tenderness</li>
+            <li>Itching or irritation</li>
+            <li>Moist, shiny or discoloured patches</li>
+            <li>Swelling of the foreskin</li>
+            <li>Discharge or an unpleasant odour</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="cwhen reveal" aria-label="More about symptoms">
+        <h3>What else to look out for</h3>
+        <p>In some cases, the foreskin may become tight or difficult to retract.</p>
+        <p>Symptoms can range from mild irritation to more significant discomfort, particularly if infection or an underlying condition is present.</p>
+        <a class="btn btn--amber" href={contact.booking}>Book a consultation</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DIAGNOSIS -->
+  <section class="csec" id="diagnosis" aria-labelledby="h-diagnosis" data-cgroup>
+    <div class="wrap">
+      <p class="psec__eyebrow reveal">Diagnosis</p>
+      <h2 id="h-diagnosis" class="h2 reveal">How is balanitis diagnosed?</h2>
+      <p class="lede reveal">A dermatologist will usually diagnose balanitis through clinical examination and a detailed medical history.</p>
+      <p class="cgroup-label reveal">To determine the underlying cause, they may:</p>
+      <div class="icards icards--3">
+        <article class="icard reveal"><span class="icard__num">01</span><h3>Take a swab</h3><p>To identify bacterial or <a href={L.fungal}>fungal infection</a>.</p></article>
+        <article class="icard reveal"><span class="icard__num">02</span><h3>Assess the skin</h3><p>For underlying skin conditions such as <a href={L.eczema}>eczema</a> or <a href={L.psoriasis}>psoriasis</a>.</p></article>
+        <article class="icard reveal"><span class="icard__num">03</span><h3>Consider STI testing</h3><p>Testing for sexually transmitted infections, if appropriate.</p></article>
+      </div>
+      <div class="callout reveal">Accurate diagnosis is essential, as treatment varies depending on the cause of the inflammation.</div>
+    </div>
+  </section>
+
+  <!-- TREATMENT -->
+  <section class="csec csec--ice" id="treatment" aria-labelledby="h-treatment" data-cgroup>
+    <div class="wrap">
+      <div class="csplit csplit--top">
+        <div>
+          <p class="psec__eyebrow reveal">Treatment</p>
+          <h2 id="h-treatment" class="h2 reveal">How is balanitis treated?</h2>
+        </div>
+        <div class="prose reveal">
+          <p>Treatment for balanitis focuses on reducing inflammation and addressing the underlying cause.</p>
+          <p>With appropriate treatment, most cases of balanitis respond well, especially when the underlying cause is identified and managed effectively.</p>
+        </div>
+      </div>
+      <div class="ctreat ctreat--3" style="margin-top:36px">
+        <article class="ctreat__card ctreat__card--feature reveal">
+          <h3>Depending on the diagnosis, treatment may include</h3>
+          <ul class="ctreat__list">
+            <li>Topical steroid creams or ointments to reduce inflammation</li>
+            <li>Antifungal or antibiotic treatments where infection is present</li>
+            <li>Antiseptic washes or emollients to soothe and protect the skin</li>
+          </ul>
+        </article>
+        <article class="ctreat__card reveal">
+          <h3>General care advice</h3>
+          <ul class="ctreat__list">
+            <li>Gentle daily cleansing with water or non-irritating products</li>
+            <li>Avoiding soaps, fragrances and harsh chemicals</li>
+            <li>Making sure the area is dried properly after washing</li>
+          </ul>
+        </article>
+        <article class="ctreat__card reveal">
+          <h3>Recurrent or persistent cases</h3>
+          <ul class="ctreat__list">
+            <li>Treating any underlying skin condition is important</li>
+            <li>Circumcision may be considered in severe or recurrent cases, particularly where foreskin involvement is significant</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</ConditionPage>

@@ -1,0 +1,173 @@
+---
+import ConditionPage from '../layouts/ConditionPage.astro';
+import c from '../data/conditionPages/alopecia-areata.js';
+import { contact } from '../data/site.js';
+const L = c.links;
+---
+<ConditionPage c={c}>
+  <!-- OVERVIEW -->
+  <section class="csec" id="overview" aria-labelledby="h-overview" data-cgroup>
+    <div class="wrap csplit">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Overview</p>
+        <h2 id="h-overview" class="h2 reveal">What is alopecia areata?</h2>
+        <div class="prose reveal">
+          <p>Alopecia areata occurs when the immune system mistakenly attacks the hair follicles, leading to hair shedding. The condition is unpredictable, with cycles of hair loss and regrowth that can vary between individuals.</p>
+          <p>Alopecia areata can affect the scalp, beard, eyebrows, eyelashes and body hair. In some cases, more extensive forms may develop, including total scalp hair loss (alopecia totalis) or loss of all body hair (alopecia universalis).</p>
+          <p>At The London Skin and Hair Clinic, consultant dermatologists assess alopecia areata to confirm the diagnosis and identify any associated conditions. Patients seeking a hair loss dermatologist in London can access specialist evaluation and advice.</p>
+        </div>
+        <a class="btn btn--amber btn--lg reveal" href={contact.booking} style="margin-top:28px">View availability and book online</a>
+      </div>
+      <div class="stack stack--sat-left csplit__media reveal">
+        <figure class="stack__main"><img src="/images/photos/scalp-exam.webp" alt="A dermatologist examining a patient's scalp" width="1600" height="1067" loading="lazy" /></figure>
+        <figure class="stack__sat" data-parallax="-0.05"><img src="/images/photos/dermatoscope-scalp-sm.webp" alt="A dermatoscope used to examine the scalp" width="800" height="534" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAUSES -->
+  <section class="csec csec--ice" id="causes" aria-labelledby="h-causes" data-cgroup>
+    <div class="wrap csplit csplit--wide">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Causes</p>
+        <h2 id="h-causes" class="h2 reveal">What causes alopecia areata?</h2>
+        <div class="prose reveal">
+          <p>Alopecia areata is an autoimmune condition in which the body's immune system targets the hair follicles.</p>
+          <p>This inflammatory response disrupts the normal hair growth cycle, causing hair to fall out.</p>
+          <p>Although stress is sometimes reported as a trigger, many cases occur without any identifiable cause.</p>
+        </div>
+      </div>
+      <aside class="cfacts reveal" aria-labelledby="h-causes-list">
+        <p class="cfacts__title" id="h-causes-list">The exact cause is not fully understood, but contributing factors may include:</p>
+        <ul class="cfacts__list">
+          <li>Genetic predisposition</li>
+          <li>Immune system dysfunction</li>
+          <li>Environmental triggers such as stress</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WHO IS AT RISK -->
+  <section class="csec" id="risk" aria-labelledby="h-risk" data-cgroup>
+    <div class="wrap">
+      <div class="csplit csplit--top">
+        <div>
+          <p class="psec__eyebrow reveal">Who is at risk?</p>
+          <h2 id="h-risk" class="h2 reveal">Who is at risk of alopecia areata?</h2>
+        </div>
+        <div class="prose reveal">
+          <p>Alopecia areata can affect people of all ages, genders and ethnicities.</p>
+          <p>The condition is estimated to affect up to 2% of the population.</p>
+        </div>
+      </div>
+      <p class="cgroup-label reveal">It is more commonly seen in:</p>
+      <div class="icards icards--3">
+        <article class="icard reveal"><span class="icard__num">01</span><h3>Teenagers and young adults</h3></article>
+        <article class="icard reveal"><span class="icard__num">02</span><h3>Individuals with a family history of alopecia areata</h3></article>
+        <article class="icard reveal"><span class="icard__num">03</span><h3>People with other autoimmune or atopic conditions</h3><p>Such as <a href={L.eczema}>eczema</a>, asthma or thyroid disorders.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYMPTOMS -->
+  <section class="csec csec--navy" id="symptoms" aria-labelledby="h-symptoms" data-cgroup>
+    <div class="wrap csplit csplit--wide">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow psec__eyebrow--light reveal">Symptoms</p>
+        <h2 id="h-symptoms" class="h2 h2--light reveal">What are the symptoms of alopecia areata?</h2>
+        <div class="prose prose--light reveal">
+          <p>The main symptom of alopecia areata is patchy hair loss. Common features include:</p>
+          <ul>
+            <li>Round or oval patches of hair loss on the scalp</li>
+            <li>Smooth skin within the affected area</li>
+            <li>Hair loss affecting the eyebrows, eyelashes or beard</li>
+            <li>Sudden or gradual expansion of patches</li>
+          </ul>
+          <p>In most cases the skin appears normal, although mild redness or a salmon-pink tone may be present.</p>
+        </div>
+      </div>
+      <aside class="cwhen reveal" aria-labelledby="h-some">
+        <h3 id="h-some">Some patients experience</h3>
+        <ul class="cwhen__list">
+          <li>Tingling or itching in affected areas</li>
+          <li>Rapid hair shedding in larger clumps</li>
+        </ul>
+        <p>The condition is usually not painful, but the cosmetic impact can be significant.</p>
+        <a class="btn btn--amber" href={contact.booking}>Book a consultation</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- IMAGES -->
+  <section class="csec" id="images" aria-labelledby="h-images" data-cgroup>
+    <div class="wrap">
+      <p class="psec__eyebrow reveal">Images</p>
+      <h2 id="h-images" class="h2 reveal">Images of alopecia areata</h2>
+      <ul class="cimgs cimgs--wide">
+        <li class="reveal"><figure><img src="/images/conditions/alopecia-areata/dermnet-alopecia-areata-1.webp" alt="Patchy hair loss in the beard from alopecia areata" width="300" height="199" loading="lazy" /><figcaption>Patch in the beard</figcaption></figure></li>
+        <li class="reveal"><figure><img src="/images/conditions/alopecia-areata/dermnet-alopecia-areata-2.webp" alt="Loss of eyebrow hair from alopecia areata" width="300" height="225" loading="lazy" /><figcaption>Eyebrow hair loss</figcaption></figure></li>
+        <li class="reveal"><figure><img src="/images/conditions/alopecia-areata/dermnet-alopecia-areata-3.webp" alt="A round patch of hair loss on the scalp from alopecia areata" width="300" height="225" loading="lazy" /><figcaption>Patch on the scalp</figcaption></figure></li>
+      </ul>
+      <p class="cimgs__credit reveal">These images are kindly provided by <a href="https://dermnetnz.org/" target="_blank" rel="noopener">DermNetNZ.org</a> for non-commercial use, for the purpose of education and information. The images have not been modified and DermNetNZ does not endorse The London Skin and Hair Clinic. You can find a copy of the licence at <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/nz/" target="_blank" rel="noopener">creativecommons.org/licenses/by-nc-nd/3.0/nz/</a>.</p>
+    </div>
+  </section>
+
+  <!-- DIAGNOSIS -->
+  <section class="csec csec--ice" id="diagnosis" aria-labelledby="h-diagnosis" data-cgroup>
+    <div class="wrap">
+      <p class="psec__eyebrow reveal">Diagnosis</p>
+      <h2 id="h-diagnosis" class="h2 reveal">How is alopecia areata diagnosed?</h2>
+      <p class="lede reveal">A dermatologist will diagnose alopecia areata through clinical examination of the scalp and hair.</p>
+      <div class="icards csteps">
+        <article class="icard reveal">
+          <h3>Diagnosis may include</h3>
+          <ul><li>Assessment of the pattern of hair loss</li><li>A hair-pull test</li><li>A review of medical history</li></ul>
+        </article>
+        <article class="icard icard--navy reveal">
+          <h3>Additional investigations</h3>
+          <p>In some cases, additional investigations may be recommended, such as:</p>
+          <ul><li>Blood tests to assess for associated conditions</li><li>A <a href={L.biopsy}>scalp biopsy</a> (in uncertain or complex cases)</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENT -->
+  <section class="csec" id="treatment" aria-labelledby="h-treatment" data-cgroup>
+    <div class="wrap">
+      <div class="csplit csplit--top">
+        <div>
+          <p class="psec__eyebrow reveal">Treatment</p>
+          <h2 id="h-treatment" class="h2 reveal">How is alopecia areata treated and managed?</h2>
+        </div>
+        <div class="prose reveal">
+          <p>Alopecia areata may resolve spontaneously, with hair regrowing without treatment.</p>
+          <p>However, treatment may be considered depending on the extent and progression of hair loss.</p>
+        </div>
+      </div>
+      <p class="cgroup-label reveal">Management options may include:</p>
+      <div class="ctreat ctreat--3">
+        <article class="ctreat__card reveal"><h3>Topical treatments</h3><p>Applied to the affected areas.</p></article>
+        <article class="ctreat__card reveal"><h3>Steroid injections</h3><p>Into patches of hair loss.</p></article>
+        <article class="ctreat__card reveal"><h3>Specialist therapies</h3><p>For more extensive cases.</p></article>
+      </div>
+      <div class="callout reveal">
+        More advanced treatments, such as <a href={L.dcp}>DCP (diphenylcyclopropenone) immunotherapy</a>, may be recommended in selected cases and are available in specialist centres. A dermatologist will advise on the most appropriate management approach based on the severity and pattern of hair loss.
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="csec csec--ice" id="video" aria-labelledby="h-video" data-cgroup>
+    <div class="wrap cvideo">
+      <div>
+        <p class="psec__eyebrow reveal">Video</p>
+        <h2 id="h-video" class="h2 reveal">Alopecia areata explained</h2>
+      </div>
+      <figure class="post__video cvideo__frame reveal">
+        <iframe src={`https://www.youtube-nocookie.com/embed/${c.video.id}`} title={c.video.title} loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </figure>
+    </div>
+  </section>
+</ConditionPage>
