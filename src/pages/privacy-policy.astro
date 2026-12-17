@@ -1,0 +1,47 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import table from '../data/privacyTable.json';
+import partA from '../data/privacy-a.html?raw';
+import partB from '../data/privacy-b.html?raw';
+// The privacy notice is a legal document, so its text is kept as published on
+// the live site (src/data/privacy-a.html and privacy-b.html), with the legal
+// basis table from src/data/privacyTable.json between them.
+const [head, ...rows] = table;
+const sections = [...(partA + partB).matchAll(/<section class="psec" id="([^"]+)"><h2[^>]*>([^<]+)<\/h2>/g)].map((m) => [m[1], m[2].replace(/&amp;/g, '&')]);
+---
+<PatientPage
+  section="about"
+  title="Privacy Policy | The London Skin and Hair Clinic"
+  description="The London Skin and Hair Clinic's privacy notice for patients: what information we hold, how we use and share it, the legal basis, how long we keep it and your rights."
+  slug="privacy-policy"
+  heading="Privacy notice for patients"
+  lede="What information we and the clinicians responsible for your care may collect and hold about you, how it is used, and your legal rights."
+  image="/images/photos/corridor.webp"
+  factsTitle="Key points"
+  facts={[['Records kept', '10 years'], ['Data stored', 'In the UK'], ['Automated decisions', 'None'], ['Version', 'v2.0, July 2018']]}
+  helpTitle="Questions about your data?"
+  helpText="Contact our Information Governance and Data Protection Officer at doctor@LSAH.co.uk."
+>
+  <section class="psec">
+    <nav class="toc reveal" aria-label="Contents">
+      <p>Contents</p>
+      <ol>{sections.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+    </nav>
+  </section>
+  <Fragment set:html={partA} />
+  <div class="ltable" role="table" aria-label="Legal basis for using information about you">
+    <div class="ltable__row ltable__row--head" role="row">
+      {head.map((c) => <div role="columnheader">{c.join(' ')}</div>)}
+    </div>
+    {rows.map((r) => (
+      <div class="ltable__row" role="row">
+        {r.map((c, i) => (
+          <div role="cell" data-label={head[i]?.join(' ')}>
+            {c.map((line) => <p>{line}</p>)}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <Fragment set:html={partB} />
+</PatientPage>

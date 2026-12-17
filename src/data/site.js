@@ -382,7 +382,7 @@ export const navMain = [
   { label: 'Dermatologists', href: '/find-a-dermatologist/' },
   { label: 'Fees', href: '/fee-guide/' },
   { label: 'For patients', href: '/patient-registration/', mega: 'patients' },
-  { label: 'About', href: u('our-vision-mission-and-values') },
+  { label: 'About', href: '/our-vision-mission-and-values/', mega: 'about' },
   { label: 'Contact', href: '/contact-our-clinic/', mega: 'contact' },
 ];
 
@@ -390,12 +390,12 @@ export const patientLinks = [
   ['Patient Registration', '/patient-registration/'], ['Fee Guide', '/fee-guide/'], ['Insured Patient Guide', '/insured-patient-guide/'],
   ['Repeat Prescription Request', '/repeat-prescription-request/'], ['FAQs', '/frequently-asked-questions/'], ['Payment', '/payment/'],
   ['Dermatologie Privée', '/dermatologie-privee/'],
-  ['For GPs and Referrers', u('for-gps-and-specialists')], ['News', u('news')], ['Recruitment', '/recruitment/'],
+  ['For GPs and Referrers', '/for-gps-and-specialists/'], ['News', '/news/'], ['Recruitment', '/recruitment/'],
   ['Feedback and Complaints', '/feedback/'], ['Media', '/media/'],
 ].map(([label, href]) => ({ label, href }));
 
 export const legalLinks = [
-  ['Privacy Policy', u('privacy-policy')], ['Terms and Conditions', '/terms-and-conditions/'], ['CMA 2014 Order', u('cma-2014-order')],
+  ['Privacy Policy', '/privacy-policy/'], ['Terms and Conditions', '/terms-and-conditions/'], ['CMA 2014 Order', '/cma-2014-order/'],
 ].map(([label, href]) => ({ label, href }));
 
 // "For patients" dropdown, grouped as on the live site's menu
@@ -422,6 +422,23 @@ export const contactMenu = [
     links: [
       ['Book a consultation', '/book-online/'], ['Find us', '/contact-our-clinic/'],
       ['Feedback and complaints', '/feedback/'], ['Media', '/media/'], ['Recruitment', '/recruitment/'],
+    ].map(([label, href]) => ({ label, href })),
+  },
+];
+
+// "About" dropdown, as on the live site's menu
+export const aboutMenu = [
+  {
+    title: 'About the clinic',
+    links: [
+      ['Our vision, mission and values', '/our-vision-mission-and-values/'], ['News', '/news/'],
+      ['Patient reviews', '/feedback/'], ['Privacy policy', '/privacy-policy/'], ['CMA 2014 Order', '/cma-2014-order/'],
+    ].map(([label, href]) => ({ label, href })),
+  },
+  {
+    title: 'For professionals',
+    links: [
+      ['For GPs and referrers', '/for-gps-and-specialists/'], ['GP education', '/gp-education/'], ['For registrars', '/for-registrars/'],
     ].map(([label, href]) => ({ label, href })),
   },
 ];

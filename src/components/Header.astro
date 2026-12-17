@@ -1,8 +1,8 @@
 ---
-import { navMain, conditions, treatments, patientsMenu, contactMenu, contact } from '../data/site.js';
-const megas = { conditions, treatments, patients: patientsMenu, contact: contactMenu };
+import { navMain, conditions, treatments, patientsMenu, contactMenu, aboutMenu, contact } from '../data/site.js';
+const megas = { conditions, treatments, patients: patientsMenu, contact: contactMenu, about: aboutMenu };
 // Menus with no landing page of their own open as a sub-list in the mobile menu
-const SUB = new Set(['patients', 'contact']);
+const SUB = new Set(['patients', 'contact', 'about']);
 ---
 <header class="hdr" data-header>
   <div class="hdr__bar">

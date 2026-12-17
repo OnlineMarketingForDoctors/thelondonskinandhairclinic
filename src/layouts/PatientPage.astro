@@ -1,15 +1,17 @@
 ---
-// Shared layout for the "For patients" and "Contact" pages (set `section`): short photo hero with a glass
+// Shared layout for the "For patients", "Contact" and "About" pages (set `section`): short photo hero with a glass
 // facts card, a bar linking all the patient pages, a two-column body with a
 // sticky help card, and a closing booking band.
 import Base from './Base.astro';
 import { contact } from '../data/site.js';
 import { patientPages } from '../data/patients.js';
 import { contactPages } from '../data/contactPages.js';
+import { aboutPages } from '../data/aboutPages.js';
 
 const SECTIONS = {
   patients: { label: 'For patients', pages: patientPages },
   contact: { label: 'Contact', pages: contactPages },
+  about: { label: 'About', pages: aboutPages },
 };
 
 const {

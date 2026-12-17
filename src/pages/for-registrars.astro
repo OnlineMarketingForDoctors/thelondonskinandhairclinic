@@ -1,0 +1,46 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+---
+<PatientPage
+  section="about"
+  title="Dermatology Registrar Preceptorship | The London Skin and Hair Clinic"
+  description="A free one-day preceptorship in private dermatology practice for current dermatology registrars, with a certificate of attendance for CPD and portfolio requirements."
+  slug="for-registrars"
+  heading="Registrar preceptorship in private practice"
+  lede="A free one-day shadowing opportunity for current dermatology registrars to gain exposure to private dermatology practice."
+  image="/images/photos/consult-wide.webp"
+  factsTitle="Preceptorship"
+  facts={[['Length', 'One day'], ['When', 'Fridays, 9am to 5pm'], ['Cost', 'Free'], ['Certificate', 'For CPD']]}
+  helpTitle="Apply for a place"
+  helpText="Email your CV and contact details to admin@LSAH.co.uk, for the attention of the Practice Manager."
+  closingTitle="Looking for a dermatologist?"
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">The preceptorship</p>
+    <h2 class="h2 reveal">A day in private dermatology</h2>
+    <div class="prose reveal">
+      <p>The London Skin and Hair Clinic offers current dermatology registrars a one-day preceptorship in private practice. It runs on a Friday from 9am to 5pm and gives clinical exposure to private dermatology consultations, laser and aesthetic dermatology procedures, and skin surgery in a private clinic setting.</p>
+      <p>Participants receive a certificate of attendance that can be used towards CPD and registrar portfolio requirements.</p>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Who can apply</p>
+    <h2 class="h2 reveal">Requirements</h2>
+    <div class="icards">
+      <article class="icard reveal">
+        <span class="icard__num">01</span>
+        <h3>A registrar training number</h3>
+        <p>You must currently hold a dermatology registrar training number.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">02</span>
+        <h3>A year in dermatology</h3>
+        <p>You must have completed at least one year of clinical experience in dermatology.</p>
+      </article>
+    </div>
+    <div class="callout reveal">
+      <strong>No charge, but places are by application.</strong> To find out more and apply, email a current CV and your contact details to <a href="mailto:admin@LSAH.co.uk">admin@LSAH.co.uk</a>, marked for the attention of the Practice Manager.
+    </div>
+  </section>
+</PatientPage>

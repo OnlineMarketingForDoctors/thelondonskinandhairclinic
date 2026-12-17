@@ -1,0 +1,64 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import { contact } from '../data/site.js';
+const SEC = 'medical.secretary@LSAH.co.uk';
+---
+<PatientPage
+  section="about"
+  title="For GPs and Referrers | Refer a Patient | The London Skin and Hair Clinic"
+  description="Referring a patient to The London Skin and Hair Clinic: email referrals to our medical secretary, urgent same or next day appointments, and reports back to the referrer."
+  slug="for-gps-and-specialists"
+  heading="For GPs and referrers"
+  lede="We welcome referrals from GPs and specialists for dermatology appointments, and we report back to you after every appointment."
+  image="/images/photos/consult-desk.webp"
+  factsTitle="Referrals"
+  facts={[['Email referrals to', 'Nadine'], ['Urgent appointments', 'Same or next day'], ['Report to referrer', 'After every visit']]}
+  helpTitle="Refer a patient"
+  helpText={`Email ${SEC}, or call and ask for our medical secretary, Nadine.`}
+  closingTitle="Not sure which dermatologist to refer to?"
+  closingText="Call us and we will advise on expertise and availability, or browse the profiles of our consultant dermatologists."
+>
+  <section class="psec">
+    <div class="bookcta reveal">
+      <div>
+        <p class="psec__eyebrow">Send a referral</p>
+        <h2 class="h2">Email our medical secretary</h2>
+        <p>Email referrals directly to Nadine. Once we receive a referral, we contact the patient to schedule their appointment.</p>
+      </div>
+      <a class="btn btn--amber btn--lg" href={`mailto:${SEC}`}>Email {SEC}</a>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">How it works</p>
+    <h2 class="h2 reveal">Referring a patient</h2>
+    <div class="icards">
+      <article class="icard reveal">
+        <span class="icard__num">01</span>
+        <h3>Urgent appointments</h3>
+        <p>If your patient needs to be seen urgently, call <a href={contact.phoneHref}>{contact.phone}</a> and ask for our medical secretary, Nadine. She will do her best to arrange a same day or next day appointment.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">02</span>
+        <h3>Choosing a dermatologist</h3>
+        <p>If you are not sure who is most appropriate, <a href="/find-a-dermatologist/">read our dermatologists' profiles</a> or contact the clinic and we will advise on expertise and availability.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">03</span>
+        <h3>Reports back to you</h3>
+        <p>Our policy is to send a medical report from the dermatologist to the referring GP or specialist after the appointment, unless the patient has told us in writing that they do not want us to.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">04</span>
+        <h3>Your preferences</h3>
+        <p>Our dermatologists work closely with GPs and specialists. If you have instructions on preferences for testing or prescribing, let us know and we will do our best to accommodate them.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="psec">
+    <div class="callout callout--navy reveal">
+      <strong>GP education.</strong> We run free dermatology education sessions for GPs and welcome clinic visits. <a href="/gp-education/">See GP education</a>
+    </div>
+  </section>
+</PatientPage>

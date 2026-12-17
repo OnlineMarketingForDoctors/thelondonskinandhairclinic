@@ -1,0 +1,47 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import { contact } from '../data/site.js';
+---
+<PatientPage
+  section="about"
+  title="GP Education | Dermatology for GPs | The London Skin and Hair Clinic"
+  description="Free dermatology education sessions for GPs and specialists, clinical information on dermatology conditions, and clinic visits with our consultant dermatologists."
+  slug="gp-education"
+  heading="Dermatology education for GPs"
+  lede="Resources for GPs and specialists who want to learn more about dermatology, from free education sessions to clinic visits."
+  image="/images/photos/dermatoscope-hand.webp"
+  factsTitle="For GPs and specialists"
+  facts={[['Education sessions', 'Free'], ['Clinic visits', 'Welcome'], ['Call a dermatologist', 'On request']]}
+  helpTitle="Reserve a place"
+  helpText="Call or email to book a free education session, a clinic tour or a call with one of our dermatologists."
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Resources</p>
+    <h2 class="h2 reveal">How we support GPs and specialists</h2>
+    <div class="icards icards--3">
+      <article class="icard reveal">
+        <span class="icard__num">01</span>
+        <h3>GP dermatology education sessions</h3>
+        <p>Our dermatologists share their expertise in sessions aimed at GPs with an interest in dermatology, and open to all medical specialists. Call <a href={contact.phoneHref}>{contact.phone}</a> or email <a href={`mailto:${contact.email}`}>{contact.email}</a> to reserve your free place.</p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">02</span>
+        <h3>Information on dermatology conditions</h3>
+        <p>Our website covers conditions affecting the skin, hair, scalp, nails and genitals, with links to supporting charities, professional bodies and images.</p>
+        <p><a href="/dermatology-conditions/">Browse dermatology conditions</a></p>
+      </article>
+      <article class="icard reveal">
+        <span class="icard__num">03</span>
+        <h3>Visit the clinic or speak to a dermatologist</h3>
+        <p>We welcome visits from GPs and specialists interested in dermatology, and would be delighted to arrange a clinic tour and meeting. If you prefer, we can arrange a phone call with one of our dermatologists.</p>
+        <p><a href="/find-a-dermatologist/">Read our dermatologists' profiles</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="psec">
+    <div class="callout callout--navy reveal">
+      <strong>Referring a patient?</strong> Email referrals to our medical secretary, Nadine. <a href="/for-gps-and-specialists/">How to refer</a>
+    </div>
+  </section>
+</PatientPage>

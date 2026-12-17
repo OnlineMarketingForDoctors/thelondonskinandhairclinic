@@ -1,0 +1,61 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+const values = [
+  ['Professional', 'We are knowledgeable and experienced, and show insight, understanding and good judgement throughout your journey.'],
+  ['Ethical', 'We provide patient care according to strict ethical, regulatory, legal and CQC standards, with safe and trustworthy recommendations and care.'],
+  ['Collaborative', 'We work together as a team with our patients, partners, referrers and colleagues to achieve the best outcomes for all.'],
+  ['Open', 'We are clear in everything we do and how we do it, free from complexity and complication, friendly, approachable and easy to deal with. We may not always get things right, but when we do not, we hold our hands up, say sorry and learn from our mistakes.'],
+  ['Empathetic', 'We are aware of those around us and always act with compassion. We treat people with kindness, respect and dignity.'],
+];
+---
+<PatientPage
+  section="about"
+  title="Our Vision, Mission and Values | The London Skin and Hair Clinic"
+  description="The London Skin and Hair Clinic's mission, vision and values: personalised, ethical, evidence-based dermatology care delivered by passionate healthcare professionals."
+  slug="our-vision-mission-and-values"
+  heading="Trusted dermatology healthcare"
+  lede="Our mission, vision and values guide how we care for every patient, from the first phone call to the last follow-up."
+  image="/images/photos/group-doctors.webp"
+  imagePos="50% 25%"
+  factsTitle="Our values"
+  facts={values.map(([v], i) => [String(i + 1).padStart(2, '0'), v])}
+>
+  <section class="psec">
+    <div class="icards">
+      <article class="icard icard--navy reveal">
+        <p class="psec__eyebrow" style="color:var(--amber)">Our mission</p>
+        <h3>Why we exist</h3>
+        <p>To provide personalised, ethical and safe evidence-based care for your skin and hair health concerns, underpinned by the highest standards of clinical excellence and delivered by passionate healthcare professionals.</p>
+      </article>
+      <article class="icard reveal">
+        <p class="psec__eyebrow">Our vision</p>
+        <h3>Where we are heading</h3>
+        <p>To be the dermatology clinic of choice for referrals and personal recommendations: providing a high quality, consistent level of service, and making sure every patient has access to all of our expertise and services, so they get the best results for their skin and hair.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Our values</p>
+    <h2 class="h2 reveal">What you can expect from us</h2>
+    <ol class="values">
+      {values.map(([v, d], i) => (
+        <li class="reveal">
+          <span class="values__n">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3>{v}</h3><p>{d}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="psec">
+    <div class="bookcta reveal">
+      <div>
+        <p class="psec__eyebrow">Our team</p>
+        <h2 class="h2">Meet our consultant dermatologists</h2>
+        <p>Every dermatologist at the clinic is on the GMC specialist register, with expertise across skin, hair, scalp and nails for adults and children.</p>
+      </div>
+      <a class="btn btn--amber btn--lg" href="/find-a-dermatologist/">Find a dermatologist</a>
+    </div>
+  </section>
+</PatientPage>

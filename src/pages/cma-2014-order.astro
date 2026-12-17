@@ -1,0 +1,66 @@
+---
+import PatientPage from '../layouts/PatientPage.astro';
+import { contact } from '../data/site.js';
+---
+<PatientPage
+  section="about"
+  title="CMA Private Healthcare Market Investigation Order 2014 | The London Skin and Hair Clinic"
+  description="How The London Skin and Hair Clinic meets the CMA Private Healthcare Market Investigation Order 2014: data we collect, written confirmation of fees and disclosure of financial interests."
+  slug="cma-2014-order"
+  heading="CMA Private Healthcare Market Investigation Order 2014"
+  lede="Our approach to transparency on quality data, fees and financial interests."
+  image="/images/photos/reception.webp"
+  factsTitle="At a glance"
+  facts={[['Order status', 'Exempt (outpatient)'], ['Fees in writing', 'At booking and 24h before'], ['Company number', '06962164']]}
+>
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Background</p>
+    <h2 class="h2 reveal">About the Order</h2>
+    <div class="prose reveal">
+      <p>The Competition and Markets Authority (CMA) is an independent non-ministerial department, based in London with representatives in Scotland, Wales and Northern Ireland. It promotes competition for the benefit of consumers, both within and outside the UK, so that markets work well for consumers, businesses and the economy.</p>
+      <p>A CMA investigation found that the information available to people considering private healthcare was inadequate, and that patients did not have enough information to understand and compare their options and make informed choices of care provider. In response, the CMA published the Private Healthcare Market Investigation Order 2014.</p>
+      <p>The Order places an enforceable duty on hospitals to supply data to an information organisation for private healthcare. In December 2014, the Private Healthcare Information Network (PHIN) was approved as that organisation.</p>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Reporting of data</p>
+    <h2 class="h2 reveal">The data we collect</h2>
+    <div class="prose reveal">
+      <p>As an outpatient facility that does not offer day patient or overnight services, The London Skin and Hair Clinic is currently exempt from the Order. Even so, we collect the following data:</p>
+      <ul>
+        <li>Patient admissions data</li>
+        <li>Adverse events</li>
+        <li>Patient feedback and experience</li>
+        <li>Measures of improvement in health outcomes</li>
+      </ul>
+      <p>You can compare independent information about the quality of private treatment at hospitals that are required to provide data to PHIN on the <a href="https://www.phin.org.uk/" target="_blank" rel="noopener">PHIN website</a>.</p>
+    </div>
+  </section>
+
+  <section class="psec">
+    <p class="psec__eyebrow reveal">Transparency</p>
+    <h2 class="h2 reveal">Fees and financial interests</h2>
+    <div class="icards">
+      <article class="icard reveal">
+        <h3>Written confirmation of fees</h3>
+        <p>We aim to be transparent about our prices, so patients know the cost of consultations, treatment and diagnostic tests before they are incurred. Our full fee schedule is <a href="/fee-guide/">available online</a> and on display in our waiting room.</p>
+        <p>Since January 2018, all consultants have been required to send written fee information to patients before outpatient consultations. We email every patient written fee information when they book, and again 24 hours before their appointment.</p>
+      </article>
+      <article class="icard reveal">
+        <h3>Disclosure of financial interests</h3>
+        <p>Consultants are legally obliged to tell patients if they have a financial interest in a hospital or clinic where they see and treat patients. Employees and consultants with a financial interest in London Skin and Hair Clinic Ltd are:</p>
+        <ul>
+          <li>Dr Martin Wade, Consultant Dermatologist (Company Director)</li>
+          <li>Mr Bruno Ballardin, Practice Manager (Company Director)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="psec">
+    <div class="callout callout--navy reveal">
+      <strong>Registered office.</strong> London Skin and Hair Clinic Ltd is a private limited company registered in England and Wales, number 06962164. Registered office: 233 High Holborn, London, England, WC1V 7DN. Telephone: <a href={contact.phoneHref}>{contact.phone}</a>. Fax: 020 7183 4566.
+    </div>
+  </section>
+</PatientPage>
