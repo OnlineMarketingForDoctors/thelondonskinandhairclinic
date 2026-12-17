@@ -32,8 +32,9 @@ const list = cat ? news.filter((p) => p.cats.includes(cat.name)) : news;
 const items = list.slice((n - 1) * PER_PAGE, n * PER_PAGE);
 const base = cat ? `/news/category/${cat.slug}/` : '/news/';
 const pageHref = (i) => (i === 1 ? base : `${base}page/${i}/`);
-// Photos for the posts that already have one on the new site
-const thumbs = Object.fromEntries(featured.map((p) => [p.href, p]));
+// Photos for posts: the homepage's featured posts plus src/data/newsImages.json
+import newsImages from '../../data/newsImages.json';
+const thumbs = { ...Object.fromEntries(featured.map((p) => [p.href, p])), ...newsImages };
 const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // Page numbers with gaps: 1 … 4 5 6 … 13
@@ -69,21 +70,23 @@ const lede = cat
 >
   <section class="psec" aria-labelledby="h-list">
     <h2 id="h-list" class="visually-hidden">{cat ? `Articles in ${cat.name}` : 'All articles'}</h2>
-    <ul class="blist">
+    <ul class="btiles">
       {items.map((p) => {
         const t = thumbs[p.href];
         return (
-          <li class={t ? 'has-img' : undefined}>
+          <li>
             <a href={p.href}>
-              {t && <figure><img src={t.image} alt={t.alt} width="1200" height="805" loading="lazy" /></figure>}
+              {t
+                ? <figure><img src={t.image} alt={t.alt} width="1200" height="800" loading="lazy" /></figure>
+                : <figure class="btiles__ph" aria-hidden="true"><img src="/images/brand/logo.svg" alt="" width="120" height="21" loading="lazy" /><span>{p.cats[0] ?? 'Blog'}</span></figure>}
               <div>
-                <p class="blist__meta">
+                <p class="btiles__meta">
                   <time datetime={p.date}>{fmt(p.date)}</time>
-                  {p.cats.slice(0, 2).map((c) => <span>{c}</span>)}
+                  {p.cats.slice(0, 1).map((c) => <span>{c}</span>)}
                 </p>
                 <h3>{p.title}</h3>
-                {p.excerpt && <p class="blist__x">{p.excerpt}</p>}
-                <span class="blist__more">Read article</span>
+                {p.excerpt && <p class="btiles__x">{p.excerpt}</p>}
+                <span class="btiles__more">Read article</span>
               </div>
             </a>
           </li>
