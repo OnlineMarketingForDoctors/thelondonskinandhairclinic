@@ -1770,3 +1770,7 @@ html:has(.cnav) { scroll-padding-top: 150px; }
 /* Mega menu items whose pages are not rebuilt yet: shown, but not clickable */
 .mega__col .mega__off { display: block; padding: 4px 0; font-size: 0.92rem; color: #a9b4c2; cursor: default; }
 .mega__col li > a { color: var(--navy); font-weight: 600; }
+@media (min-width: 1280px) {
+  .dfilter { top: calc(var(--hdr-stuck) + 10px); }
+  .why__intro { top: calc(var(--hdr-stuck) + 30px); }
+}
