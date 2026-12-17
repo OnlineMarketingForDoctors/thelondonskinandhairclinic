@@ -377,13 +377,13 @@ export const faqs = [
 ];
 
 export const navMain = [
+  { label: 'About', href: '/our-vision-mission-and-values/', mega: 'about' },
   { label: 'Conditions', href: CONDITIONS_PAGE, mega: 'conditions' },
   { label: 'Treatments', href: TREATMENTS_PAGE, mega: 'treatments' },
   { label: 'Dermatologists', href: '/find-a-dermatologist/' },
   { label: 'Fees', href: '/fee-guide/' },
   { label: 'For patients', href: '/patient-registration/', mega: 'patients' },
   { label: 'Blog', href: '/news/' },
-  { label: 'About', href: '/our-vision-mission-and-values/', mega: 'about' },
   { label: 'Contact', href: '/contact-our-clinic/', mega: 'contact' },
 ];
 

@@ -1576,3 +1576,6 @@ html:has(.cnav) { scroll-padding-top: 150px; }
   .postrel__head { flex-direction: column; align-items: flex-start; }
   .btiles--3 { grid-template-columns: 1fr; }
 }
+/* About is the first menu item: open its dropdown from the item's left edge so it never runs off screen */
+.mega--about { left: -28px; translate: 0 8px; }
+.has-mega:hover .mega--about, .has-mega:focus-within .mega--about { translate: 0 0; }
