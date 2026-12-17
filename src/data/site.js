@@ -3,7 +3,7 @@
 export const OLD = 'https://thelondonskinandhairclinic.com';
 const u = (slug) => `${OLD}/${slug}/`;
 // Condition pages rebuilt on this site: links to them stay internal
-const BUILT_PAGES = new Set(['dermatology-conditions-acne', 'acne-treatment', 'alopecia-areata', 'balanitis']);
+const BUILT_PAGES = new Set(['dermatology-conditions-acne', 'acne-treatment', 'alopecia-areata', 'balanitis', 'prp-for-hair-loss', 'mole-mapping']);
 
 export const contact = {
   phone: '020 7183 4565',

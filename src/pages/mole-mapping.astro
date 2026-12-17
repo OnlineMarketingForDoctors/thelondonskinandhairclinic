@@ -1,0 +1,162 @@
+---
+import ConditionPage from '../layouts/ConditionPage.astro';
+import c from '../data/conditionPages/mole-mapping.js';
+import { contact } from '../data/site.js';
+const L = c.links;
+---
+<ConditionPage c={c}>
+  <!-- OVERVIEW -->
+  <section class="csec" id="overview" aria-labelledby="h-overview" data-cgroup>
+    <div class="wrap csplit">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Overview</p>
+        <h2 id="h-overview" class="h2 reveal">Mole mapping with a consultant dermatologist</h2>
+        <div class="prose reveal">
+          <p>Mole mapping helps identify <a href={L.moles}>moles</a> or lesions that may need monitoring.</p>
+          <p>At The London Skin and Hair Clinic, mole mapping is performed by experienced dermatologists who assess the skin for suspicious or changing moles and record lesions that may need future monitoring.</p>
+          <p>Photographs may be taken as a record of individual moles, for comparison over time.</p>
+        </div>
+        <a class="btn btn--amber btn--lg reveal" href={contact.booking} style="margin-top:28px">View availability and book online</a>
+      </div>
+      <div class="stack stack--sat-left csplit__media reveal">
+        <figure class="stack__main"><img src="/images/photos/dermatoscope-hand.webp" alt="A dermatologist examining a mole on a patient's hand with a dermatoscope" width="1600" height="1066" loading="lazy" /></figure>
+        <figure class="stack__sat" data-parallax="-0.05"><img src="/images/photos/dermatoscope-face-sm.webp" alt="A dermatologist examining a patient's facial skin with a dermatoscope" width="800" height="534" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS IT -->
+  <section class="csec csec--ice" id="what-is-it" aria-labelledby="h-what" data-cgroup>
+    <div class="wrap">
+      <div class="csplit csplit--top">
+        <div>
+          <p class="psec__eyebrow reveal">What is it?</p>
+          <h2 id="h-what" class="h2 reveal">What is mole mapping?</h2>
+        </div>
+        <div class="prose reveal">
+          <p>A dermatologist is experienced in identifying malignant lesions and <a href={L.skinCancer}>skin cancers</a>, and has had significant training and practical experience in diagnosing which lesions on the body are non-malignant, suspicious or pre-malignant, and which are malignant.</p>
+          <p>Mole mapping is a whole-body skin examination carried out by a dermatologist using a dermatoscope to examine moles and skin lesions in detail. This allows the dermatologist to identify moles that may need monitoring or further investigation.</p>
+          <p>Some mole mapping services use a nurse with a computer-operated camera to photograph and "analyse" moles. Any clinical assessment still needs to be carried out by an experienced dermatologist.</p>
+          <p>While photographic systems can provide a useful visual record, accurate diagnosis of suspicious moles requires examination by a dermatologist trained in skin cancer assessment.</p>
+        </div>
+      </div>
+      <div class="glance" aria-labelledby="h-glance">
+        <h3 id="h-glance" class="glance__title reveal">At a glance</h3>
+        <dl class="glance__grid">
+          <div class="glance__item reveal"><dt>Guide price</dt><dd>A dermatology consultation costs <strong>£300</strong></dd></div>
+          <div class="glance__item reveal"><dt>Frequency</dt><dd>Once a year, or more often if you have a history of skin cancer</dd></div>
+          <div class="glance__item reveal"><dt>Risk</dt><dd>A non-intrusive procedure</dd></div>
+          <div class="glance__item reveal"><dt>Aftercare</dt><dd>Sun protection and monitoring</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INVOLVED -->
+  <section class="csec" id="whats-involved" aria-labelledby="h-involved" data-cgroup>
+    <div class="wrap">
+      <p class="psec__eyebrow reveal">What's involved</p>
+      <h2 id="h-involved" class="h2 reveal">What is involved in mole mapping?</h2>
+      <div class="icards icards--3 csteps">
+        <article class="icard reveal">
+          <span class="icard__num">01</span>
+          <h3>Risk evaluation</h3>
+          <p>The dermatologist will carry out a risk evaluation with you, discussing your medical and family history, and evaluating your skin type and your past and current levels of sun exposure.</p>
+        </article>
+        <article class="icard reveal">
+          <span class="icard__num">02</span>
+          <h3>Dermatoscope examination</h3>
+          <p>The dermatologist will then examine your moles with a dermatoscope, a specialised magnifying device that shows the microscopic features of a lesion. Moles they want to monitor for changes in size, shape, colour or texture are photographed using high-resolution digital photography.</p>
+        </article>
+        <article class="icard reveal">
+          <span class="icard__num">03</span>
+          <h3>Biopsy if needed</h3>
+          <p>If there are any moles they are concerned may be malignant, they may advise a <a href={L.biopsy}>skin biopsy</a>, so the mole can be sent to a laboratory for analysis by a specialist dermatology pathologist.</p>
+        </article>
+      </div>
+      <p class="cgroup-label reveal">Where a biopsy confirms a pre-malignant or malignant lesion, the dermatologist will advise on the treatment options. These may include:</p>
+      <ul class="ctypes ctypes--grid reveal" aria-label="Treatment options">
+        <li><span>01</span><span><a href={L.pdt}>Photodynamic therapy (PDT)</a> for actinic keratosis or superficial BCCs (basal cell carcinomas)</span></li>
+        <li><span>02</span><span><a href={L.surgery}>Skin surgery</a> for primary or secondary excision of the malignant lesion</span></li>
+        <li><span>03</span><span>Cautery and curettage of the lesion</span></li>
+        <li><span>04</span><span><a href={L.cryo}>Cryotherapy</a> of the lesion</span></li>
+        <li><span>05</span><span>Mohs surgery of the lesion</span></li>
+        <li><span>06</span><span>A topical prescription medication, such as imiquimod, for superficial BCCs</span></li>
+      </ul>
+      <div class="callout callout--navy reveal">Following assessment, patients may also receive advice on sun protection and skin monitoring to help reduce their future risk of skin cancer.</div>
+    </div>
+  </section>
+
+  <!-- RISKS -->
+  <section class="csec csec--navy" id="risks" aria-labelledby="h-risks" data-cgroup>
+    <div class="wrap csplit csplit--wide">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow psec__eyebrow--light reveal">Risks</p>
+        <h2 id="h-risks" class="h2 h2--light reveal">What are the risks or potential side effects of mole mapping?</h2>
+        <div class="prose prose--light reveal">
+          <p>Mole mapping is not an intrusive procedure and there are generally no side effects.</p>
+          <p>Assessment by a dermatologist is recommended because dermatologists have specialist training in identifying suspicious or malignant skin lesions.</p>
+        </div>
+      </div>
+      <aside class="cwhen reveal" aria-label="Book a mole check">
+        <h3>Noticed a change in a mole?</h3>
+        <p>Mole mapping is recommended if you have noticed a change in the size, shape, colour or texture of a mole.</p>
+        <a class="btn btn--amber" href={contact.booking}>Book a consultation</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- AFTERCARE -->
+  <section class="csec" id="aftercare" aria-labelledby="h-aftercare" data-cgroup>
+    <div class="wrap csplit">
+      <div class="csplit__copy">
+        <p class="psec__eyebrow reveal">Aftercare</p>
+        <h2 id="h-aftercare" class="h2 reveal">What aftercare is required for mole mapping?</h2>
+        <div class="prose reveal">
+          <p>Where the dermatologist identifies moles they want to monitor, they may ask you to return for a review consultation in 3 or 6 months.</p>
+          <p>If you notice any changes in size, shape, colour or texture, or new lesions of concern, you should book an appointment with the dermatologist promptly.</p>
+          <p>Where there are no lesions of concern, good practice is to have an annual review with the dermatologist.</p>
+          <p>Follow-up appointments at our dermatology clinic in London allow the dermatologist to compare photographs and monitor any changes in the skin over time.</p>
+        </div>
+      </div>
+      <figure class="cphoto reveal"><img src="/images/photos/skin-exam-arm.webp" alt="A dermatologist examining a patient's arm" width="1600" height="1067" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <!-- COST -->
+  <section class="csec csec--ice" id="cost" aria-labelledby="h-cost" data-cgroup>
+    <div class="wrap">
+      <p class="psec__eyebrow reveal">Cost</p>
+      <h2 id="h-cost" class="h2 reveal">What is the cost of mole mapping?</h2>
+      <div class="ccost ccost--2">
+        <article class="ccost__card ccost__card--feature reveal">
+          <h3>Booked as a consultation</h3>
+          <p class="ccost__price">£300 <span>dermatology consultation</span></p>
+        </article>
+        <article class="ccost__card reveal">
+          <h3>Other concerns</h3>
+          <p>A mole mapping skin examination takes time, so it is booked as a patient consultation. If you have other issues you would like to discuss with the dermatologist, we would need to book a separate appointment, so the dermatologist has enough time to give you an accurate and comprehensive skin examination.</p>
+          <p><a class="link-arrow" href={L.fees}>View our fees</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREPARATION -->
+  <section class="csec" id="preparation" aria-labelledby="h-prep" data-cgroup>
+    <div class="wrap">
+      <p class="psec__eyebrow reveal">Preparation</p>
+      <h2 id="h-prep" class="h2 reveal">Is there any preparation needed before mole mapping?</h2>
+      <div class="icards" style="margin-top:28px">
+        <article class="icard reveal">
+          <h3>Before you arrive</h3>
+          <p>The dermatologist will need to take clear images of all the moles on your body to build an accurate analysis. Please make sure make-up, nail varnish and jewellery are completely removed before the procedure, and tie long hair up.</p>
+        </article>
+        <article class="icard icard--navy reveal">
+          <h3>Your comfort and privacy</h3>
+          <p>Be prepared to remove all layers of clothing where moles are present. Let your dermatologist know if you feel uncomfortable with this, or if you would prefer to see a male or female dermatologist. Our clinic has a chaperone policy, and every patient has the right to have a chaperone present for their examination if they wish.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</ConditionPage>

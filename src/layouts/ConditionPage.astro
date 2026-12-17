@@ -22,6 +22,7 @@ const fill = (html) => html.replace(/\{(\w+)\}/g, (_, k) => c.links?.[k] ?? '#')
           <ol><li><a href="/">Home</a></li><li><a href={crumb[1]}>{crumb[0]}</a></li><li aria-current="page">{c.name}</li></ol>
         </nav>
         <h1 id="chero-title" class="chero__title load-in" style="--d:1">{c.name}</h1>
+        {c.eyebrow && <p class="chero__tag load-in" style="--d:2">{c.eyebrow}</p>}
         <p class="chero__lede load-in" style="--d:2">{c.lede}</p>
         <ul class="chero__ticks load-in" style="--d:3">
           {c.bullets.map((b) => <li>{b}</li>)}
