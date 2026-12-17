@@ -12,11 +12,13 @@ const SECTIONS = {
   patients: { label: 'For patients', pages: patientPages },
   contact: { label: 'Contact', pages: contactPages },
   about: { label: 'About', pages: aboutPages },
+  blog: { label: null, pages: [{ slug: 'news', label: 'Blog', href: '/news/' }], bar: false },
 };
 
 const {
   title, description, slug, heading, lede, section = 'patients',
   ctaHref = contact.booking, ctaLabel = 'Book a consultation',
+  asideStatic = false, asideLabel = 'Contact the clinic', crumbs, crumbLabel,
   image = '/images/photos/reception.webp', imagePos = '60% 40%',
   facts, factsTitle = 'At a glance',
   helpTitle = 'Questions about this page?',
@@ -34,7 +36,7 @@ const page = sec.pages.find((p) => p.slug === slug);
     <div class="wrap phero__inner">
       <div class="phero__copy">
         <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb">
-          <ol><li><a href="/">Home</a></li><li>{sec.label}</li><li aria-current="page">{page?.label}</li></ol>
+          <ol><li><a href="/">Home</a></li>{sec.label && <li>{sec.label}</li>}{crumbs ? crumbs.map(([l, h]) => <li><a href={h}>{l}</a></li>) : null}<li aria-current="page">{crumbLabel ?? page?.label}</li></ol>
         </nav>
         <h1 id="phero-title" class="phero__title load-in" style="--d:1">{heading}</h1>
         {lede && <p class="phero__lede load-in" style="--d:2">{lede}</p>}
@@ -55,7 +57,7 @@ const page = sec.pages.find((p) => p.slug === slug);
     </div>
   </section>
 
-  <nav class="cnav pnav" aria-label={sec.label}>
+  {sec.bar !== false && <nav class="cnav pnav" aria-label={sec.label}>
     <div class="wrap cnav__inner">
       <ul>
         {sec.pages.map((p) => (
@@ -63,14 +65,15 @@ const page = sec.pages.find((p) => p.slug === slug);
         ))}
       </ul>
     </div>
-  </nav>
+  </nav>}
 
   <div class="pdoc">
     <div class="wrap pdoc__grid">
       <div class="pdoc__main">
         <slot />
       </div>
-      <aside class="pdoc__aside" aria-label="Contact the clinic">
+      <aside class={`pdoc__aside${asideStatic ? ' pdoc__aside--static' : ''}`} aria-label={asideLabel}>
+        <slot name="aside-top" />
         <div class="phelp">
           <p class="phelp__title">{helpTitle}</p>
           <p>{helpText}</p>

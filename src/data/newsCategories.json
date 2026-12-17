@@ -1,0 +1,167 @@
+[
+ {
+  "name": "Acne",
+  "slug": "acne",
+  "count": 8
+ },
+ {
+  "name": "Allergies",
+  "slug": "allergies",
+  "count": 2
+ },
+ {
+  "name": "Anti-ageing",
+  "slug": "anti-ageing",
+  "count": 2
+ },
+ {
+  "name": "Blistering conditions",
+  "slug": "blistering-conditions",
+  "count": 2
+ },
+ {
+  "name": "Clinic news",
+  "slug": "clinic-news",
+  "count": 35
+ },
+ {
+  "name": "Dermatologist",
+  "slug": "dermatologist",
+  "count": 40
+ },
+ {
+  "name": "Dermatology research",
+  "slug": "dermatology-research",
+  "count": 4
+ },
+ {
+  "name": "Dermatology treatments",
+  "slug": "dermatology-treatments",
+  "count": 10
+ },
+ {
+  "name": "Dr Anna Chapman",
+  "slug": "dr-anna-chapman",
+  "count": 2
+ },
+ {
+  "name": "Dr Martin Wade",
+  "slug": "dr-martin-wade",
+  "count": 10
+ },
+ {
+  "name": "Dr Monika Saha",
+  "slug": "dr-monika-saha",
+  "count": 2
+ },
+ {
+  "name": "Dr Susannah Baron",
+  "slug": "dr-susannah-baron",
+  "count": 1
+ },
+ {
+  "name": "Eczema",
+  "slug": "eczema",
+  "count": 4
+ },
+ {
+  "name": "GP education",
+  "slug": "gp-education",
+  "count": 2
+ },
+ {
+  "name": "Hair loss research",
+  "slug": "hair-loss-research",
+  "count": 9
+ },
+ {
+  "name": "Hair loss resources",
+  "slug": "hair-loss-resources",
+  "count": 8
+ },
+ {
+  "name": "Hair loss treatments",
+  "slug": "hair-loss-treatments",
+  "count": 13
+ },
+ {
+  "name": "Laser",
+  "slug": "laser",
+  "count": 1
+ },
+ {
+  "name": "London Dermatologist",
+  "slug": "london-dermatologist",
+  "count": 9
+ },
+ {
+  "name": "Moles",
+  "slug": "moles",
+  "count": 1
+ },
+ {
+  "name": "Paediatric dermatology",
+  "slug": "paediatric-dermatology",
+  "count": 3
+ },
+ {
+  "name": "Peels",
+  "slug": "peels",
+  "count": 2
+ },
+ {
+  "name": "Psoriasis",
+  "slug": "psoriasis",
+  "count": 5
+ },
+ {
+  "name": "Psychologist",
+  "slug": "psychologist",
+  "count": 1
+ },
+ {
+  "name": "Psychology",
+  "slug": "psychology",
+  "count": 2
+ },
+ {
+  "name": "Recruitment",
+  "slug": "recruitment",
+  "count": 3
+ },
+ {
+  "name": "Rosacea",
+  "slug": "rosacea",
+  "count": 6
+ },
+ {
+  "name": "Scalp conditions",
+  "slug": "scalp-conditions",
+  "count": 2
+ },
+ {
+  "name": "Seborrhoeic keratoses",
+  "slug": "seborrhoeic-keratoses",
+  "count": 1
+ },
+ {
+  "name": "Skin cancer",
+  "slug": "skin-cancer",
+  "count": 10
+ },
+ {
+  "name": "Skin care",
+  "slug": "skin-care",
+  "count": 11
+ },
+ {
+  "name": "Skin care products",
+  "slug": "skin-care-products",
+  "count": 8
+ },
+ {
+  "name": "Vitiligo",
+  "slug": "vitiligo",
+  "count": 2
+ }
+]

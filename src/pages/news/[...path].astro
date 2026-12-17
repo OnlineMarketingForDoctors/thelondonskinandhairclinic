@@ -1,0 +1,116 @@
+---
+// Blog: /news/ (the URL is kept from the old site), paginated, with category
+// archives at /news/category/<slug>/ and their own pages.
+//   /news/                         page 1, all posts
+//   /news/page/2/                  page 2, all posts
+//   /news/category/acne/           page 1 of a category
+//   /news/category/acne/page/2/    page 2 of a category
+import PatientPage from '../../layouts/PatientPage.astro';
+import { posts as featured } from '../../data/site.js';
+import news from '../../data/news.json';
+import categories from '../../data/newsCategories.json';
+
+const PER_PAGE = 10;
+
+export function getStaticPaths() {
+  const PER = 10;
+  const paths = [];
+  const add = (base, list, cat) => {
+    const pages = Math.max(1, Math.ceil(list.length / PER));
+    for (let n = 1; n <= pages; n++) {
+      const parts = [base, n > 1 ? `page/${n}` : ''].filter(Boolean).join('/');
+      paths.push({ params: { path: parts || undefined }, props: { n, pages, cat } });
+    }
+  };
+  add('', news, null);
+  for (const c of categories) add(`category/${c.slug}`, news.filter((p) => p.cats.includes(c.name)), c);
+  return paths;
+}
+
+const { n, pages, cat } = Astro.props;
+const list = cat ? news.filter((p) => p.cats.includes(cat.name)) : news;
+const items = list.slice((n - 1) * PER_PAGE, n * PER_PAGE);
+const base = cat ? `/news/category/${cat.slug}/` : '/news/';
+const pageHref = (i) => (i === 1 ? base : `${base}page/${i}/`);
+// Photos for the posts that already have one on the new site
+const thumbs = Object.fromEntries(featured.map((p) => [p.href, p]));
+const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Page numbers with gaps: 1 … 4 5 6 … 13
+const nums = [];
+for (let i = 1; i <= pages; i++) {
+  if (i === 1 || i === pages || Math.abs(i - n) <= 1) nums.push(i);
+  else if (nums[nums.length - 1] !== '…') nums.push('…');
+}
+
+const heading = cat ? cat.name : 'Blog';
+const suffix = n > 1 ? `, page ${n} of ${pages}` : '';
+const title = `${cat ? `${cat.name} | ` : ''}Blog${n > 1 ? ` (page ${n})` : ''} | The London Skin and Hair Clinic`;
+const lede = cat
+  ? `${list.length} ${list.length === 1 ? 'article' : 'articles'} on ${cat.name.toLowerCase()} from The London Skin and Hair Clinic${suffix}.`
+  : `Practical advice on skin, hair and scalp conditions from our consultant dermatologists, plus research and news from the clinic${suffix}.`;
+---
+<PatientPage
+  section="blog"
+  title={title}
+  description={cat ? `Articles on ${cat.name.toLowerCase()} from the consultant dermatologists at The London Skin and Hair Clinic.` : 'Dermatology articles from The London Skin and Hair Clinic: skin and hair conditions, treatments, research and clinic news from our consultant dermatologists.'}
+  slug="news"
+  heading={heading}
+  lede={lede}
+  crumbs={cat ? [['Blog', '/news/']] : undefined}
+  crumbLabel={cat ? cat.name : 'Blog'}
+  image="/images/photos/doctor-desk.webp"
+  factsTitle={cat ? 'This category' : 'The blog'}
+  facts={[['Articles', String(list.length)], ['Latest', fmt(list[0].date)], ['Page', `${n} of ${pages}`]]}
+  asideStatic
+  asideLabel="Blog categories and contact"
+  helpTitle="Have a question about your skin?"
+  helpText="Articles are general information. For advice on your own skin or hair, book a consultation with one of our dermatologists."
+>
+  <section class="psec" aria-labelledby="h-list">
+    <h2 id="h-list" class="visually-hidden">{cat ? `Articles in ${cat.name}` : 'All articles'}</h2>
+    <ul class="blist">
+      {items.map((p) => {
+        const t = thumbs[p.href];
+        return (
+          <li class={t ? 'has-img' : undefined}>
+            <a href={p.href}>
+              {t && <figure><img src={t.image} alt={t.alt} width="1200" height="805" loading="lazy" /></figure>}
+              <div>
+                <p class="blist__meta">
+                  <time datetime={p.date}>{fmt(p.date)}</time>
+                  {p.cats.slice(0, 2).map((c) => <span>{c}</span>)}
+                </p>
+                <h3>{p.title}</h3>
+                {p.excerpt && <p class="blist__x">{p.excerpt}</p>}
+                <span class="blist__more">Read article</span>
+              </div>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    {pages > 1 && (
+      <nav class="pager" aria-label="Blog pages">
+        {n > 1 ? <a class="pager__step" href={pageHref(n - 1)} rel="prev">Previous</a> : <span class="pager__step is-off" aria-hidden="true">Previous</span>}
+        <ol>
+          {nums.map((i) => i === '…'
+            ? <li class="pager__gap" aria-hidden="true">…</li>
+            : <li><a href={pageHref(i)} aria-current={i === n ? 'page' : undefined} aria-label={`Page ${i}`}>{i}</a></li>)}
+        </ol>
+        {n < pages ? <a class="pager__step" href={pageHref(n + 1)} rel="next">Next</a> : <span class="pager__step is-off" aria-hidden="true">Next</span>}
+      </nav>
+    )}
+  </section>
+
+  <div class="bcats" slot="aside-top">
+    <p class="bcats__title">Categories</p>
+    <ul>
+      <li><a href="/news/" aria-current={!cat ? 'page' : undefined}>All articles <span>{news.length}</span></a></li>
+      {categories.map((c) => (
+        <li><a href={`/news/category/${c.slug}/`} aria-current={cat?.slug === c.slug ? 'page' : undefined}>{c.name} <span>{c.count}</span></a></li>
+      ))}
+    </ul>
+  </div>
+</PatientPage>
