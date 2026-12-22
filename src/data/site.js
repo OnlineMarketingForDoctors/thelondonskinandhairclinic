@@ -389,13 +389,6 @@ export const navMain = [
   { label: 'Contact', href: '/contact-our-clinic/', mega: 'contact' },
 ];
 
-export const patientLinks = [
-  ['Patient Registration', '/patient-registration/'], ['Fee Guide', '/fee-guide/'], ['Insured Patient Guide', '/insured-patient-guide/'],
-  ['Repeat Prescription Request', '/repeat-prescription-request/'], ['FAQs', '/frequently-asked-questions/'], ['Payment', '/payment/'],
-  ['For GPs and Referrers', '/for-gps-and-specialists/'], ['Blog', '/news/'], ['Recruitment', '/recruitment/'],
-  ['Feedback and Complaints', '/feedback/'], ['Media', '/media/'],
-].map(([label, href]) => ({ label, href }));
-
 export const legalLinks = [
   ['Privacy Policy', '/privacy-policy/'], ['Terms and Conditions', '/terms-and-conditions/'], ['CMA 2014 Order', '/cma-2014-order/'],
 ].map(([label, href]) => ({ label, href }));

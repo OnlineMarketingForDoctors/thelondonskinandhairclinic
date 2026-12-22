@@ -1,5 +1,7 @@
 ---
-import { contact, conditions, treatments, patientLinks, legalLinks, OLD } from '../data/site.js';
+import { contact, conditions, treatments, patientsMenu, legalLinks, OLD } from '../data/site.js';
+// Same pages as the For patients dropdown in the main menu
+const patientLinks = patientsMenu.flatMap((g) => g.links);
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
