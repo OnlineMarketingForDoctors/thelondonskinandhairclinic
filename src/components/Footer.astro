@@ -1,5 +1,5 @@
 ---
-import { contact, conditions, treatments, patientsMenu, legalLinks, OLD } from '../data/site.js';
+import { contact, conditions, treatments, patientsMenu, legalLinks } from '../data/site.js';
 // Same pages as the For patients dropdown in the main menu
 const patientLinks = patientsMenu.flatMap((g) => g.links);
 const year = new Date().getFullYear();
@@ -16,8 +16,6 @@ const year = new Date().getFullYear();
       <p class="ftr__h">Conditions</p>
       <ul>
         {conditions.map((g) => <li><a href={g.href}>{g.title}</a></li>)}
-        <li><a href={`${OLD}/skin-cancer/`}>Skin cancer</a></li>
-        <li><a href={`${OLD}/psoriasis/`}>Psoriasis</a></li>
       </ul>
     </div>
 
