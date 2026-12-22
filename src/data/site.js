@@ -392,7 +392,6 @@ export const navMain = [
 export const patientLinks = [
   ['Patient Registration', '/patient-registration/'], ['Fee Guide', '/fee-guide/'], ['Insured Patient Guide', '/insured-patient-guide/'],
   ['Repeat Prescription Request', '/repeat-prescription-request/'], ['FAQs', '/frequently-asked-questions/'], ['Payment', '/payment/'],
-  ['Dermatologie Privée', '/dermatologie-privee/'],
   ['For GPs and Referrers', '/for-gps-and-specialists/'], ['Blog', '/news/'], ['Recruitment', '/recruitment/'],
   ['Feedback and Complaints', '/feedback/'], ['Media', '/media/'],
 ].map(([label, href]) => ({ label, href }));
@@ -411,10 +410,6 @@ export const patientsMenu = [
       ['FAQs', '/frequently-asked-questions/'], ['Terms and conditions', '/terms-and-conditions/'],
       ['Coronavirus', '/coronavirus/'], ['Payment', '/payment/'],
     ].map(([label, href]) => ({ label, href })),
-  },
-  {
-    title: 'Alternative languages',
-    links: [{ label: 'Dermatologie privée', href: '/dermatologie-privee/', lang: 'fr' }],
   },
 ];
 

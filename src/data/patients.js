@@ -9,7 +9,6 @@ export const patientPages = [
   { slug: 'terms-and-conditions', label: 'Terms and conditions', short: 'Terms' },
   { slug: 'coronavirus', label: 'Coronavirus', short: 'Coronavirus' },
   { slug: 'payment', label: 'Payment', short: 'Payment' },
-  { slug: 'dermatologie-privee', label: 'Dermatologie privée', short: 'Dermatologie privée', lang: 'fr' },
 ].map((p) => ({ ...p, href: `/${p.slug}/` }));
 
 export const insurers = [

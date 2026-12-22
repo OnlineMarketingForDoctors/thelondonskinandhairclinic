@@ -1774,3 +1774,15 @@ html:has(.cnav) { scroll-padding-top: 150px; }
   .dfilter { top: calc(var(--hdr-stuck) + 10px); }
   .why__intro { top: calc(var(--hdr-stuck) + 30px); }
 }
+/* For patients dropdown: one column since Dermatologie privée was removed */
+.mega--patients { width: 320px; }
+.mega--patients .mega__inner { grid-template-columns: 1fr; }
+.mega--patients .mega__col:last-child { padding-left: 0; border-left: 0; }
+/* Compact page hero: no minimum height, equal space above (below the header) and below the content */
+@media (min-width: 901px) {
+  .phero--compact { min-height: 0; }
+  .phero--compact .phero__inner { padding-top: calc(var(--hdr-h) + 64px); padding-bottom: 64px; }
+}
+/* Compact hero heading: one line, sized to fit the screen */
+.phero--compact .phero__title { max-width: none; white-space: nowrap; font-size: clamp(1.9rem, 1rem + 4.6vw, 4.2rem); }
+.phero--compact .phero__inner { grid-template-columns: 1fr; }
