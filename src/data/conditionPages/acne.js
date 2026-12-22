@@ -5,8 +5,7 @@ const OLD = 'https://thelondonskinandhairclinic.com';
 export default {
   slug: 'dermatology-conditions-acne',
   name: 'Acne',
-  title: 'Acne Treatment London | Consultant Dermatologists | The London Skin and Hair Clinic',
-  description: 'Acne diagnosis and treatment by consultant dermatologists in London. Causes, symptoms, diagnosis and treatment options for teenage and adult acne, and how to reduce the risk of scarring.',
+  // Meta title and description: see src/data/seo.js
   hero: { image: '/images/ai/acne-hero.webp', pos: '70% 35%' },
   lede: 'Acne is a common skin condition that causes spots, blackheads and inflamed lesions, typically affecting the face, chest and back. It often develops during adolescence but can persist into adulthood or occur later in life.',
   bullets: [

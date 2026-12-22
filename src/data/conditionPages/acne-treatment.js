@@ -6,8 +6,7 @@ export default {
   slug: 'acne-treatment',
   name: 'Acne Treatment',
   crumb: ['Treatments', '/dermatology-treatments/'],
-  title: 'Acne Treatment London | Private Dermatologists | The London Skin and Hair Clinic',
-  description: 'Private acne treatment in London with consultant dermatologists: personalised treatment plans, prescription creams and tablets, isotretinoin (Roaccutane), aftercare, costs and FAQs.',
+  // Meta title and description: see src/data/seo.js
   hero: { image: '/images/ai/acne-treatment-hero.webp', pos: '75% 35%' },
   lede: 'At The London Skin and Hair Clinic we are experienced in treating all forms of acne, including adult acne and acne vulgaris. Our dermatologists provide personalised acne treatment plans based on the type and severity of acne, helping patients achieve clearer skin through evidence-based medical therapies.',
   bullets: [

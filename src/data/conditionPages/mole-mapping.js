@@ -6,8 +6,7 @@ export default {
   slug: 'mole-mapping',
   name: 'Mole Mapping',
   crumb: ['Treatments', '/dermatology-treatments/'],
-  title: 'Mole Mapping London | Dermatologist Skin Checks | The London Skin and Hair Clinic',
-  description: 'Mole mapping and skin cancer checks in London by consultant dermatologists using a dermatoscope: what is involved, aftercare, cost and how to prepare.',
+  // Meta title and description: see src/data/seo.js
   hero: { image: '/images/ai/mole-mapping-hero.webp', pos: '70% 35%' },
   lede: 'Mole mapping is a painless procedure in which a dermatologist examines the skin using a dermatoscope (a specialised magnifying device) to identify moles or lesions that may need monitoring.',
   bullets: [

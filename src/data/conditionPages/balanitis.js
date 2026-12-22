@@ -6,8 +6,7 @@ const OLD = 'https://thelondonskinandhairclinic.com';
 export default {
   slug: 'balanitis',
   name: 'Balanitis',
-  title: 'Balanitis | Specialist Dermatologist London | The London Skin and Hair Clinic',
-  description: 'Discreet balanitis diagnosis and treatment by consultant dermatologists in London: causes, symptoms, how balanitis is diagnosed and treated, including BXO, and FAQs.',
+  // Meta title and description: see src/data/seo.js
   hero: { image: '/images/ai/balanitis-hero.webp', pos: '70% 40%' },
   lede: 'Balanitis is a condition in which the glans (head of the penis) becomes inflamed, often alongside inflammation of the foreskin (balanoposthitis).',
   bullets: [

@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/haemangioma-of-infancy{/}?", "destination": "/haemangiomas/", "statusCode": 301 },
+    { "source": "/dermatology-conditions/haemangioma-of-infancy{/}?", "destination": "/haemangiomas/", "statusCode": 301 },
+    { "source": "/iontopheresis-treatment{/}?", "destination": "/iontophoresis-treatment/", "statusCode": 301 },
+    { "source": "/dermatology-treatments/iontopheresis-treatment{/}?", "destination": "/iontophoresis-treatment/", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/(.*)",
