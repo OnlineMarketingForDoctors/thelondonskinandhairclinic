@@ -17,6 +17,14 @@ export const contact = {
   booking: '/book-online/',
   maps: 'https://www.google.com/maps/search/?api=1&query=The+London+Skin+and+Hair+Clinic+233+High+Holborn+London+WC1V+7DN',
   instagram: 'https://www.instagram.com/thelondonskinandhairclinic/',
+  // Social profiles, as linked from the live site
+  social: [
+    ['Facebook', 'https://www.facebook.com/pages/The-London-Skin-and-Hair-Clinic/151367407786'],
+    ['Instagram', 'https://www.instagram.com/thelondonskinandhairclinic/'],
+    ['X', 'https://twitter.com/LondonSkinHair'],
+    ['YouTube', 'https://www.youtube.com/channel/UCb6_d6NoGgfmT2QZICGkJwg'],
+    ['LinkedIn', 'https://www.linkedin.com/company/the-london-skin-and-hair-clinic'],
+  ],
   googleReviews: 'https://www.google.com/maps/search/?api=1&query=The+London+Skin+and+Hair+Clinic',
 };
 

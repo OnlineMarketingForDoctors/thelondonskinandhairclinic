@@ -1786,3 +1786,10 @@ html:has(.cnav) { scroll-padding-top: 150px; }
 /* Compact hero heading: one line, sized to fit the screen */
 .phero--compact .phero__title { max-width: none; white-space: nowrap; font-size: clamp(1.9rem, 1rem + 4.6vw, 4.2rem); }
 .phero--compact .phero__inner { grid-template-columns: 1fr; }
+/* Footer social links */
+.ftr__social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.ftr__social a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--white); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22); transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.3s var(--ease); }
+.ftr__social a:hover { background: var(--amber); border-color: var(--amber); color: var(--navy-deep); transform: translateY(-3px); }
+.ftr__social { gap: 8px; flex-wrap: nowrap; }
+.ftr__social a { width: 36px; height: 36px; }
+.ftr__social svg { width: 16px; height: 16px; }
