@@ -19,6 +19,7 @@ const {
   title, description, slug, heading, lede, section = 'patients',
   ctaHref = contact.booking, ctaLabel = 'Book a consultation',
   asideStatic = false, asideLabel = 'Contact the clinic', crumbs, crumbLabel, heroCtas = true, heroCompact = false,
+  helpCtaLabel = 'Contact Us', helpCtaHref = '/contact-our-clinic/',
   image = '/images/photos/reception.webp', imagePos = '60% 40%', imageFlip = false,
   facts, factsTitle = 'At a glance',
   helpTitle = 'Questions about this page?',
@@ -29,8 +30,6 @@ const {
 // The hero's glass facts card is switched off on every page for now; each
 // page still passes its `facts`, so set this to true to bring them back.
 const SHOW_FACTS = false;
-// Sidebar help card button
-const CONTACT_URL = '/contact-our-clinic/';
 const sec = SECTIONS[section];
 const page = sec.pages.find((p) => p.slug === slug);
 ---
@@ -87,7 +86,7 @@ const page = sec.pages.find((p) => p.slug === slug);
           <a class="phelp__phone" href={contact.phoneHref}>{contact.phone}</a>
           <a class="phelp__mail" href={`mailto:${contact.email}`}>{contact.email}</a>
           <address>{contact.address.join(', ')}</address>
-          <a class="btn btn--amber btn--block" href={CONTACT_URL}>Contact Us</a>
+          <a class="btn btn--amber btn--block" href={helpCtaHref}>{helpCtaLabel}</a>
         </div>
         <slot name="aside" />
       </aside>
