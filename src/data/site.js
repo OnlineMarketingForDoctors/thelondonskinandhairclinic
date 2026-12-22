@@ -381,8 +381,8 @@ export const faqs = [
     a: 'Procedures are usually booked on a separate day. This gives you time to consider the information first, and many insurers need a medical report before they approve a procedure. However, if you are travelling from far, let us know when you book your appointment and we will do our best to accommodate you.',
   },
   {
-    q: 'Do you offer video consultations?',
-    a: 'Yes. Many of our dermatologists offer remote video consultations as well as face to face appointments at our clinic beside Holborn station. For hair loss or scalp conditions we will need to see you in clinic so the dermatologist can examine your scalp and take photographs. For skin cancer or moles we do require you to be seen in person at the clinic for assessment.',
+    q: 'Will I be seen face to face?',
+    a: 'Yes. Your first appointment is always face to face at our clinic beside Holborn station, so your dermatologist can examine your skin, hair or nails properly, look closely at any moles with a dermatoscope, take photographs and arrange tests on site if needed. Our consulting rooms are comfortable, private and fully equipped. Once you are under our care, some follow-up appointments can be held by secure video where your dermatologist feels it is suitable.',
   },
 ];
 
