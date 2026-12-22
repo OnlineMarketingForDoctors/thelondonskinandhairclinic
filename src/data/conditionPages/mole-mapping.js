@@ -1,18 +1,18 @@
-// Mole mapping: copy kept from the live page (thelondonskinandhairclinic.com/mole-mapping/)
+// Mole checks (URL stays /mole-mapping/): copy kept from the live page (thelondonskinandhairclinic.com/mole-mapping/)
 // with light grammar fixes. The guide price is updated from £285 to the current £300.
 const OLD = 'https://thelondonskinandhairclinic.com';
 
 export default {
   slug: 'mole-mapping',
-  name: 'Mole Mapping',
+  name: 'Mole Checks',
   crumb: ['Treatments', '/dermatology-treatments/'],
-  title: 'Mole Mapping London | Dermatologist Skin Checks | The London Skin and Hair Clinic',
-  description: 'Mole mapping and skin cancer checks in London by consultant dermatologists using a dermatoscope: what is involved, aftercare, cost and how to prepare.',
+  title: 'Mole Checks London | Dermatologist Skin Cancer Checks | The London Skin and Hair Clinic',
+  description: 'Mole checks and skin cancer screening in London by consultant dermatologists using a dermatoscope: what is involved, aftercare, cost and how to prepare.',
   hero: { image: '/images/ai/mole-mapping-hero.webp', pos: '70% 35%' },
-  lede: 'Mole mapping is a painless procedure in which a dermatologist examines the skin using a dermatoscope (a specialised magnifying device) to identify moles or lesions that may need monitoring.',
+  lede: 'Mole checks are a painless procedure in which a dermatologist examines the skin using a dermatoscope (a specialised magnifying device) to identify moles or lesions that may need monitoring.',
   bullets: [
     'A dermatoscope is used by a dermatologist to examine moles as part of an overall skin cancer check',
-    'Mole mapping is recommended if you have noticed a change in the size, shape, colour or texture of a mole',
+    'Mole checks are recommended if you have noticed a change in the size, shape, colour or texture of a mole',
     'Where a mole appears suspicious, a dermatologist may recommend a biopsy',
     'Patients with a history of skin cancer may be advised to return for annual skin checks',
   ],
