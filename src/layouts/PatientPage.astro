@@ -18,7 +18,7 @@ const SECTIONS = {
 const {
   title, description, slug, heading, lede, section = 'patients',
   ctaHref = contact.booking, ctaLabel = 'Book a consultation',
-  asideStatic = false, asideLabel = 'Contact the clinic', crumbs, crumbLabel,
+  asideStatic = false, asideLabel = 'Contact the clinic', crumbs, crumbLabel, heroCtas = true,
   image = '/images/photos/reception.webp', imagePos = '60% 40%', imageFlip = false,
   facts, factsTitle = 'At a glance',
   helpTitle = 'Questions about this page?',
@@ -43,10 +43,12 @@ const page = sec.pages.find((p) => p.slug === slug);
         </nav>
         <h1 id="phero-title" class="phero__title load-in" style="--d:1">{heading}</h1>
         {lede && <p class="phero__lede load-in" style="--d:2">{lede}</p>}
-        <div class="phero__ctas load-in" style="--d:3">
-          <a class="btn btn--amber btn--lg" href={ctaHref}>{ctaLabel}</a>
-          <a class="btn btn--glass btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
-        </div>
+        {heroCtas && (
+          <div class="phero__ctas load-in" style="--d:3">
+            <a class="btn btn--amber btn--lg" href={ctaHref}>{ctaLabel}</a>
+            <a class="btn btn--glass btn--lg" href={contact.phoneHref}>Call {contact.phone}</a>
+          </div>
+        )}
       </div>
 
       {SHOW_FACTS && facts && (
