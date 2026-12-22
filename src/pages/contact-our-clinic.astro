@@ -1,5 +1,6 @@
 ---
 import PatientPage from '../layouts/PatientPage.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { contact } from '../data/site.js';
 ---
 <PatientPage
@@ -16,6 +17,15 @@ import { contact } from '../data/site.js';
   helpTitle="Call or email us"
   helpText="Our team can answer questions, book appointments and help you find the right dermatologist."
 >
+  <section class="psec" id="enquiry" aria-labelledby="h-enquiry">
+    <p class="psec__eyebrow reveal">Send us a message</p>
+    <h2 id="h-enquiry" class="h2 reveal">Request a consultation</h2>
+    <div class="prose reveal">
+      <p>Tell us a little about what you would like help with and our patient team will get back to you.</p>
+    </div>
+    <div class="reveal"><ContactForm /></div>
+  </section>
+
   <section class="psec">
     <p class="psec__eyebrow reveal">Clinic location</p>
     <h2 class="h2 reveal">233 High Holborn, London WC1V 7DN</h2>

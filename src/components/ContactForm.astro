@@ -1,0 +1,73 @@
+---
+// Enquiry form. PLACEHOLDER: it validates and shows a message, but does not
+// send anything yet. It will be replaced by the clinic's GoHighLevel
+// (LeadConnector) form embed. Fields mirror costantinodavide.com/contact/,
+// with options adapted to the clinic; "How did you hear about us?" uses the
+// clinic's own options from its existing LeadConnector form.
+import { contact } from '../data/site.js';
+
+const AREAS = ['Skin conditions', 'Hair loss and scalp', "Children's skin", 'Sexual health', 'Not sure yet'];
+const LOCATIONS = ['In clinic (Holborn)', 'Video consultation', 'Either'];
+const FOUND_OUT = [
+  'Google & Bing Search Results (Google Maps, Organic Search Results)',
+  'AI Platforms (e.g., ChatGPT, AI-based Search Platforms)',
+  'Google Sponsored Ads',
+  'Social Media (Facebook, Instagram, TikTok, YouTube, LinkedIn, etc.)',
+  'Social Media Ads (Facebook, Instagram, TikTok Ads)',
+  'Social Media Influencers',
+  'Online Reviews (Google Reviews, Trustpilot, etc.)',
+  'Online Forums',
+  'Word of Mouth / Referral from Friends/Family',
+  'Doctor/Health Professional Referrals',
+  'Other Clinics / Specialist Recommendations',
+  'Radio (including podcasts)',
+  'Email Marketing/Newsletters',
+  'SMS/Text or WhatsApp Message',
+  'Other',
+];
+---
+<form class="cform" data-cform novalidate>
+  <div class="cform__grid">
+    <label class="cform__field"><span>First name <b aria-hidden="true">*</b></span><input name="first_name" type="text" autocomplete="given-name" required /></label>
+    <label class="cform__field"><span>Last name <b aria-hidden="true">*</b></span><input name="last_name" type="text" autocomplete="family-name" required /></label>
+    <label class="cform__field"><span>Phone number <b aria-hidden="true">*</b></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+    <label class="cform__field"><span>Email <b aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" required /></label>
+    <label class="cform__field"><span>Area of interest <b aria-hidden="true">*</b></span>
+      <select name="area_of_interest" required><option value="" selected disabled>Please choose</option>{AREAS.map((o) => <option>{o}</option>)}</select>
+    </label>
+    <label class="cform__field"><span>Preferred location <b aria-hidden="true">*</b></span>
+      <select name="preferred_location" required><option value="" selected disabled>Please choose</option>{LOCATIONS.map((o) => <option>{o}</option>)}</select>
+    </label>
+    <label class="cform__field cform__field--full"><span>How did you hear about us? <b aria-hidden="true">*</b></span>
+      <select name="found_out" required data-found-out><option value="" selected disabled>Please choose</option>{FOUND_OUT.map((o) => <option>{o}</option>)}</select>
+    </label>
+    <label class="cform__field cform__field--full" data-other hidden><span>Please specify</span><input name="other_found_out" type="text" /></label>
+    <label class="cform__field cform__field--full"><span>Message</span><textarea name="message" rows="5"></textarea></label>
+  </div>
+  <label class="cform__consent"><input name="terms_and_conditions" type="checkbox" required /><span>I agree to be contacted about my enquiry. <b aria-hidden="true">*</b></span></label>
+  <p class="cform__error" data-cform-error role="alert" hidden>Please complete the required fields marked *.</p>
+  <button class="btn btn--amber btn--lg cform__submit" type="submit">Request a consultation</button>
+  <div class="cform__done" data-cform-done role="status" hidden>
+    <p><strong>Thank you.</strong> Online enquiries are not being sent from this page yet. Please call us on <a href={contact.phoneHref}>{contact.phone}</a> or email <a href={`mailto:${contact.email}`}>{contact.email}</a> and our team will help.</p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-cform]').forEach((form) => {
+    const found = form.querySelector<HTMLSelectElement>('[data-found-out]');
+    const other = form.querySelector<HTMLElement>('[data-other]');
+    const err = form.querySelector<HTMLElement>('[data-cform-error]');
+    const done = form.querySelector<HTMLElement>('[data-cform-done]');
+    found?.addEventListener('change', () => { if (other) other.hidden = found.value !== 'Other'; });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+      const bad = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')].filter((el) => !el.checkValidity());
+      bad.forEach((el) => el.closest('.cform__field, .cform__consent')?.classList.add('is-invalid'));
+      if (err) err.hidden = bad.length === 0;
+      if (bad.length) { bad[0].focus(); return; }
+      // Placeholder: nothing is sent. Replace this component with the GHL form embed.
+      if (done) { done.hidden = false; done.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    });
+  });
+</script>
