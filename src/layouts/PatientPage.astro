@@ -29,6 +29,8 @@ const {
 // The hero's glass facts card is switched off on every page for now; each
 // page still passes its `facts`, so set this to true to bring them back.
 const SHOW_FACTS = false;
+// Sidebar help card button
+const CONTACT_URL = 'https://resultdrivenseo.com/lsah/contact-our-clinic/';
 const sec = SECTIONS[section];
 const page = sec.pages.find((p) => p.slug === slug);
 ---
@@ -85,7 +87,7 @@ const page = sec.pages.find((p) => p.slug === slug);
           <a class="phelp__phone" href={contact.phoneHref}>{contact.phone}</a>
           <a class="phelp__mail" href={`mailto:${contact.email}`}>{contact.email}</a>
           <address>{contact.address.join(', ')}</address>
-          <a class="btn btn--amber btn--block" href={ctaHref}>{ctaLabel}</a>
+          <a class="btn btn--amber btn--block" href={CONTACT_URL}>Contact Us</a>
         </div>
         <slot name="aside" />
       </aside>
