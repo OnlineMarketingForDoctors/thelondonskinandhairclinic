@@ -34,9 +34,15 @@ const sec = SECTIONS[section];
 const page = sec.pages.find((p) => p.slug === slug);
 ---
 <Base title={title} description={description}>
-  <section class={`phero phero--short${heroCompact ? ' phero--compact' : ''}`} aria-labelledby="phero-title">
-    <img class={`phero__bg${imageFlip ? ' phero__bg--flip' : ''}`} src={image} alt="" width="1600" height="1067" fetchpriority="high" style={`object-position:${imagePos}`} />
-    <div class="phero__shade" aria-hidden="true"></div>
+  <section class={`phero phero--short${heroCompact ? ' phero--compact' : ''}${image ? '' : ' phero--grad'}`} aria-labelledby="phero-title">
+    {image ? (
+      <>
+        <img class={`phero__bg${imageFlip ? ' phero__bg--flip' : ''}`} src={image} alt="" width="1600" height="1067" fetchpriority="high" style={`object-position:${imagePos}`} />
+        <div class="phero__shade" aria-hidden="true"></div>
+      </>
+    ) : (
+      <div class="phero__glow" aria-hidden="true"></div>
+    )}
     <div class="wrap phero__inner">
       <div class="phero__copy">
         <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb">
